@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Solucionario: +20 Ejercicios FOR-NEXT.</title>
+
+
+<link rel="stylesheet" href="../EstilosCapitulos.css">
+<link rel="stylesheet" href="../ParaEnseñarCodigo.css">
+<link rel="stylesheet" href="../MarcadoresGlobales.css">
+
+
+
+
+
+</head>
+
+<style>
+
+.titulo{
+
+    width: 450px;
+
+
+}
+
+
+    .ConsolaEjerc1{
+
+
+        width: 300px;  
+        height: auto; 
+        float: right;
+
+    }
+
+.Portada{
+
+        width: 200px;  
+        height: auto; 
+        float: right;
+
+}
+
+
+
+</style>
+
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="../GrimorioQuimiParaGentePractica.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./ForNext/titulo.png" alt="">
+            <h5 style="color: black;">CCT / QuimicaGentePractica-Problemario / Octubre-23-26</h5>
+        </center>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>El ciclo <span style="color: yellow;">FOR-NEXT</span> es la estructura repetitiva por excelencia cuando conocemos de antemano cuántas veces queremos repetir un bloque de código. Gracias a su variable contadora, al límite <span style="color: yellow;">To</span> y al modificador de salto <span style="color: yellow;">Step</span> (positivo o negativo), nos permite automatizar tablas de datos, sumatorias, factoriales, simulaciones paso a paso y barridos de laboratorio en pocas líneas.
+            <br><br> Antes de pasar a esta parte practica es recomendable entender la estructura FOR-NEXT <a href="../../GrimorioPrograParaGentePractica/DiccionarioGambas/ExplicacionForNext.html"><em style="color: yellow;">[Haz click - Explicacion FOR-NEXT]</em></a>
+            </p>
+
+
+            <br><br><br>
+            <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt=""></center>
+            <br><br>
+            
+            
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio01.png" alt="">
+        <br>
+        <h4 style="color: yellow;"><strong>EJEMPLO 1:</strong> <em>Conteo Secuencial de Muestras de Laboratorio (Ciclo Básico 1 a N)</em></h4>
+        <p>Solicita al usuario cuántas muestras se van a etiquetar en el lote actual (<span style="color: yellow;">N</span>) e imprime en consola el listado numerado desde la muestra 1 hasta la muestra <span style="color: yellow;">N</span>.</p>
+        
+        <br>
+
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Integer
+    Dim i As Integer
+
+    Print "Ingrese la cantidad total de muestras del lote: ";
+    Input n
+
+    For i = 1 To n
+        Print "Etiquetando Muestra Quimica #0" & i
+    Next
+
+End
+        </code></pre>   
+
+    <br>
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio02.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 2:</strong> <em>Cuenta Regresiva para Ignición de Calorímetro (Step -1)</em></h4>
+    <p>Utilizando la instrucción <span style="color: yellow;">Step -1</span>, realiza una cuenta regresiva desde 10 hasta 0 segundos para simular el disparo de una bomba calorimétrica.</p>
+    <br><br>
+
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim seg As Integer
+
+    Print "Iniciando secuencia de ignicion en bomba calorimetrica..."
+
+    For seg = 10 To 0 Step -1
+        Print "T - " & seg & " segundos"
+        Wait 1
+    Next
+
+    Print ">> IGNICION ACTIVADA: Midiendo incremento de temperatura."
+
+End
+        </code></pre>
+
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio03.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 3:</strong> <em>Tabla de Conversión de Temperatura Celsius a Kelvin y Fahrenheit (Step 10)</em></h4>
+    <p>Genera una tabla térmica desde <span style="color: yellow;">0°C hasta 100°C</span> avanzando de 10 en 10 grados (<span style="color: yellow;">Step 10</span>), mostrando su equivalencia en escala Kelvin y Fahrenheit.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim c As Integer
+    Dim k As Float
+    Dim f As Float
+
+    Print "------------------------------------------------"
+    Print "  CELSIUS (°C)  |   KELVIN (K)   | FAHRENHEIT (°F)"
+    Print "------------------------------------------------"
+
+    For c = 0 To 100 Step 10
+        k = c + 273.15
+        f = (c * 1.8) + 32.0
+        Print "     " & c & " °C      |   " & Format$(k, "0.00") & " K   |    " & Format$(f, "0.0") & " °F"
+    Next
+
+End
+    </code></pre>
+
+
+    
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio04.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 4:</strong> <em>Sumatoria de Masas de Reactivos Pesados (Uso de Acumulador)</em></h4>
+    <p>Pide al analista cuántas sustancias pesó en la balanza analítica. Mediante un ciclo <span style="color: yellow;">For-Next</span>, solicita el peso en gramos de cada una y acumula la masa total de la mezcla.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Integer
+    Dim i As Integer
+    Dim masa As Float
+    Dim masaTotal As Float
+
+    masaTotal = 0.0
+
+    Print "Cuantos reactivos va a pesar en la mezcla?: ";
+    Input n
+
+    For i = 1 To n
+        Print "Ingrese la masa del reactivo " & i & " (g): ";
+        Input masa
+        masaTotal = masaTotal + masa
+    Next
+
+    Print "-----------------------------------------"
+    Print "Masa total acumulada: " & Format$(masaTotal, "0.000") & " gramos."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio05.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 5:</strong> <em>Promedio de Lecturas de Absorbancia en Espectrofotómetro</em></h4>
+    <p>Solicita <span style="color: yellow;">5 lecturas repetidas</span> de absorbancia de una misma muestra patrón, suma todas las lecturas dentro del ciclo y calcula al final el promedio aritmético.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim i As Integer
+    Dim lectura As Float
+    Dim suma As Float
+    Dim promedio As Float
+
+    suma = 0.0
+
+    For i = 1 To 5
+        Print "Ingrese lectura de absorbancia #" & i & ": ";
+        Input lectura
+        suma = suma + lectura
+    Next
+
+    promedio = suma / 5.0
+    Print "Absorbancia media de las 5 replicas: " & Format$(promedio, "0.000")
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio06.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 6:</strong> <em>Curva de Titulación Ácido-Base Paso a Paso</em></h4>
+    <p>Simula la adición de titulante desde <span style="color: yellow;">0 mL hasta 25 mL</span> en incrementos de <span style="color: yellow;">5 mL</span>. En cada paso calcula cuántos milimoles de base se han agregado sabiendo que su concentración molar es de 0.1 M.</p>
+    <br><br>
+    <pre class="pre-grande"><code> 
+' Gambas module file
+
+Public Sub Main()
+
+    Dim vol As Integer
+    Dim molaridad As Float
+    Dim milimoles As Float
+
+    molaridad = 0.10
+
+    Print "Volumen Bureta (mL) | Milimoles de NaOH agregados"
+    Print "-------------------------------------------------"
+
+    For vol = 0 To 25 Step 5
+        milimoles = vol * molaridad
+        Print "       " & vol & " mL         |        " & Format$(milimoles, "0.00") & " mmol"
+    Next
+
+End
+    </code></pre>
+
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio07.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 7:</strong> <em>Cálculo del Factorial de un Número para Termodinámica Estadística (Acumulador Multiplicativo)</em></h4>
+    <p>Calcula el factorial de un número entero <span style="color: yellow;">N</span> (<span style="color: yellow;">N! = 1 * 2 * 3 * ... * N</span>) usando un acumulador inicializado en 1.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Integer
+    Dim i As Integer
+    Dim factorial As Long
+
+    factorial = 1
+
+    Print "Ingrese un numero entero positivo (0 a 20): ";
+    Input n
+
+    If n < 0 Then
+        Print "Error: No existe el factorial de un numero negativo."
+    Else
+        For i = 1 To n
+            factorial = factorial * i
+        Next
+        Print "El factorial de " & n & "! es: " & factorial
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio08.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 8:</strong> <em>Decaimiento Radiactivo por Vidas Medias (División Sucesiva en Ciclo)</em></h4>
+    <p>Dada una masa inicial en gramos de un isótopo radiactivo y un número de vidas medias (<span style="color: yellow;">N</span>), muestra cómo se reduce la masa a la mitad en cada periodo transcurrido.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim masa As Float
+    Dim periodos As Integer
+    Dim i As Integer
+
+    Print "Ingrese masa inicial del isotopo (gramos): ";
+    Input masa
+
+    Print "Cantidad de vidas medias a simular: ";
+    Input periodos
+
+    For i = 1 To periodos
+        masa = masa / 2.0
+        Print "Vida media #" & i & " -> Masa remanente: " & Format$(masa, "0.0000") & " g"
+    Next
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio09.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 9:</strong> <em>Conteo de Lotes Aprobados y Rechazados (Contadores con IF dentro de FOR)</em></h4>
+    <p>Evalúa la pureza de <span style="color: yellow;">N lotes</span> químicos. Si la pureza es mayor o igual a 95%, incrementa el contador de aprobados; de lo contrario, incrementa el contador de rechazados.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Integer
+    Dim i As Integer
+    Dim pureza As Float
+    Dim aprobados As Integer
+    Dim rechazados As Integer
+
+    aprobados = 0
+    rechazados = 0
+
+    Print "Cuantos lotes desea inspeccionar?: ";
+    Input n
+
+    For i = 1 To n
+        Print "Pureza del lote #" & i & " (%): ";
+        Input pureza
+
+        If pureza >= 95.0 Then
+            aprobados = aprobados + 1
+        Else
+            rechazados = rechazados + 1
+        Endif
+    Next
+
+    Print "Resumen de Inspeccion -> Aprobados: " & aprobados & " | Rechazados: " & rechazados
+
+End
+</code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio10.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 10:</strong> <em>Búsqueda de Temperatura Máxima y Mínima en un Reactor</em></h4>
+    <p>Registra las lecturas horarias de temperatura durante un turno de <span style="color: yellow;">8 horas</span> y determina cuál fue el pico máximo y el valor mínimo registrado.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim hora As Integer
+    Dim temp As Float
+    Dim tempMax As Float
+    Dim tempMin As Float
+
+    For hora = 1 To 8
+        Print "Ingrese temperatura de la hora " & hora & " (°C): ";
+        Input temp
+
+        If hora = 1 Then
+            tempMax = temp
+            tempMin = temp
+        Else
+            If temp > tempMax Then tempMax = temp
+            If temp < tempMin Then tempMin = temp
+        Endif
+    Next
+
+    Print "Temperatura Maxima del turno: " & Format$(tempMax, "0.0") & " °C"
+    Print "Temperatura Minima del turno: " & Format$(tempMin, "0.0") & " °C"
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio11.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 11:</strong> <em>Tabla de Presión de un Gas Ideal a Volumen Constante (Ley de Gay-Lussac)</em></h4>
+    <p>Calcula la presión (<span style="color: yellow;">P = n * R * T / V</span>) de 2 moles de un gas confinado en un cilindro de 10 litros cuando la temperatura varía desde <span style="color: yellow;">300 K hasta 500 K</span> en pasos de 25 K.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim t As Integer
+    Dim n As Float = 2.0
+    Dim v As Float = 10.0
+    Dim r As Float = 0.08206
+    Dim p As Float
+
+    Print "Temperatura (K) | Presion del Gas (atm)"
+    Print "---------------------------------------"
+
+    For t = 300 To 500 Step 25
+        p = (n * r * t) / v
+        Print "     " & t & " K      |      " & Format$(p, "0.000") & " atm"
+    Next
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio12.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 12:</strong> <em>Cálculo de Masa Molar de Hidrocarburos Alcanos Lineales (C1 a C10)</em></h4>
+    <p>Un alcano lineal tiene fórmula <span style="color: yellow;">CnH(2n+2)</span>. Usa un ciclo de <span style="color: yellow;">n = 1 a 10</span> para imprimir la fórmula condensada y su peso molecular (<span style="color: yellow;">C = 12.011, H = 1.008</span>).</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Integer
+    Dim hidrogenos As Integer
+    Dim masaMolar As Float
+
+    Print "Carbonos | Formula | Masa Molar (g/mol)"
+    Print "---------------------------------------"
+
+    For n = 1 To 10
+        hidrogenos = (2 * n) + 2
+        masaMolar = (n * 12.011) + (hidrogenos * 1.008)
+        Print "  n = " & n & "  |  C" & n & "H" & hidrogenos & "   |   " & Format$(masaMolar, "0.000") & " g/mol"
+    Next
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio13.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 13:</strong> <em>Diluciones Seriadas en Microplaca (Factor de Dilución 1:10)</em></h4>
+    <p>A partir de una solución madre de <span style="color: yellow;">1000 mg/L</span>, realiza 6 diluciones seriadas al décimo (dividiendo entre 10 en cada tubo de ensayo) y muestra la concentración resultante en cada tubo.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim tubo As Integer
+    Dim concentracion As Float
+
+    concentracion = 1000.0
+    Print "Solucion Madre Inicial: " & concentracion & " mg/L"
+
+    For tubo = 1 To 6
+        concentracion = concentracion / 10.0
+        Print "Tubo #" & tubo & " (Dilucion 1:10^" & tubo & ") -> " & Format$(concentracion, "0.0000") & " mg/L"
+    Next
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio14.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 14:</strong> <em>Crecimiento Exponencial de Cultivo Bacteriano por Horas</em></h4>
+    <p>Una colonia bacteriana en biorreactor duplica su población cada hora. Dada la población inicial en miles de UFC y el número de horas de incubación, proyecta la población hora por hora.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim poblacion As Float
+    Dim horas As Integer
+    Dim h As Integer
+
+    Print "Poblacion inicial (en miles de UFC): ";
+    Input poblacion
+
+    Print "Horas totales de incubacion: ";
+    Input horas
+
+    For h = 1 To horas
+        poblacion = poblacion * 2.0
+        Print "Hora " & h & ": " & Format$(poblacion, "0.0") & " miles de UFC"
+    Next
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio15.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 15:</strong> <em>Integración Numérica de Caudal en Tubería (Suma Discreta)</em></h4>
+    <p>Se mide el caudal de una bomba (en litros/minuto) cada minuto durante <span style="color: yellow;">N minutos</span>. Acumula el volumen total bombeado al tanque en ese lapso.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim minutos As Integer
+    Dim m As Integer
+    Dim caudal As Float
+    Dim volumenTotal As Float
+
+    volumenTotal = 0.0
+
+    Print "Duracion del monitoreo (minutos): ";
+    Input minutos
+
+    For m = 1 To minutos
+        Print "Caudal leido en el minuto " & m & " (L/min): ";
+        Input caudal
+        volumenTotal = volumenTotal + caudal
+    Next
+
+    Print "Volumen total transferido al tanque: " & Format$(volumenTotal, "0.00") & " Litros."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio16.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 16:</strong> <em>Verificación de Número Primo (Divisores Exactos en un Ciclo)</em></h4>
+    <p>Solicita un número entero positivo y cuenta cuántos divisores exactos tiene desde <span style="color: yellow;">1 hasta N</span> usando el operador <span style="color: yellow;">Mod</span>. Si tiene exactamente 2 divisores, es un número primo.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Integer
+    Dim i As Integer
+    Dim divisores As Integer
+
+    divisores = 0
+
+    Print "Ingrese un numero entero positivo: ";
+    Input n
+
+    For i = 1 To n
+        If (n Mod i) = 0 Then
+            divisores = divisores + 1
+        Endif
+    Next
+
+    If divisores = 2 Then
+        Print "El numero " & n & " ES PRIMO."
+    Else
+        Print "El numero " & n & " NO es primo (tiene " & divisores & " divisores)."
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio17.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 17:</strong> <em>Generador de la Sucesión de Fibonacci</em></h4>
+    <p>Imprime los primeros <span style="color: yellow;">N términos</span> de la famosa serie de Fibonacci (0, 1, 1, 2, 3, 5, 8, 13...) actualizando las dos variables anteriores en cada iteración del ciclo.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Integer
+    Dim i As Integer
+    Dim a As Long = 0
+    Dim b As Long = 1
+    Dim siguiente As Long
+
+    Print "Cuantos terminos de Fibonacci desea generar?: ";
+    Input n
+
+    For i = 1 To n
+        Print "Termino " & i & ": " & a
+        siguiente = a + b
+        a = b
+        b = siguiente
+    Next
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio18.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 18:</strong> <em>Coordenadas de Muestreo en Rejilla 2D (Ciclos FOR Anidados)</em></h4>
+    <p>En una bandeja de ensayo de <span style="color: yellow;">3 filas por 4 columnas</span>, utiliza dos ciclos <span style="color: yellow;">For-Next</span> anidados para imprimir las coordenadas <span style="color: yellow;">(Fila, Columna)</span> de cada pozo.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim fila As Integer
+    Dim col As Integer
+
+    Print "Mapa de pozos de la microplaca (3x4):"
+
+    For fila = 1 To 3
+        For col = 1 To 4
+            Print "Pozo [" & fila & ", " & col & "]  ";
+        Next
+        Print "" ' Salto de linea al terminar cada fila
+    Next
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio19.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 19:</strong> <em>Cinética Química de Primer Orden (Concentración vs Tiempo)</em></h4>
+    <p>Evalúa la concentración de un reactivo <span style="color: yellow;">[A] = [A]0 * Exp(-k * t)</span> desde <span style="color: yellow;">t = 0 hasta 60 segundos</span> con intervalos de 10 segundos, para una constante cinética <span style="color: yellow;">k = 0.035 s^-1</span>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim t As Integer
+    Dim a0 As Float = 2.50
+    Dim k As Float = 0.035
+    Dim conc As Float
+
+    Print "Tiempo (s) | Concentracion [A] (mol/L)"
+    Print "--------------------------------------"
+
+    For t = 0 To 60 Step 10
+        conc = a0 * Exp(-k * t)
+        Print "   " & t & " s     |       " & Format$(conc, "0.0000") & " M"
+    Next
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./ForNext/ForNextEjercicio20.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 20:</strong> <em>Paro de Emergencia en Muestreo con Instrucción BREAK</em></h4>
+    <p>Durante un ciclo programado de <span style="color: yellow;">10 mediciones</span> de presión en una línea de vapor, si alguna lectura supera el límite crítico de <span style="color: yellow;">200 bar</span>, interrumpe el ciclo inmediatamente usando <span style="color: yellow;">Break</span>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim i As Integer
+    Dim presion As Float
+
+    For i = 1 To 10
+        Print "Medicion #" & i & " - Ingrese presion (bar): ";
+        Input presion
+
+        If presion > 200.0 Then
+            Print ">> ALERTA DE SOBREPRESION (" & presion & " bar). Abortando ciclo con BREAK."
+            Break
+        Endif
+
+        Print "Presion registrada correctamente."
+    Next
+
+    Print "Fin del monitoreo."
+
+End
+    </code></pre>
+
+    <br><br><br>
+    <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt=""></center>
+    <br><br>
+
+<section>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicio 1: Números del 1 al 100</h4>
+            <p>
+                Escribir un programa que imprima en pantalla todos los números enteros desde el 1 hasta el 100 utilizando un ciclo For-Next.
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Ejercicio 2: Números pares del 2 al 50 (Uso de Step 2)</h4>
+            <p>
+                Utilizar un ciclo For-Next con modificador Step 2 para imprimir únicamente los números pares comprendidos entre el 2 y el 50 inclusive.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Ejercicio 3: Tabla de multiplicar de un número N</h4>
+            <p>
+                Solicitar al usuario un número entero y mostrar su tabla de multiplicar completa desde el 1 hasta el 12.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[4]</span> Ejercicio 4: Suma de los primeros N números naturales</h4>
+            <p>
+                Pedir un número entero positivo N y calcular mediante un ciclo For-Next la suma de todos los números desde 1 hasta N (1 + 2 + 3 + ... + N).
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[5]</span> Ejercicio 5: Suma de pares e impares por separado</h4>
+            <p>
+                Recorrer los números del 1 al 50 en un solo ciclo For-Next. Utilizando un condicional con Mod 2, acumular en una variable la suma de los números pares y en otra la suma de los impares.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[6]</span> Ejercicio 6: Promedio de N calificaciones de laboratorio</h4>
+            <p>
+                Preguntar al profesor cuántos alumnos hay en el grupo, solicitar la calificación de cada uno dentro de un ciclo For-Next y mostrar el promedio general del grupo.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[7]</span> Ejercicio 7: Contador de positivos, negativos y ceros</h4>
+            <p>
+                Pedir al usuario que ingrese 10 números (pueden ser positivos, negativos o cero) y al finalizar el ciclo mostrar cuántos fueron mayores a cero, cuántos menores a cero y cuántos exactamente cero.
+            </p>
+
+            <br><br>
+
+            
+            <h4 style="color: yellow;"><span style="color: orangered;">[8]</span> Ejercicio 8: Potencia mediante multiplicaciones sucesivas</h4>
+            <p>
+                Solicitar un número base X y un exponente entero positivo Y. Calcular el valor de X elevado a la Y multiplicando la base por sí misma Y veces dentro de un ciclo For-Next (sin usar el operador ^).
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[9]</span> Ejercicio 9: Tabla de cuadrados y cubos del 1 al 15</h4>
+            <p>
+                Generar en consola una tabla de tres columnas que muestre el número, su cuadrado y su cubo para todos los enteros desde el 1 hasta el 15.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[10]</span> Ejercicio 10: Serie armónica hasta N términos</h4>
+            <p>
+                Solicitar un entero N y calcular la suma de la serie armónica: S = 1/1 + 1/2 + 1/3 + ... + 1/N usando una variable acumuladora de tipo Float.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[11]</span> Ejercicio 11: Múltiplos de 7 comprendidos entre 1 y 200</h4>
+            <p>
+                Recorrer del 1 al 200 e imprimir todos los números que sean múltiplos exactos de 7, mostrando al final cuántos múltiplos se encontraron en total.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[12]</span> Ejercicio 12: Depreciación lineal de un equipo de laboratorio</h4>
+            <p>
+                Un cromatógrafo cuesta inicialmente $120,000 y se deprecia $12,000 por cada año de uso. Mostrar mediante un ciclo For-Next el valor contable del equipo al final de cada uno de sus 8 años de vida útil.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[13]</span> Ejercicio 13: Ley de enfriamiento por pasos</h4>
+            <p>
+                Una muestra sale de la mufla a 250°C y pierde 15°C por cada minuto que pasa a temperatura ambiente. Mostrar la temperatura minuto a minuto durante los primeros 12 minutos usando un ciclo For-Next.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[14]</span> Ejercicio 14: Cálculo de resistencia equivalente en serie</h4>
+            <p>
+                Preguntar cuántas resistencias están conectadas en serie en un circuito, pedir el valor en Ohmios de cada una dentro de un ciclo For-Next y mostrar la resistencia equivalente total.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[15]</span> Ejercicio 15: Cálculo de resistencia equivalente en paralelo</h4>
+            <p>
+                Preguntar cuántas resistencias están conectadas en paralelo, sumar los inversos (1 / R) de cada resistencia dentro de un ciclo For-Next y al salir del ciclo calcular la resistencia total como el inverso de dicha suma.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[16]</span> Ejercicio 16:Dibujo de un rectángulo de asteriscos (Ciclos anidados)</h4>
+            <p>
+                Solicitar el alto (filas) y el ancho (columnas) y utilizar dos ciclos For-Next anidados para dibujar en pantalla un bloque sólido de caracteres "*".
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[17]</span> Ejercicio 17: Triángulo rectángulo creciente (Ciclos anidados)</h4>
+            <p>
+                Pedir un número de filas N y usar dos ciclos For-Next anidados (donde el ciclo interno vaya desde 1 hasta el número de fila actual) para imprimir una escalera creciente de asteriscos.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[18]</span> Ejercicio 18: Todas las tablas de multiplicar del 1 al 10</h4>
+            <p>
+                Emplear dos ciclos For-Next anidados para generar automáticamente todas las tablas de multiplicar desde la tabla del 1 hasta la tabla del 10.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[19]</span> Ejercicio 19: Control de pH en efluente por horas</h4>
+            <p>
+                Solicitar el pH medido en una descarga industrial durante cada una de las 12 horas del turno. Contar cuántas horas el pH estuvo fuera de la norma ecológica (menor a 6.0 o mayor a 9.0) y mostrar el porcentaje de cumplimiento.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[20]</span> Ejercicio 20: Aproximación del número Euler (e) mediante serie de Taylor</h4>
+            <p>
+                Calcular una aproximación de la constante matemática e = 1 + 1/1! + 1/2! + 1/3! + ... + 1/N! pidiendo al usuario la cantidad de términos N a sumar con un ciclo For-Next.
+            </p>
+
+            <br><br>
+
+
+        </section>
+
+
+
+    <br><br><br>
+
+
+    </main>
+</body>
+</html>

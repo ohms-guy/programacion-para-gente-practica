@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Solucionario: +10 Ejercicios Ciclos Anidados.</title>
+
+
+<link rel="stylesheet" href="../EstilosCapitulos.css">
+<link rel="stylesheet" href="../ParaEnseñarCodigo.css">
+<link rel="stylesheet" href="../MarcadoresGlobales.css">
+
+
+
+
+
+</head>
+
+<style>
+
+.titulo{
+
+    width: 450px;
+
+
+}
+
+
+    .ConsolaEjerc1{
+
+
+        width: 300px;  
+        height: auto; 
+        float: right;
+
+    }
+
+.Portada{
+
+        width: 200px;  
+        height: auto; 
+        float: right;
+
+}
+
+
+
+</style>
+
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="../GrimorioQuimiParaGentePractica.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./CiclosAnidados/titulo.png" alt="">
+            <h5 style="color: black;">CCT / QuimicaGentePractica-Problemario / Octubre-23-26</h5>
+        </center>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>Los <span style="color: yellow;">Ciclos Anidados</span> consisten en colocar un ciclo dentro de otro (por ejemplo, un <span style="color: yellow;">FOR</span> dentro de otro <span style="color: yellow;">FOR</span>). Por cada vuelta que da el <span style="color: yellow;">ciclo externo</span>, el <span style="color: yellow;">ciclo interno</span> se ejecuta por completo de principio a fin. Esta estructura es fundamental para recorrer matrices bidimensionales (filas y columnas), cruzar dos variables experimentales (como Presión y Temperatura), procesar múltiples mediciones de varios lotes o dibujar patrones en consola.
+            <br><br> Antes de pasar a esta parte practica es recomendable entender la estructura FOR-NEXT y los ciclos anidados <a href="../../GrimorioPrograParaGentePractica/DiccionarioGambas/ExplicacionForNext.html"><em style="color: yellow;">[Haz click - Explicacion FOR-NEXT]</em></a>
+            </p>
+
+
+            <br><br><br>
+            <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt=""></center>
+            <br><br>
+            
+            
+        <img class="ConsolaEjerc1 marco-morado" src="./CiclosAnidados/CiclosAnidadosEjercicio01.png" alt="">
+        <br>
+        <h4 style="color: yellow;"><strong>EJEMPLO 1:</strong> <em>Mapeo de Gradilla de Tubos de Ensayo (Filas y Columnas)</em></h4>
+        <p>Una gradilla de laboratorio tiene <span style="color: yellow;">4 filas</span> y <span style="color: yellow;">5 columnas</span>. Utiliza dos ciclos <span style="color: yellow;">For-Next</span> anidados para imprimir en consola las coordenadas <span style="color: yellow;">[Fila, Columna]</span> de los 20 tubos organizados en forma de matriz.</p>
+        
+        <br>
+
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim fila As Integer
+    Dim col As Integer
+
+    Print "=== MAPA DE GRADILLA DE TUBOS (4x5) ==="
+
+    For fila = 1 To 4
+        For col = 1 To 5
+            Print "[F" & fila & ":C" & col & "]  ";
+        Next
+        Print "" ' Salto de linea al terminar cada fila
+    Next
+
+End
+        </code></pre>   
+
+    <br>
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./CiclosAnidados/CiclosAnidadosEjercicio02.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 2:</strong> <em>Tabla Bidimensional de Presión de un Gas Ideal (Volumen vs Temperatura)</em></h4>
+    <p>Calcula la presión (<span style="color: yellow;">P = n * R * T / V</span>) para 1 mol de gas ideal combinando temperaturas de <span style="color: yellow;">300 K a 500 K</span> (ciclo externo, de 100 en 100) y volúmenes de <span style="color: yellow;">2 L a 6 L</span> (ciclo interno, de 2 en 2).</p>
+    <br><br>
+
+        <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim t As Integer
+    Dim v As Integer
+    Dim r As Float = 0.08206
+    Dim p As Float
+
+    Print "Temp (K) \ Vol |    2 L     |    4 L     |    6 L"
+    Print "-----------------------------------------------------"
+
+    For t = 300 To 500 Step 100
+        Print "    " & t & " K      | ";
+        For v = 2 To 6 Step 2
+            p = (1.0 * r * t) / v
+            Print Format$(p, "0.00") & " atm  | ";
+        Next
+        Print ""
+    Next
+
+End
+        </code></pre>
+
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./CiclosAnidados/CiclosAnidadosEjercicio03.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 3:</strong> <em>Control de Calidad por Triplicado en Lotes de Producción</em></h4>
+    <p>Se analizan <span style="color: yellow;">3 lotes</span> químicos (ciclo externo) y a cada lote se le realizan <span style="color: yellow;">3 mediciones de pH</span> por triplicado (ciclo interno). Calcula y muestra el pH promedio de cada lote de manera individual.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim lote As Integer
+    Dim replica As Integer
+    Dim ph As Float
+    Dim sumaPh As Float
+    Dim promedioLote As Float
+
+    For lote = 1 To 3
+        sumaPh = 0.0
+        Print "--- Evaluando Lote Quimico #" & lote & " ---"
+
+        For replica = 1 To 3
+            Print "  Ingrese pH de la replica " & replica & ": ";
+            Input ph
+            sumaPh = sumaPh + ph
+        Next
+
+        promedioLote = sumaPh / 3.0
+        Print ">> Promedio del Lote #" & lote & ": pH = " & Format$(promedioLote, "0.00")
+        Print ""
+    Next
+
+End
+    </code></pre>
+
+
+    
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./CiclosAnidados/CiclosAnidadosEjercicio04.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 4:</strong> <em>Triángulo de Niveles Energéticos (Límite Interno Dependiente del Externo)</em></h4>
+    <p>Pide al usuario un número de niveles <span style="color: yellow;">N</span>. El ciclo externo recorre desde el nivel 1 hasta <span style="color: yellow;">N</span>, mientras que el ciclo interno imprime tantos orbitales (<span style="color: yellow;">[*]</span>) como indique el número de fila actual.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Integer
+    Dim nivel As Integer
+    Dim subnivel As Integer
+
+    Print "Ingrese la cantidad de niveles energeticos (1 - 10): ";
+    Input n
+
+    For nivel = 1 To n
+        Print "Nivel " & nivel & ": ";
+        For subnivel = 1 To nivel
+            Print "[*] ";
+        Next
+        Print ""
+    Next
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./CiclosAnidados/CiclosAnidadosEjercicio05.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 5:</strong> <em>Combinaciones Estequiométricas para Neutralización Exacta (Búsqueda Exhaustiva)</em></h4>
+    <p>Se busca encontrar todas las combinaciones enteras de moles de un reactivo A (de 1 a 10) y de un reactivo B (de 1 a 10) tales que cumplan la relación estequiométrica <span style="color: yellow;">2*A + 3*B = 24</span>.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim a As Integer
+    Dim b As Integer
+
+    Print "Combinaciones enteras que cumplen 2A + 3B = 24:"
+    Print "-----------------------------------------------"
+
+    For a = 1 To 10
+        For b = 1 To 10
+            If (2 * a) + (3 * b) = 24 Then
+                Print "Solucion encontrada -> Moles de A: " & a & " | Moles de B: " & b
+            Endif
+        Next
+    Next
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./CiclosAnidados/CiclosAnidadosEjercicio06.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 6:</strong> <em>Matriz Identidad Diagonal para Calibración Multicanal</em></h4>
+    <p>Genera una matriz cuadrada de tamaño <span style="color: yellow;">N x N</span> donde la diagonal principal (cuando <span style="color: yellow;">fila = columna</span>) tenga un <span style="color: yellow;">1</span> (canal activo) y el resto de posiciones tenga un <span style="color: yellow;">0</span> (canal sin interferencia).</p>
+    <br><br>
+    <pre class="pre-grande"><code> 
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Integer
+    Dim i As Integer
+    Dim j As Integer
+
+    Print "Ingrese dimension N de la matriz cuadrada: ";
+    Input n
+
+    For i = 1 To n
+        For j = 1 To n
+            If i = j Then
+                Print " 1 ";
+            Else
+                Print " 0 ";
+            Endif
+        Next
+        Print ""
+    Next
+
+End
+    </code></pre>
+
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./CiclosAnidados/CiclosAnidadosEjercicio07.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 7:</strong> <em>Monitoreo Térmico de 3 Hornos durante 4 Horas (Máximo Global y por Equipo)</em></h4>
+    <p>En una planta metalúrgica se supervisan <span style="color: yellow;">3 muflas</span> (ciclo externo) tomando <span style="color: yellow;">4 lecturas horarias</span> a cada una (ciclo interno). Determina cuál fue la temperatura más alta registrada en toda la planta y en qué mufla ocurrió.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim mufla As Integer
+    Dim hora As Integer
+    Dim temp As Float
+    Dim maxGlobal As Float = -999.0
+    Dim muflaMax As Integer = 1
+
+    For mufla = 1 To 3
+        Print "=== Lecturas de la Mufla #" & mufla & " ==="
+        For hora = 1 To 4
+            Print "  Hora " & hora & " - Temperatura (°C): ";
+            Input temp
+
+            If temp > maxGlobal Then
+                maxGlobal = temp
+                muflaMax = mufla
+            Endif
+        Next
+    Next
+
+    Print "--------------------------------------------------"
+    Print "Pico termico global: " & maxGlobal & " °C (Registrado en Mufla #" & muflaMax & ")"
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./CiclosAnidados/CiclosAnidadosEjercicio08.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 8:</strong> <em>Buscador de Números Primos en un Rango (Doble Ciclo de Divisibilidad)</em></h4>
+    <p>Encuentra e imprime todos los números primos comprendidos entre <span style="color: yellow;">2 y 50</span>. El ciclo externo recorre cada número candidato y el ciclo interno cuenta cuántos divisores exactos tiene.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim num As Integer
+    Dim div As Integer
+    Dim contDivisores As Integer
+
+    Print "Numeros primos entre 2 y 50:"
+
+    For num = 2 To 50
+        contDivisores = 0
+
+        For div = 1 To num
+            If (num Mod div) = 0 Then
+                contDivisores = contDivisores + 1
+            Endif
+        Next
+
+        If contDivisores = 2 Then
+            Print num & "  ";
+        Endif
+    Next
+
+    Print ""
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./CiclosAnidados/CiclosAnidadosEjercicio09.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 9:</strong> <em>Simulación de Cronómetro de Reacción (Minutos y Segundos)</em></h4>
+    <p>Simula el avance de un reloj digital desde el minuto <span style="color: yellow;">00:00</span> hasta <span style="color: yellow;">02:59</span> utilizando el ciclo externo para los minutos (0 a 2) y el ciclo interno para los segundos (0 a 59 en pasos de 15 s para visualización rápida).</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim min As Integer
+    Dim seg As Integer
+
+    Print "Iniciando cronometro de reaccion quimica:"
+
+    For min = 0 To 2
+        For seg = 0 To 45 Step 15
+            Print "Tiempo transcurrido -> " & Format$(min, "00") & ":" & Format$(seg, "00") & " min"
+        Next
+    Next
+
+    Print ">> Fin del tiempo de residencia."
+
+End
+</code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./CiclosAnidados/CiclosAnidadosEjercicio10.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 10:</strong> <em>Dibujo de Marco de Contención (Bordes de un Rectángulo Hueco)</em></h4>
+    <p>Pide el alto y ancho de una cámara de aislamiento y dibuja únicamente su perímetro exterior con caracteres <span style="color: yellow;">#</span>, dejando el interior vacío con espacios.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim alto As Integer
+    Dim ancho As Integer
+    Dim f As Integer
+    Dim c As Integer
+
+    Print "Ingrese alto del marco (filas >= 3): ";
+    Input alto
+    Print "Ingrese ancho del marco (columnas >= 3): ";
+    Input ancho
+
+    For f = 1 To alto
+        For c = 1 To ancho
+            If f = 1 Or If f = alto Or If c = 1 Or If c = ancho Then
+                Print "# ";
+            Else
+                Print "  ";
+            Endif
+        Next
+        Print ""
+    Next
+
+End
+    </code></pre>
+
+    <br><br><br>
+    <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt=""></center>
+    <br><br>
+
+<section>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicio 1: Todas las tablas de multiplicar del 1 al 10</h4>
+            <p>
+                Utilizar dos ciclos For-Next anidados para mostrar en pantalla las tablas de multiplicar completas desde la tabla del 1 hasta la tabla del 10 (cada una multiplicada del 1 al 10).
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Ejercicio 2: Cuadrado sólido de caracteres</h4>
+            <p>
+                Solicitar un número entero N y dibujar en consola un cuadrado sólido de N filas por N columnas utilizando el carácter "+" mediante dos ciclos anidados.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Ejercicio 3: Triángulo rectángulo invertido (Decreciente)</h4>
+            <p>
+                Pedir al usuario un número de filas N. Imprimir un triángulo de asteriscos que comience con N asteriscos en la primera fila y disminuya en uno por cada fila hasta llegar a 1 en la última.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[4]</span> Ejercicio 4: Promedio de calificaciones de N alumnos con M materias</h4>
+            <p>
+                Preguntar cuántos estudiantes hay en un grupo (N) y cuántas materias cursó cada uno (M). Usar ciclos anidados para capturar las calificaciones, mostrar el promedio individual de cada alumno y al final el promedio general del grupo.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[5]</span> Ejercicio 5: Tablero de ajedrez químico (Patrón alternado)</h4>
+            <p>
+                Pedir el tamaño N de una cuadrícula y mostrar un patrón alternado de casillas "[X]" y "[O]" de N x N verificando si la suma de (fila + columna) es par o impar con el operador Mod.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[6]</span> Ejercicio 6: Sumatoria de factoriales (1! + 2! + 3! + ... + N!)</h4>
+            <p>
+                Solicitar un número entero N. Utilizar un ciclo externo para recorrer desde 1 hasta N y un ciclo interno para calcular el factorial de cada número, acumulando la suma total de dichos factoriales.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[7]</span> Ejercicio 7: Producción semanal de varias líneas de envasado</h4>
+            <p>
+                Una planta cuenta con 4 líneas de envasado (ciclo externo) y registra la producción diaria durante los 5 días hábiles de la semana (ciclo interno). Calcular el total envasado por cada línea y el gran total de la planta.
+            </p>
+
+            <br><br>
+
+            
+            <h4 style="color: yellow;"><span style="color: orangered;">[8]</span> Ejercicio 8: Ternas pitagóricas hasta un límite N</h4>
+            <p>
+                Mediante ciclos anidados que recorran los catetos a y b desde 1 hasta 30, encontrar e imprimir los pares de catetos cuya suma de cuadrados (a^2 + b^2) tenga una raíz cuadrada entera exacta.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[9]</span> Ejercicio 9: Pirámide numérica por renglones</h4>
+            <p>
+                Solicitar un número entero N (entre 1 y 9) y generar una escalera numérica donde la fila 1 imprima "1", la fila 2 imprima "1 2", la fila 3 imprima "1 2 3", y así sucesivamente hasta N.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[10]</span> Ejercicio 10: Matriz de ley de Ohm (Voltaje vs Resistencia)</h4>
+            <p>
+                Construir una tabla de doble entrada que muestre la corriente eléctrica (I = V / R) variando el Voltaje desde 10 V hasta 50 V (de 10 en 10, ciclo externo) y la Resistencia desde 5 Ohmios hasta 25 Ohmios (de 5 en 5, ciclo interno).
+            </p>
+
+            <br><br>
+
+
+        </section>
+
+
+
+    <br><br><br>
+
+
+    </main>
+</body>
+</html>

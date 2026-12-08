@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Solucionario: +10 Ejercicios SELECT-CASE.</title>
+
+<link rel="stylesheet" href="../EstilosCapitulos.css">
+<link rel="stylesheet" href="../ParaEnseñarCodigo.css">
+<link rel="stylesheet" href="../MarcadoresGlobales.css">
+
+
+
+
+
+
+</head>
+
+<style>
+
+.titulo{
+
+    width: 450px;
+
+
+}
+
+
+    .ConsolaEjerc1{
+
+
+        width: 300px;  
+        height: auto; 
+        float: right;
+
+    }
+
+.Portada{
+
+        width: 200px;  
+        height: auto; 
+        float: right;
+
+}
+
+
+
+</style>
+
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="../GrimorioQuimiParaGentePractica.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./SelectCase/titulo.png" alt="">
+            <h5 style="color: black;">CCT / QuimicaGentePractica-Problemario / Octubre-23-26</h5>
+        </center>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>La estructura <span style="color: yellow;">SELECT-CASE</span> es la alternativa más ordenada y legible cuando necesitamos evaluar una misma variable frente a múltiples opciones o intervalos. A diferencia de encadenar muchos <span style="color: yellow;">ELSE IF</span>, con <span style="color: yellow;">Select Case</span> podemos comparar valores exactos, listas separadas por comas, rangos continuos con <span style="color: yellow;">To</span> y capturar cualquier valor no previsto mediante <span style="color: yellow;">Case Else</span>.
+            <br><br> Antes de pasar a esta parte practica es recomendable entender la estructura SELECT-CASE <a href="../../GrimorioPrograParaGentePractica/DiccionarioGambas/ExplicacionSelectCase.html"><em style="color: yellow;">[Haz click - Explicacion SELECT-CASE]</em></a>
+            </p>
+
+
+            <br><br><br>
+            <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt=""></center>
+            <br><br>
+            
+            
+        <img class="ConsolaEjerc1 marco-morado" src="./SelectCase/SelectCaseEjercicio01.png" alt="">
+        <br>
+        <h4 style="color: yellow;"><strong>EJEMPLO 1:</strong> <em>Identificador de Gases Nobles por Número Atómico (Casos exactos)</em></h4>
+        <p>Solicita al usuario un número atómico (<span style="color: yellow;">Z</span>). Si corresponde a uno de los primeros seis gases nobles (2, 10, 18, 36, 54 o 86), muestra su nombre y símbolo químico. En cualquier otro caso, indica que el número ingresado no pertenece a ese grupo.</p>
+        
+        <br>
+
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim z As Integer
+
+    Print "Ingrese el numero atomico (Z): ";
+    Input z
+
+    Select Case z
+        Case 2
+            Print "Elemento: Helio (He) - Gas Noble"
+        Case 10
+            Print "Elemento: Neon (Ne) - Gas Noble"
+        Case 18
+            Print "Elemento: Argon (Ar) - Gas Noble"
+        Case 36
+            Print "Elemento: Kripton (Kr) - Gas Noble"
+        Case 54
+            Print "Elemento: Xenon (Xe) - Gas Noble"
+        Case 86
+            Print "Elemento: Radon (Rn) - Gas Noble"
+        Case Else
+            Print "El numero atomico " & z & " NO corresponde a un gas noble tradicional."
+    End Select
+
+End
+        </code></pre>   
+
+    <br>
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./SelectCase/SelectCaseEjercicio02.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 2:</strong> <em>Rombo de Seguridad NFPA 704 - Riesgo de Inflamabilidad (0 a 4)</em></h4>
+    <p>El diamante de peligro NFPA clasifica la inflamabilidad de un reactivo en una escala entera del <span style="color: yellow;">0 al 4</span>. Pide el nivel registrado en la etiqueta y despliega su significado técnico.</p>
+    <br><br>
+
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim nivel As Byte
+
+    Print "Ingrese grado de inflamabilidad NFPA (0 - 4): ";
+    Input nivel
+
+    Select Case nivel
+        Case 0
+            Print "Grado 0: No se inflama (ej. Agua, Tetracloruro de carbono)."
+        Case 1
+            Print "Grado 1: Debe precalentarse sobre 93 °C para arder (ej. Aceite mineral)."
+        Case 2
+            Print "Grado 2: Entra en ignicion al calentarse moderadamente, entre 38 y 93 °C (ej. Diesel)."
+        Case 3
+            Print "Grado 3: Liquidos y solidos que pueden encenderse a temperatura ambiente (ej. Acetona)."
+        Case 4
+            Print "Grado 4: Extremadamente inflamable, se vaporiza rapido a presion normal (ej. Propano)."
+        Case Else
+            Print "Error: El codigo NFPA solo admite valores del 0 al 4."
+    End Select
+
+    Wait 20
+
+End
+        </code></pre>
+
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./SelectCase/SelectCaseEjercicio03.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 3:</strong> <em>Menú de Conversión de Unidades de Presión (Menú numérico)</em></h4>
+    <p>Diseña un menú interactivo que reciba una presión en <span style="color: yellow;">atmósferas (atm)</span> y permita convertirla según la opción elegida:
+        <br><span style="color: yellow;">1:</span> Pascales (Pa).
+        <br><span style="color: yellow;">2:</span> Milímetros de mercurio / Torr (mmHg).
+        <br><span style="color: yellow;">3:</span> Libras por pulgada cuadrada (psi).
+        <br><span style="color: yellow;">4:</span> Bares (bar).
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim atm As Float
+    Dim opcion As Integer
+    Dim resultado As Float
+
+    Print "Ingrese la presion en atmosferas (atm): ";
+    Input atm
+
+    Print "Seleccione unidad de destino:"
+    Print "1 = Pascales (Pa) | 2 = mmHg | 3 = psi | 4 = bar"
+    Input opcion
+
+    Select Case opcion
+        Case 1
+            resultado = atm * 101325.0
+            Print atm & " atm = " & Format$(resultado, "0.00") & " Pa"
+        Case 2
+            resultado = atm * 760.0
+            Print atm & " atm = " & Format$(resultado, "0.00") & " mmHg"
+        Case 3
+            resultado = atm * 14.6959
+            Print atm & " atm = " & Format$(resultado, "0.00") & " psi"
+        Case 4
+            resultado = atm * 1.01325
+            Print atm & " atm = " & Format$(resultado, "0.000") & " bar"
+        Case Else
+            Print "Error: Opcion de menu no valida (seleccione 1 a 4)."
+    End Select
+
+End
+    </code></pre>
+
+
+    
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./SelectCase/SelectCaseEjercicio04.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 4:</strong> <em>Clasificación de Soluciones según Escala de pH (Rangos con To)</em></h4>
+    <p>Utilizando la cláusula <span style="color: yellow;">To</span> dentro de <span style="color: yellow;">Select Case</span>, clasifica el valor entero de pH (de 0 a 14) en cinco niveles químicos:
+        <br><span style="color: yellow;">-</span> De 0 a 2: Ácido Fuerte.
+        <br><span style="color: yellow;">-</span> De 3 a 6: Ácido Débil.
+        <br><span style="color: yellow;">-</span> Exactamente 7: Neutro.
+        <br><span style="color: yellow;">-</span> De 8 a 11: Base Débil.
+        <br><span style="color: yellow;">-</span> De 12 a 14: Base Fuerte.
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim ph As Integer
+
+    Print "Ingrese el valor entero de pH (0 - 14): ";
+    Input ph
+
+    Select Case ph
+        Case 0 To 2
+            Print "Clasificacion: ACIDO FUERTE (Alta concentracion de iones H+)."
+        Case 3 To 6
+            Print "Clasificacion: ACIDO DEBIL."
+        Case 7
+            Print "Clasificacion: NEUTRO (Equilibrio ionico como el agua pura)."
+        Case 8 To 11
+            Print "Clasificacion: BASE DEBIL (Alcalinidad moderada)."
+        Case 12 To 14
+            Print "Clasificacion: BASE FUERTE (Altamente caustico)."
+        Case Else
+            Print "Error: El valor ingresado esta fuera de la escala estandar (0 - 14)."
+    End Select
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./SelectCase/SelectCaseEjercicio05.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 5:</strong> <em>Identificación de Grupo en la Tabla Periódica (Listas separadas por coma)</em></h4>
+    <p>Un mismo <span style="color: yellow;">Case</span> puede agrupar varios valores separados por coma. Pide el número de grupo IUPAC (del 1 al 18) y determina a qué familia química pertenece el elemento.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim grupo As Integer
+
+    Print "Ingrese el numero de grupo de la Tabla Periodica (1 - 18): ";
+    Input grupo
+
+    Select Case grupo
+        Case 1
+            Print "Grupo 1: Metales Alcalinos (excepto Hidrogeno)."
+        Case 2
+            Print "Grupo 2: Metales Alcalinoterreos."
+        Case 3 To 12
+            Print "Grupos 3 al 12: Metales de Transicion (Bloque d)."
+        Case 13, 14, 15
+            Print "Grupos 13, 14 y 15: Terreos, Carbonoideos y Nitrogenoideos."
+        Case 16
+            Print "Grupo 16: Calcogenos o Anfígenos."
+        Case 17
+            Print "Grupo 17: Halogenos."
+        Case 18
+            Print "Grupo 18: Gases Nobles."
+        Case Else
+            Print "Error: La tabla periodica solo tiene grupos numerados del 1 al 18."
+    End Select
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./SelectCase/SelectCaseEjercicio06.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 6:</strong> <em>Color de Cilindros de Gases Industriales (Evaluación de Cadenas String)</em></h4>
+    <p><span style="color: yellow;">Select Case</span> también funciona con cadenas de texto (<span style="color: yellow;">String</span>). Solicita el código de letra de un cilindro de gas comprimido (convirtiéndolo a mayúsculas con <span style="color: yellow;">UCase$</span>) y muestra el gas contenido y color normativo.</p>
+    <br><br>
+    <pre class="pre-grande"><code> 
+' Gambas module file
+
+Public Sub Main()
+
+    Dim codigo As String
+
+    Print "Ingrese letra identificadora del cilindro (O, N, H, A, C): ";
+    Input codigo
+
+    Select Case UCase$(codigo)
+        Case "O"
+            Print "Gas: OXIGENO MEDICINAL / INDUSTRIAL | Ojiva: Verde o Blanco."
+        Case "N"
+            Print "Gas: NITROGENO INERTE | Ojiva: Negro."
+        Case "H"
+            Print "Gas: HIDROGENO (Inflamable) | Ojiva: Rojo."
+        Case "A"
+            Print "Gas: ARGON DE SOLDADURA | Ojiva: Verde Oscuro."
+        Case "C"
+            Print "Gas: DIOXIDO DE CARBONO (CO2) | Ojiva: Gris Plateado."
+        Case Else
+            Print "Codigo no reconocido en el catalogo del almacen."
+    End Select
+
+End
+    </code></pre>
+
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./SelectCase/SelectCaseEjercicio07.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 7:</strong> <em>Cálculo de Geometría Molecular VSEPR según Número Estérico</em></h4>
+    <p>En química inorgánica, el número estérico (de 2 a 6) de un átomo central sin pares libres determina su geometría espacial y ángulos de enlace:</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim numEsterico As Integer
+
+    Print "Ingrese el numero esterico del atomo central (2 - 6): ";
+    Input numEsterico
+
+    Select Case numEsterico
+        Case 2
+            Print "Hibridacion: sp | Geometria: LINEAL | Angulo: 180° (ej. CO2, BeCl2)."
+        Case 3
+            Print "Hibridacion: sp2 | Geometria: TRIGONAL PLANA | Angulo: 120° (ej. BF3)."
+        Case 4
+            Print "Hibridacion: sp3 | Geometria: TETRAEDRICA | Angulo: 109.5° (ej. CH4)."
+        Case 5
+            Print "Hibridacion: sp3d | Geometria: BIPIRAMIDAL TRIGONAL | Angulos: 90° y 120° (ej. PCl5)."
+        Case 6
+            Print "Hibridacion: sp3d2 | Geometria: OCTAEDRICA | Angulo: 90° (ej. SF6)."
+        Case Else
+            Print "Numero esterico fuera del rango comun de coordinacion (2 a 6)."
+    End Select
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./SelectCase/SelectCaseEjercicio08.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 8:</strong> <em>Días del Mes para Planificación de Mantenimiento de Planta</em></h4>
+    <p>Solicita el número de mes (1 al 12) y agrupa en listas separadas por coma los meses que tienen 31 días, los que tienen 30 días y el caso especial de febrero (mes 2).</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim mes As Integer
+
+    Print "Ingrese el numero del mes a programar (1 - 12): ";
+    Input mes
+
+    Select Case mes
+        Case 1, 3, 5, 7, 8, 10, 12
+            Print "El mes seleccionado cuenta con 31 dias operativos."
+        Case 4, 6, 9, 11
+            Print "El mes seleccionado cuenta con 30 dias operativos."
+        Case 2
+            Print "Febrero: Cuenta con 28 dias (o 29 dias en anio bisiesto)."
+        Case Else
+            Print "Error: Numero de mes inexistente (debe ser entre 1 y 12)."
+    End Select
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./SelectCase/SelectCaseEjercicio09.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 9:</strong> <em>Selector de Velocidad de Centrífuga de Laboratorio (Rangos en RPM)</em></h4>
+    <p>Clasifica el régimen de operación de una centrífuga según las revoluciones por minuto (<span style="color: yellow;">RPM</span>) configuradas por el analista:
+        <br><span style="color: yellow;">-</span> 0: Equipo detenido.
+        <br><span style="color: yellow;">-</span> 1 a 3,000 RPM: Sedimentación celular suave.
+        <br><span style="color: yellow;">-</span> 3,001 a 10,000 RPM: Separación de precipitados y suero.
+        <br><span style="color: yellow;">-</span> 10,001 a 25,000 RPM: Ultracentrifugación de alta velocidad.
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim rpm As Integer
+
+    Print "Ingrese la velocidad de la centrifuga (0 - 25000 RPM): ";
+    Input rpm
+
+    Select Case rpm
+        Case 0
+            Print "ESTADO: Rotor detenido. Seguro de tapa liberado."
+        Case 1 To 3000
+            Print "REGIMEN BAJO: Sedimentacion suave de celulas completas."
+        Case 3001 To 10000
+            Print "REGIMEN MEDIO: Separacion estandar de sueros y precipitados."
+        Case 10001 To 25000
+            Print "REGIMEN ALTO: Microcentrifugacion / separacion subcelular."
+        Case Else
+            Print "ERROR CRITICO: Velocidad fuera del limite mecanico del rotor."
+    End Select
+
+End
+</code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./SelectCase/SelectCaseEjercicio10.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 10:</strong> <em>Calculadora de Ley de Ohm con Selección de Incógnita</em></h4>
+    <p>Diseña un asistente para circuitos eléctricos donde el usuario elija qué variable desea calcular mediante un carácter (<span style="color: yellow;">V, I, R</span>) y luego ingrese los dos datos restantes:</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim opcion As String
+    Dim v As Float
+    Dim i As Float
+    Dim r As Float
+
+    Print "Que magnitud desea calcular? (V = Voltaje, I = Corriente, R = Resistencia): ";
+    Input opcion
+
+    Select Case UCase$(opcion)
+        Case "V"
+            Print "Ingrese Corriente (Amperios): ";
+            Input i
+            Print "Ingrese Resistencia (Ohmios): ";
+            Input r
+            v = i * r
+            Print "Voltaje resultante: " & Format$(v, "0.00") & " V"
+
+        Case "I"
+            Print "Ingrese Voltaje (Voltios): ";
+            Input v
+            Print "Ingrese Resistencia (Ohmios): ";
+            Input r
+            If r = 0 Then
+                Print "Error: La resistencia no puede ser cero (cortocircuito)."
+            Else
+                i = v / r
+                Print "Corriente resultante: " & Format$(i, "0.000") & " A"
+            Endif
+
+        Case "R"
+            Print "Ingrese Voltaje (Voltios): ";
+            Input v
+            Print "Ingrese Corriente (Amperios): ";
+            Input i
+            If i = 0 Then
+                Print "Error: La corriente no puede ser cero (circuito abierto)."
+            Else
+                r = v / i
+                Print "Resistencia resultante: " & Format$(r, "0.00") & " Ohmios"
+            Endif
+
+        Case Else
+            Print "Opcion invalida. Ingrese unicamente V, I o R."
+    End Select
+
+End
+    </code></pre>
+
+    <br><br><br>
+    <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt=""></center>
+    <br><br>
+
+<section>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicio 1: Día de la semana (Casos exactos 1 al 7)</h4>
+            <p>
+                Solicitar al usuario un número entero del 1 al 7 y mostrar el nombre del día correspondiente (1 = Lunes, 2 = Martes... 7 = Domingo). Si ingresa un número fuera de ese rango, mostrar con Case Else "Número de día inválido".
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Ejercicio 2: Calculadora aritmética básica (Selección por símbolo)</h4>
+            <p>
+                Pedir dos números reales y luego un carácter que indique la operación a realizar ("+", "-", "*", "/"). Utilizar Select Case para ejecutar la operación elegida y mostrar el resultado, validando la división entre cero.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Ejercicio 3: Calificación cualitativa con rangos (Cláusula To)</h4>
+            <p>
+                Leer una calificación entera entre 0 y 100 y clasificar el desempeño del estudiante usando Select Case con rangos: 0 To 59 "Reprobado", 60 To 74 "Suficiente", 75 To 89 "Notable", y 90 To 100 "Excelente".
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[4]</span> Ejercicio 4: Vocal o consonante (Listas separadas por coma)</h4>
+            <p>
+                Solicitar al usuario que ingrese una sola letra. Usando Select Case y UCase$, agrupar en un caso las vocales ("A", "E", "I", "O", "U") para mostrar "Es una vocal", y usar Case Else para indicar "Es una consonante u otro carácter".
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[5]</span> Ejercicio 5: Conversor de escalas de temperatura (Menú de opciones)</h4>
+            <p>
+                Pedir una temperatura en grados Celsius y mostrar un menú con tres opciones: 1) Convertir a Fahrenheit, 2) Convertir a Kelvin, 3) Convertir a Rankine. Resolver la selección mediante Select Case.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[6]</span> Ejercicio 6: Prefijos del Sistema Internacional por exponente</h4>
+            <p>
+                Solicitar el exponente en base 10 de una magnitud física (-9, -6, -3, 3, 6, 9) y mostrar con Select Case el prefijo del Sistema Internacional correspondiente (nano, micro, mili, kilo, mega, giga).
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[7]</span> Ejercicio 7: Costo de envío por zona geográfica</h4>
+            <p>
+                Una empresa de paquetería divide sus envíos de reactivos en 5 zonas (1 = América del Norte $15/kg, 2 = América Central $18/kg, 3 = América del Sur $22/kg, 4 = Europa $30/kg, 5 = Asia $35/kg). Pedir el peso del paquete y el número de zona para calcular el costo total.
+            </p>
+
+            <br><br>
+
+            
+            <h4 style="color: yellow;"><span style="color: orangered;">[8]</span> Ejercicio 8: Estaciones del año según el número de mes</h4>
+            <p>
+                Solicitar el número de un mes (1 al 12) y agrupar con comas en un Select Case las estaciones del hemisferio norte: Invierno (12, 1, 2), Primavera (3, 4, 5), Verano (6, 7, 8) y Otoño (9, 10, 11).
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[9]</span> Ejercicio 9: Tipo de hidrocarburo según número de carbonos</h4>
+            <p>
+                Pedir al usuario la cantidad de átomos de carbono (del 1 al 8) de un alcano lineal y mostrar su prefijo IUPAC correspondiente (1 = Metano, 2 = Etano, 3 = Propano, 4 = Butano, 5 = Pentano, 6 = Hexano, 7 = Heptano, 8 = Octano).
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[10]</span> Ejercicio 10: Nivel de ruido industrial en decibeles (Rangos con To)</h4>
+            <p>
+                Leer el nivel de presión sonora en decibeles enteros (dB) dentro de una planta y clasificarlo con Select Case: 0 To 60 "Ambiente silencioso / seguro", 61 To 84 "Ruido moderado (sin equipo obligatorio)", 85 To 110 "Uso obligatorio de tapones auditivos", y 111 To 140 "Peligro de daño auditivo inmediato (Doble protección)".
+            </p>
+
+            <br><br>
+
+
+        </section>
+
+
+
+    <br><br><br>
+
+
+    </main>
+</body>
+</html>

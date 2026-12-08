@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Solucionario: +30 Ejercicios WHILE-WEND.</title>
+
+<link rel="stylesheet" href="../EstilosCapitulos.css">
+<link rel="stylesheet" href="../ParaEnseñarCodigo.css">
+<link rel="stylesheet" href="../MarcadoresGlobales.css">
+
+
+
+
+</head>
+
+<style>
+
+.titulo{
+
+    width: 450px;
+
+
+}
+
+
+    .ConsolaEjerc1{
+
+
+        width: 300px;  
+        height: auto; 
+        float: right;
+
+    }
+
+.Portada{
+
+        width: 200px;  
+        height: auto; 
+        float: right;
+
+}
+
+
+
+</style>
+
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="../GrimorioQuimiParaGentePractica.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./WhileWend/titulo.png" alt="">
+            <h5 style="color: black;">CCT / QuimicaGentePractica-Problemario / Octubre-23-26</h5>
+        </center>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>El ciclo <span style="color: yellow;">WHILE-WEND</span> (Mientras - Fin Mientras) se utiliza cuando <span style="color: yellow;">no sabemos de antemano cuántas iteraciones</span> serán necesarias, ya que la repetición depende de que una condición lógica siga siendo verdadera. Es ideal para esperar a que un sensor alcance un punto de consigna, validar entradas del usuario hasta que ingrese un dato correcto, procesar datos con un valor centinela o ejecutar métodos numéricos hasta converger.
+            <br><br> Antes de pasar a esta parte practica es recomendable entender la estructura WHILE-WEND <a href="../../GrimorioPrograParaGentePractica/DiccionarioGambas/ExplicacionWhileWend.html"><em style="color: yellow;">[Haz click - Explicacion WHILE-WEND]</em></a>
+            </p>
+
+
+            <br><br><br>
+            <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt=""></center>
+            <br><br>
+            
+            
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio01.png" alt="">
+        <br>
+        <h4 style="color: yellow;"><strong>EJEMPLO 1:</strong> <em>Validación de Escala de pH (Filtro de Entrada con While)</em></h4>
+        <p>Solicita un valor de pH al usuario. Mientras el número ingresado sea menor a 0.0 o mayor a 14.0, vuelve a pedirlo mostrando un mensaje de error hasta que ingrese un dato válido.</p>
+        
+        <br>
+
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim ph As Float
+
+    Print "Ingrese el pH de la muestra (0.0 a 14.0): ";
+    Input ph
+
+    While ph < 0.0 Or ph > 14.0
+        Print "Error: Valor fuera de escala quimica. Intente de nuevo (0 - 14): ";
+        Input ph
+    Wend
+
+    Print "pH valido registrado correctamente: " & ph
+
+End
+        </code></pre>   
+
+    <br>
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio02.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 2:</strong> <em>Titulación Ácido-Base hasta Punto de Equivalencia</em></h4>
+    <p>Una solución ácida inicia con pH = 2.0. En cada iteración el usuario agrega un volumen de base que incrementa el pH. El ciclo <span style="color: yellow;">While</span> continúa pidiendo adiciones mientras el pH sea menor a 7.0.</p>
+    <br><br>
+
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim ph As Float = 2.0
+    Dim gotas As Integer
+    Dim totalGotas As Integer = 0
+
+    Print "Iniciando titulacion (pH inicial = 2.0)"
+
+    While ph < 7.0
+        Print "pH actual: " & Format$(ph, "0.00") & " -> Cuantas gotas de NaOH agrega?: ";
+        Input gotas
+        totalGotas = totalGotas + gotas
+        ph = ph + (gotas * 0.25)
+    Wend
+
+    Print ">> Punto de equivalencia alcanzado (pH = " & Format$(ph, "0.00") & ") con " & totalGotas & " gotas."
+
+End
+        </code></pre>
+
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio03.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 3:</strong> <em>Suma de Masas con Valor Centinela (Terminar con 0)</em></h4>
+    <p>Permite pesar una cantidad indefinida de muestras en la balanza. El usuario ingresa pesos en gramos y el ciclo suma todos los valores hasta que el analista ingresa <span style="color: yellow;">0</span> para finalizar.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim masa As Float
+    Dim sumaTotal As Float = 0.0
+    Dim contador As Integer = 0
+
+    Print "Ingrese masa de la muestra en gramos (0 para terminar): ";
+    Input masa
+
+    While masa <> 0.0
+        sumaTotal = sumaTotal + masa
+        contador = contador + 1
+        Print "Ingrese siguiente masa (0 para terminar): ";
+        Input masa
+    Wend
+
+    Print "Muestras pesadas: " & contador & " | Masa total: " & Format$(sumaTotal, "0.000") & " g"
+
+End
+    </code></pre>
+
+
+    
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio04.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 4:</strong> <em>Llenado de Tanque de Almacenamiento hasta Capacidad Segura</em></h4>
+    <p>Un tanque de 500 litros está inicialmente vacío. Mientras el volumen acumulado sea menor a 450 litros (90% de capacidad segura), solicita el volumen de cada carga y actualiza el nivel.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim nivel As Float = 0.0
+    Dim carga As Float
+
+    While nivel < 450.0
+        Print "Nivel actual: " & nivel & " L / 500 L. Ingrese litros a bombear: ";
+        Input carga
+        nivel = nivel + carga
+    Wend
+
+    Print ">> Tanque en nivel operativo de seguridad (" & nivel & " L). Cerrando valvula."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio05.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 5:</strong> <em>Enfriamiento Newtoniano hasta Temperatura Ambiente</em></h4>
+    <p>Un crisol sale del horno a 300°C hacia un cuarto a 25°C. En cada minuto pierde el 12% de la diferencia térmica respecto al ambiente. Calcula con un ciclo <span style="color: yellow;">While</span> cuántos minutos tarda en bajar de 35°C.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim temp As Float = 300.0
+    Dim tAmb As Float = 25.0
+    Dim minutos As Integer = 0
+
+    While temp > 35.0
+        temp = temp - 0.12 * (temp - tAmb)
+        minutos = minutos + 1
+        Print "Minuto " & minutos & " -> Temperatura del crisol: " & Format$(temp, "0.00") & " °C"
+    Wend
+
+    Print "El crisol es seguro de manipular tras " & minutos & " minutos."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio06.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 6:</strong> <em>Decaimiento Radiactivo hasta Umbral de Seguridad</em></h4>
+    <p>Una muestra contaminada presenta una actividad de 1200 Becquerel (Bq). Si en cada vida media su actividad se reduce a la mitad, determina cuántas vidas medias deben transcurrir para que baje de 15 Bq.</p>
+    <br><br>
+    <pre class="pre-grande"><code> 
+' Gambas module file
+
+Public Sub Main()
+
+    Dim actividad As Float = 1200.0
+    Dim vidasMedias As Integer = 0
+
+    While actividad >= 15.0
+        actividad = actividad / 2.0
+        vidasMedias = vidasMedias + 1
+        Print "Vida media #" & vidasMedias & " -> Actividad: " & Format$(actividad, "0.00") & " Bq"
+    Wend
+
+    Print "Se requieren " & vidasMedias & " vidas medias para alcanzar el nivel seguro (< 15 Bq)."
+
+End
+    </code></pre>
+
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio07.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 7:</strong> <em>Control de Acceso con PIN de Seguridad y Límite de Intentos</em></h4>
+    <p>Solicita la clave numérica del gabinete de reactivos controlados (<span style="color: yellow;">PIN = 2486</span>). El ciclo <span style="color: yellow;">While</span> se repite mientras la clave sea incorrecta <span style="color: yellow;">Y</span> el número de intentos sea menor a 3.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim pinIngresado As Integer = 0
+    Dim intentos As Integer = 0
+
+    While pinIngresado <> 2486 And intentos < 3
+        intentos = intentos + 1
+        Print "Intento " & intentos & "/3 - Ingrese PIN del gabinete: ";
+        Input pinIngresado
+
+        If pinIngresado <> 2486 Then
+            Print "PIN incorrecto."
+        Endif
+    Wend
+
+    If pinIngresado = 2486 Then
+        Print ">> ACCESO CONCEDIDO: Cerradura electromagnetica liberada."
+    Else
+        Print ">> GABINETE BLOQUEADO: Se agotaron los 3 intentos."
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio08.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 8:</strong> <em>Promedio de Temperaturas con Centinela Negativo (-999)</em></h4>
+    <p>Lee temperaturas de proceso de forma continua hasta que el operador ingrese el valor centinela <span style="color: yellow;">-999</span>. Al salir del ciclo, muestra el promedio de las lecturas válidas.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim temp As Float
+    Dim suma As Float = 0.0
+    Dim cuenta As Integer = 0
+
+    Print "Ingrese temperatura en °C (-999 para finalizar): ";
+    Input temp
+
+    While temp <> -999.0
+        suma = suma + temp
+        cuenta = cuenta + 1
+        Print "Ingrese siguiente temperatura (-999 para finalizar): ";
+        Input temp
+    Wend
+
+    If cuenta > 0 Then
+        Print "Promedio de " & cuenta & " lecturas: " & Format$(suma / cuenta, "0.00") & " °C"
+    Else
+        Print "No se ingresaron lecturas."
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio09.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 9:</strong> <em>Menú Interactivo Persistente de Laboratorio</em></h4>
+    <p>Muestra un menú de opciones que se repite indefinidamente dentro de un ciclo <span style="color: yellow;">While</span> hasta que el usuario elija la opción <span style="color: yellow;">4 (Salir)</span>.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim opcion As Integer = 0
+
+    While opcion <> 4
+        Print "=== MENU DE INSTRUMENTACION ==="
+        Print "1. Ver constante R de gases"
+        Print "2. Ver numero de Avogadro"
+        Print "3. Ver constante de Faraday"
+        Print "4. Salir del sistema"
+        Print "Seleccione una opcion: ";
+        Input opcion
+
+        If opcion = 1 Then
+            Print ">> R = 0.08206 L*atm/(mol*K)"
+        Else If opcion = 2 Then
+            Print ">> NA = 6.022 x 10^23 mol^-1"
+        Else If opcion = 3 Then
+            Print ">> F = 96485 C/mol"
+        Else If opcion <> 4 Then
+            Print ">> Opcion no valida."
+        Endif
+        Print ""
+    Wend
+
+    Print "Sesion finalizada."
+
+End
+</code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio10.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 10:</strong> <em>Concentración por Evaporación de Solvente</em></h4>
+    <p>Una solución salina tiene un volumen inicial de 1000 mL al 2% de concentración. Por cada hora de ebullición se evaporan 80 mL de agua pura. Usa <span style="color: yellow;">While</span> para calcular en cuántas horas la concentración supera el 5%.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim volumen As Float = 1000.0
+    Dim soluto As Float = 20.0 ' 2% de 1000 mL
+    Dim concentracion As Float = 2.0
+    Dim horas As Integer = 0
+
+    While concentracion < 5.0
+        volumen = volumen - 80.0
+        concentracion = (soluto / volumen) * 100.0
+        horas = horas + 1
+        Print "Hora " & horas & " -> Volumen: " & volumen & " mL | Concentracion: " & Format$(concentracion, "0.00") & "%"
+    Wend
+
+    Print "Se alcanzo la concentracion objetivo (> 5%) en " & horas & " horas."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio11.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 11:</strong> <em>Algoritmo de Euclides para Máximo Común Divisor (Proporciones Empíricas)</em></h4>
+    <p>Para simplificar los subíndices de una fórmula molecular a su fórmula mínima empírica, calcula el Máximo Común Divisor (MCD) de dos enteros usando divisiones sucesivas con <span style="color: yellow;">While</span>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim a As Integer
+    Dim b As Integer
+    Dim residuo As Integer
+
+    Print "Ingrese subindice del primer elemento (ej. 6 en C6H12): ";
+    Input a
+    Print "Ingrese subindice del segundo elemento (ej. 12 en C6H12): ";
+    Input b
+
+    While b <> 0
+        residuo = a Mod b
+        a = b
+        b = residuo
+    Wend
+
+    Print "El Maximo Comun Divisor para simplificar la formula es: " & a
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio12.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 12:</strong> <em>Descomposición y Suma de Dígitos de un Lote Numérico</em></h4>
+    <p>Dado un código entero positivo de lote, extrae cada uno de sus dígitos mediante <span style="color: yellow;">Mod 10</span> y división entera <span style="color: yellow;">\ 10</span> mientras el número sea mayor a cero, calculando la suma de control.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim codigo As Integer
+    Dim digito As Integer
+    Dim sumaDigitos As Integer = 0
+
+    Print "Ingrese el numero entero de lote: ";
+    Input codigo
+
+    While codigo > 0
+        digito = codigo Mod 10
+        sumaDigitos = sumaDigitos + digito
+        codigo = codigo \ 10
+    Wend
+
+    Print "Digito verificador (Suma de sus cifras): " & sumaDigitos
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio13.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 13:</strong> <em>Conversión de Decimal a Binario para Registro de PLC</em></h4>
+    <p>Convierte un número entero decimal positivo a su representación binaria de 0 y 1 dividiendo sucesivamente entre 2 mientras el cociente sea mayor que cero.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim num As Integer
+    Dim bit As Integer
+    Dim binario As String = ""
+
+    Print "Ingrese un valor decimal entero (> 0): ";
+    Input num
+
+    While num > 0
+        bit = num Mod 2
+        binario = Str$(bit) & binario
+        num = num \ 2
+    Wend
+
+    Print "Representacion en binario: " & binario
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio14.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 14:</strong> <em>Método de Newton-Raphson para Raíz Cuadrada con Tolerancia</em></h4>
+    <p>Aproxima la raíz cuadrada de un número positivo <span style="color: yellow;">S</span> iterando la fórmula <span style="color: yellow;">x = 0.5 * (x + S/x)</span> mientras el error absoluto sea mayor a <span style="color: yellow;">0.0001</span>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim s As Float
+    Dim x As Float
+    Dim iter As Integer = 0
+
+    Print "Ingrese el numero positivo S para calcular su raiz: ";
+    Input s
+
+    x = s / 2.0
+
+    While Abs((x * x) - s) > 0.0001
+        x = 0.5 * (x + (s / x))
+        iter = iter + 1
+        Print "Iteracion " & iter & " -> Aproximacion: " & Format$(x, "0.00000")
+    Wend
+
+    Print "Raiz cuadrada convergida: " & Format$(x, "0.00000")
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio15.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 15:</strong> <em>Crecimiento de Cristales hasta Masa Crítica de Precipitación</em></h4>
+    <p>Un cristal semilla pesa 0.05 gramos y crece un 25% cada hora dentro de una solución sobresaturada. Calcula cuántas horas requiere para superar los 2.0 gramos.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim masaCristal As Float = 0.05
+    Dim horas As Integer = 0
+
+    While masaCristal < 2.0
+        masaCristal = masaCristal * 1.25
+        horas = horas + 1
+        Print "Hora " & horas & " -> Masa del cristal: " & Format$(masaCristal, "0.000") & " g"
+    Wend
+
+    Print "Cristal listo para cosecha tras " & horas & " horas."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio16.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 16:</strong> <em>Purga de Gas Contaminante en Cámara de Vacío</em></h4>
+    <p>Una cámara contiene 5000 ppm de un solvente volátil. Cada ciclo de barrido con nitrógeno elimina el 35% de la concentración remanente. Calcula cuántos ciclos de purga se necesitan para bajar de 10 ppm.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim ppm As Float = 5000.0
+    Dim ciclos As Integer = 0
+
+    While ppm >= 10.0
+        ppm = ppm * 0.65
+        ciclos = ciclos + 1
+        Print "Ciclo de purga #" & ciclos & " -> Contaminante residual: " & Format$(ppm, "0.00") & " ppm"
+    Wend
+
+    Print "Camara limpia (< 10 ppm) en " & ciclos & " barridos de nitrogeno."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio17.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 17:</strong> <em>Alimentación de Reactivo Limitante hasta Agotar Existencias</em></h4>
+    <p>El almacén dispone de 50 kg de carbonato de calcio. Cada lote producido solicita cierta cantidad de kg. El ciclo despacha material mientras haya suficiente inventario disponible.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim stock As Float = 50.0
+    Dim pedido As Float
+
+    While stock > 0.0
+        Print "Inventario disponible: " & Format$(stock, "0.00") & " kg. Cuanto requiere el lote?: ";
+        Input pedido
+
+        If pedido <= stock Then
+            stock = stock - pedido
+            Print "Despachado. Restan " & Format$(stock, "0.00") & " kg."
+        Else
+            Print "Stock insuficiente para cubrir " & pedido & " kg. Despachando el remanente final."
+            stock = 0.0
+        Endif
+    Wend
+
+    Print ">> Almacen agotado. Solicitar reabastecimiento."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio18.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 18:</strong> <em>Detección de Estabilidad de Balanza Analítica (Diferencia Consecutiva)</em></h4>
+    <p>Una balanza analítica toma lecturas sucesivas. El ciclo <span style="color: yellow;">While</span> continúa pidiendo el peso actual mientras la variación absoluta respecto a la lectura anterior sea mayor a <span style="color: yellow;">0.002 g</span>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim lecturaAnt As Float
+    Dim lecturaAct As Float
+
+    Print "Ingrese primera lectura de balanza (g): ";
+    Input lecturaAnt
+    Print "Ingrese segunda lectura de balanza (g): ";
+    Input lecturaAct
+
+    While Abs(lecturaAct - lecturaAnt) > 0.002
+        Print "Lectura inestable (Delta = " & Format$(Abs(lecturaAct - lecturaAnt), "0.0000") & " g)."
+        lecturaAnt = lecturaAct
+        Print "Ingrese nueva lectura (g): ";
+        Input lecturaAct
+    Wend
+
+    Print ">> BALANZA ESTABILIZADA. Peso final: " & Format$(lecturaAct, "0.0000") & " g"
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio19.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 19:</strong> <em>Simulación de Compresión Isotérmica Paso a Paso</em></h4>
+    <p>Un pistón contiene un gas a <span style="color: yellow;">V = 10.0 L</span> y constante <span style="color: yellow;">P*V = 25.0 atm*L</span>. Mientras la presión sea menor a 12.0 atm, reduce el volumen en pasos de 0.8 L y muestra la presión resultante.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim v As Float = 10.0
+    Dim p As Float = 2.5
+
+    While p < 12.0
+        Print "Volumen: " & Format$(v, "0.0") & " L  |  Presion: " & Format$(p, "0.00") & " atm"
+        v = v - 0.8
+        p = 25.0 / v
+    Wend
+
+    Print "Compresion detenida: Presion alcanzo " & Format$(p, "0.00") & " atm (Volumen = " & Format$(v, "0.0") & " L)."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio20.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 20:</strong> <em>Factorización en Números Primos</em></h4>
+    <p>Descompone cualquier número entero mayor a 1 en sus factores primos utilizando un divisor que inicia en 2 y un ciclo <span style="color: yellow;">While</span>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Integer
+    Dim div As Integer = 2
+
+    Print "Ingrese un numero entero mayor a 1 para factorizar: ";
+    Input n
+
+    Print "Factores primos: ";
+
+    While n > 1
+        If (n Mod div) = 0 Then
+            Print div & " ";
+            n = n \ div
+        Else
+            div = div + 1
+        Endif
+    Wend
+
+    Print ""
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio21.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 21:</strong> <em>Conjetura de Collatz (Secuencia 3n + 1)</em></h4>
+    <p>A partir de cualquier entero positivo <span style="color: yellow;">N</span>: si es par se divide entre 2, y si es impar se multiplica por 3 y se le suma 1. Repite el proceso con <span style="color: yellow;">While</span> mientras <span style="color: yellow;">N</span> sea distinto de 1.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Long
+    Dim pasos As Integer = 0
+
+    Print "Ingrese numero inicial para la secuencia de Collatz: ";
+    Input n
+
+    While n > 1
+        Print n & " -> ";
+        If (n Mod 2) = 0 Then
+            n = n \ 2
+        Else
+            n = (3 * n) + 1
+        Endif
+        pasos = pasos + 1
+    Wend
+
+    Print "1 (Convergio en " & pasos & " pasos)."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio22.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 22:</strong> <em>Cálculo de pH de Ácido Débil por Aproximaciones Sucesivas</em></h4>
+    <p>Para un ácido débil con concentración inicial <span style="color: yellow;">C</span> y constante <span style="color: yellow;">Ka = 1.8e-5</span>, itera <span style="color: yellow;">h = Sqr(Ka * (C - h))</span> hasta que la diferencia entre dos iteraciones sea menor a <span style="color: yellow;">1e-7</span>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim c As Float = 0.10
+    Dim ka As Float = 0.000018
+    Dim hAnt As Float = 0.0
+    Dim hAct As Float
+
+    hAct = Sqr(ka * c)
+
+    While Abs(hAct - hAnt) > 0.0000001
+        hAnt = hAct
+        hAct = Sqr(ka * (c - hAnt))
+    Wend
+
+    Print "Concentracion [H+] en equilibrio: " & Format$(hAct, "0.000000") & " M"
+    Print "pH exacto calculado: " & Format$(-Log10(hAct), "0.00")
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio23.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 23:</strong> <em>Extracción Líquido-Líquido en Etapas Múltiples</em></h4>
+    <p>Una fase acuosa contiene 10.0 g de soluto orgánico. Cada extracción con éter retira el 60% del soluto que queda en el agua. Usa <span style="color: yellow;">While</span> para determinar cuántas extracciones dejan menos de 0.1 g en el agua.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim solutoAgua As Float = 10.0
+    Dim etapa As Integer = 0
+
+    While solutoAgua >= 0.10
+        etapa = etapa + 1
+        solutoAgua = solutoAgua * 0.40
+        Print "Extraccion #" & etapa & " -> Soluto remanente en agua: " & Format$(solutoAgua, "0.000") & " g"
+    Wend
+
+    Print "Se recuperaron mas del 99% del soluto en " & etapa & " etapas."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio24.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 24:</strong> <em>Monitoreo de Presión de Caldera hasta Disparo de Válvula de Alivio</em></h4>
+    <p>Lee la presión del calderín en cada ciclo. Mientras la presión se mantenga por debajo de 180 psi, informa operación normal; en cuanto iguale o supere 180 psi, sale del ciclo y activa el venteo.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim presion As Float = 100.0
+
+    While presion < 180.0
+        Print "Presion actual (" & presion & " psi) en rango normal."
+        Print "Ingrese nueva lectura del manometro (psi): ";
+        Input presion
+    Wend
+
+    Print ">> ALERTA (" & presion & " psi): Limite alcanzado. Abriendo valvula de seguridad."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio25.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 25:</strong> <em>Destilación Fraccionada: Platos Teóricos Necesarios</em></h4>
+    <p>Partiendo de una fracción molar de etanol <span style="color: yellow;">x = 0.10</span> y una volatilidad relativa <span style="color: yellow;">alfa = 2.5</span>, aplica la ecuación de equilibrio <span style="color: yellow;">y = (alfa * x) / (1 + (alfa - 1) * x)</span> plato por plato mientras <span style="color: yellow;">x &lt; 0.85</span>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim x As Float = 0.10
+    Dim alfa As Float = 2.5
+    Dim platos As Integer = 0
+
+    While x < 0.85
+        platos = platos + 1
+        x = (alfa * x) / (1.0 + (alfa - 1.0) * x)
+        Print "Plato teorico #" & platos & " -> Fraccion molar en vapor: " & Format$(x, "0.000")
+    Wend
+
+    Print "Platos minimos requeridos para superar 85% molar: " & platos
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio26.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 26:</strong> <em>Control de Calidad de Envases: Detener al Acumular 3 Defectuosos</em></h4>
+    <p>Una línea inspecciona envases uno por uno (peso mínimo aceptable = 495 g). El proceso continúa mientras el contador de envases rechazados sea menor a 3.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim peso As Float
+    Dim defectuosos As Integer = 0
+    Dim totalInspeccionados As Integer = 0
+
+    While defectuosos < 3
+        totalInspeccionados = totalInspeccionados + 1
+        Print "Envase #" & totalInspeccionados & " - Ingrese peso neto (g): ";
+        Input peso
+
+        If peso < 495.0 Then
+            defectuosos = defectuosos + 1
+            Print "  [!] Envase bajo de peso (" & defectuosos & "/3 defectos)."
+        Endif
+    Wend
+
+    Print ">> PARO DE LINEA: Se detectaron 3 envases defectuosos tras revisar " & totalInspeccionados & " unidades."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio27.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 27:</strong> <em>Serie de Taylor para Exponencial e^x hasta Convergencia de Término</em></h4>
+    <p>Calcula <span style="color: yellow;">e^x</span> sumando términos sucesivos <span style="color: yellow;">termino = termino * x / n</span> mientras el término actual sea mayor a <span style="color: yellow;">0.00001</span>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim x As Float
+    Dim suma As Float = 1.0
+    Dim termino As Float = 1.0
+    Dim n As Integer = 1
+
+    Print "Ingrese el exponente x para calcular e^x: ";
+    Input x
+
+    While Abs(termino) > 0.00001
+        termino = (termino * x) / n
+        suma = suma + termino
+        n = n + 1
+    Wend
+
+    Print "Valor aproximado de e^" & x & " = " & Format$(suma, "0.00000") & " (en " & n & " terminos)."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio28.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 28:</strong> <em>Simulación de Ósmosis Inversa: Incremento de Presión Osmótica</em></h4>
+    <p>A medida que se recupera agua pura de una salmuera, la presión osmótica sube desde 15 bar incrementándose un 8% por cada etapa. Evalúa cuántas etapas operan antes de alcanzar el límite de la membrana (60 bar).</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim pOsmotica As Float = 15.0
+    Dim etapa As Integer = 0
+
+    While (pOsmotica * 1.08) <= 60.0
+        etapa = etapa + 1
+        pOsmotica = pOsmotica * 1.08
+        Print "Modulo #" & etapa & " -> Presion osmotica: " & Format$(pOsmotica, "0.00") & " bar"
+    Wend
+
+    Print "Maximo de modulos en serie sin romper la membrana: " & etapa
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio29.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 29:</strong> <em>Búsqueda de Raíz por Método de Bisección (Intervalo Cerrado)</em></h4>
+    <p>Encuentra la raíz positiva de <span style="color: yellow;">f(x) = x^2 - 5</span> en el intervalo <span style="color: yellow;">[1, 3]</span> dividiendo el intervalo a la mitad con un ciclo <span style="color: yellow;">While</span> mientras su ancho sea mayor a <span style="color: yellow;">0.001</span>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim a As Float = 1.0
+    Dim b As Float = 3.0
+    Dim m As Float
+
+    While (b - a) > 0.001
+        m = (a + b) / 2.0
+        If ((a * a - 5.0) * (m * m - 5.0)) < 0 Then
+            b = m
+        Else
+            a = m
+        Endif
+    Wend
+
+    Print "Raiz encontrada por biseccion: x = " & Format$((a + b) / 2.0, "0.0000")
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./WhileWend/WhileWendEjercicio30.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 30:</strong> <em>Descarga de Batería de Respaldo de Planta por Consumo Variable</em></h4>
+    <p>Un banco de baterías inicia al 100% de carga y no debe bajar del 20% (nivel de reserva). En cada hora solicita el porcentaje consumido por los instrumentos hasta llegar al umbral de desconexión.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim carga As Float = 100.0
+    Dim consumo As Float
+    Dim horas As Integer = 0
+
+    While carga > 20.0
+        horas = horas + 1
+        Print "Hora " & horas & " (Carga actual: " & Format$(carga, "0.0") & "%) - Consumo de esta hora (%): ";
+        Input consumo
+        carga = carga - consumo
+    Wend
+
+    Print ">> BATERIA EN RESERVA CRITICA (" & Format$(carga, "0.0") & "%). Conmutando a generador diesel."
+
+End
+    </code></pre>
+
+    <br><br><br>
+    <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt=""></center>
+    <br><br>
+
+<section>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicio 1: Conteo del 1 al 50 con While-Wend</h4>
+            <p>
+                Inicializar una variable contadora en 1 e imprimir los números enteros hasta el 50 utilizando exclusivamente una estructura While-Wend.
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Ejercicio 2: Cuenta regresiva desde N hasta 0</h4>
+            <p>
+                Solicitar un número entero positivo N y realizar un conteo regresivo hasta llegar a 0 restando 1 en cada vuelta del ciclo While.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Ejercicio 3: Validación de número estrictamente positivo</h4>
+            <p>
+                Pedir al usuario el volumen de un matraz. Mientras ingrese un valor menor o igual a cero, volver a solicitarlo hasta que introduzca un número positivo válido.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[4]</span> Ejercicio 4: Sumatoria de números hasta ingresar cero (Centinela)</h4>
+            <p>
+                Leer números reales de manera indefinida y acumular su suma mientras el número ingresado sea distinto de 0. Mostrar la suma total al terminar.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[5]</span> Ejercicio 5: Promedio de calificaciones hasta ingresar un número negativo</h4>
+            <p>
+                Capturar calificaciones de exámenes dentro de un ciclo While hasta que el usuario introduzca un valor negativo. Calcular e imprimir el promedio de las notas válidas.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[6]</span> Ejercicio 6: Contador de dígitos de un número entero</h4>
+            <p>
+                Solicitar un número entero positivo largo y determinar cuántas cifras tiene dividiéndolo sucesivamente entre 10 dentro de un ciclo While hasta que llegue a 0.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[7]</span> Ejercicio 7: Invertir las cifras de un número entero</h4>
+            <p>
+                Pedir un número entero positivo (por ejemplo 1234) y construir el número invertido (4321) extrayendo el último dígito con Mod 10 en cada iteración de un ciclo While.
+            </p>
+
+            <br><br>
+
+            
+            <h4 style="color: yellow;"><span style="color: orangered;">[8]</span> Ejercicio 8: Validación de contraseña alfanumérica</h4>
+            <p>
+                Solicitar una palabra clave de acceso al laboratorio ("QUIMICA26"). Repetir la solicitud con While mientras la cadena ingresada no coincida exactamente.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[9]</span> Ejercicio 9: Adivinar el número atómico oculto (Mayor o Menor)</h4>
+            <p>
+                Fijar un número atómico secreto (por ejemplo 79 para el Oro). Pedir al usuario que lo adivine; mientras falle, indicarle si el número buscado es mayor o menor que su intento.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[10]</span> Ejercicio 10: División entera mediante restas sucesivas</h4>
+            <p>
+                Solicitar un dividendo y un divisor positivos. Calcular el cociente y el residuo restando el divisor al dividendo repetidamente dentro de un ciclo While mientras el dividendo sea mayor o igual al divisor.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[11]</span> Ejercicio 11: Primera potencia de 2 que supera un límite N</h4>
+            <p>
+                Pedir un número límite N (por ejemplo 10,000) y multiplicar por 2 sucesivamente (1, 2, 4, 8, 16...) usando While hasta encontrar la primera potencia de 2 que supere a N.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[12]</span> Ejercicio 12: Duplicación de capital o cultivo hasta meta</h4>
+            <p>
+                Una biomasa de microalgas inicia con X gramos y crece un 15% diario. Calcular con un ciclo While cuántos días tardará en triplicar su masa inicial.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[13]</span> Ejercicio 13: Términos de la serie armónica necesarios para superar un umbral</h4>
+            <p>
+                Sumar términos de la serie 1/1 + 1/2 + 1/3 + ... + 1/k dentro de un ciclo While hasta que la suma acumulada supere un valor S ingresado por el usuario.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[14]</span> Ejercicio 14: Lectura de datos hasta que la suma supere 1000</h4>
+            <p>
+                Pedir cantidades de reactivo en mililitros y acumularlas mientras la suma total sea menor o igual a 1000 mL. Al superar el litro, detener el ciclo y mostrar cuántos aportes se realizaron.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[15]</span> Ejercicio 15: Máximo y mínimo de una serie terminada en cero</h4>
+            <p>
+                Leer valores de presión hasta que el usuario ingrese 0. Al finalizar, mostrar cuál fue el valor más alto y cuál el más bajo sin contar el cero centinela.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[16]</span> Ejercicio 16: Términos de Fibonacci menores a un valor Tope</h4>
+            <p>
+                Solicitar un número tope (por ejemplo 500) e imprimir todos los números de la sucesión de Fibonacci cuyos valores sean menores a dicho tope usando While.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[17]</span> Ejercicio 17: Verificación de número primo con salida anticipada</h4>
+            <p>
+                Evaluar si un número N es primo probando divisores desde 2 mientras el divisor sea menor o igual a la raíz cuadrada de N y no se haya encontrado ningún divisor exacto.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[18]</span> Ejercicio 18: Calentamiento de reactor hasta punto de ebullición</h4>
+            <p>
+                Un líquido inicia a 20°C y su punto de ebullición es 118°C. En cada minuto el usuario ingresa cuántos grados subió la temperatura; repetir con While hasta alcanzar o superar los 118°C.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[19]</span> Ejercicio 19: Dilución por adición de agua hasta concentración deseada</h4>
+            <p>
+                Se tienen 200 mL de ácido a concentración 2.0 M. En cada paso se agregan 50 mL de agua destilada. Usar While para mostrar cómo baja la molaridad paso a paso hasta que sea menor o igual a 0.4 M.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[20]</span> Ejercicio 20: Vaciado de tolva por descargas variables</h4>
+            <p>
+                Una tolva contiene 2,000 kg de sal industrial. En cada camión se descarga una cantidad ingresada por teclado; repetir el proceso con While hasta vaciar la tolva por completo.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[21]</span> Ejercicio 21: Conversión de Decimal a Base Octal (Base 8)</h4>
+            <p>
+                Pedir un número entero decimal positivo y convertirlo a base 8 dividiendo sucesivamente entre 8 y concatenando los residuos dentro de un ciclo While.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[22]</span> Ejercicio 22: Mínimo Común Múltiplo (MCM) por incrementos</h4>
+            <p>
+                Dados dos números enteros positivos A y B, iniciar un candidato en el mayor de ellos e incrementarlo de 1 en 1 dentro de un ciclo While hasta que sea divisible simultáneamente entre A y B.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[23]</span> Ejercicio 23: Caja registradora de insumos químicos</h4>
+            <p>
+                Capturar el precio unitario y la cantidad de cada reactivo comprado mientras el precio sea mayor a 0. Al terminar, mostrar el subtotal, el IVA (16%) y el total neto a pagar.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[24]</span> Ejercicio 24: Conteo de muestras ácidas, neutras y básicas</h4>
+            <p>
+                Leer valores de pH de distintas muestras hasta que el analista ingrese -1. Contar cuántas muestras fueron ácidas (< 7), cuántas neutras (= 7) y cuántas básicas (> 7).
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[25]</span> Ejercicio 25: Aproximación de Pi mediante la serie de Leibniz</h4>
+            <p>
+                Sumar términos de la serie alternada 4 * (1 - 1/3 + 1/5 - 1/7 + ...) usando un ciclo While hasta que el valor absoluto del término sumado sea menor a 0.0005.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[26]</span> Ejercicio 26: Rebote amortiguado de una esfera en viscosímetro</h4>
+            <p>
+                Una esfera cae desde 100 cm y en cada rebote alcanza el 70% de la altura anterior. Calcular con While cuántos rebotes realiza antes de que la altura sea menor a 1 cm.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[27]</span> Ejercicio 27: Filtración por membrana: Caída de flujo por ensuciamiento</h4>
+            <p>
+                Un filtro inicia con un flujo de 80 L/h y pierde el 6% de su caudal por cada hora de operación debido a la colmatación. Determinar con While en cuántas horas el flujo cae por debajo de 30 L/h para programar retrolavado.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[28]</span> Ejercicio 28: Secado de sólido húmedo hasta humedad de equilibrio</h4>
+            <p>
+                Un lote de mineral entra al secador rotatorio con 28% de humedad. Cada 10 minutos pierde una décima parte de su humedad actual. Calcular cuántos intervalos de 10 minutos requiere para bajar al 3% de humedad.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[29]</span> Ejercicio 29: Detección de 5 lecturas consecutivas dentro de norma</h4>
+            <p>
+                Un proceso requiere que el sensor de conductividad registre 5 lecturas seguidas entre 45 y 55 uS/cm para liberar el lote. Si una lectura sale del rango, el contador de consecutivas se reinicia a 0. Implementar con While.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[30]</span> Ejercicio 30: Factor de compresibilidad Z por iteración de punto fijo</h4>
+            <p>
+                Resolver iterativamente la ecuación de estado simplificada Z = 1 + (0.15 / Z) comenzando con Z = 1.0 y repitiendo en un ciclo While hasta que el cambio entre dos iteraciones sucesivas sea menor a 0.00001.
+            </p>
+
+            <br><br>
+
+
+        </section>
+
+
+
+    <br><br><br>
+
+
+    </main>
+</body>
+</html>

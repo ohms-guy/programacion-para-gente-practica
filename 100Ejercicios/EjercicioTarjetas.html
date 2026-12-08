@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Solucionario: +30 Ejercicios WHILE-WEND.</title>
+
+<link rel="stylesheet" href="../EstilosCapitulos.css">
+<link rel="stylesheet" href="../ParaEnseñarCodigo.css">
+<link rel="stylesheet" href="../MarcadoresGlobales.css">
+
+
+
+
+
+</head>
+
+<style>
+
+.titulo{
+
+    width: 450px;
+
+
+}
+
+
+    .ConsolaEjerc1{
+
+
+        width: 300px;  
+        height: auto; 
+        float: right;
+
+    }
+
+.Portada{
+
+        width: 200px;  
+        height: auto; 
+        float: right;
+
+}
+
+
+
+</style>
+
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="../GrimorioQuimiParaGentePractica.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./WhileWend/titulo.png" alt="">
+            <h5 style="color: black;">CCT / QuimicaGentePractica-Problemario / Octubre-23-26</h5>
+        </center>
+
+        <br><br><br>    
+
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo resuelto de referencia:</h4>
+            <p><strong style="color: yellow;">Enunciado:</strong> Desarrolla un programa que solicite al usuario un número de tarjeta de crédito <em style="color: yellow;">(entre 13 y 19 dígitos)</em> y elimine posibles espacios o guiones. 
+            El programa debe verificar que la entrada contenga <span style="color: yellow;">exclusivamente caracteres numéricos</span> y posea una longitud válida; de no ser así, 
+            reportará el error. A continuación, identificará el emisor según su <span style="color: yellow;">prefijo</span> 
+            (Visa si inicia con 4, Mastercard si inicia con 51-55 o 2221-2720, American Express si inicia con 34 o 37 con 15 dígitos,
+             o Desconocida en otro caso) <em>y validará la autenticidad matemática mediante el algoritmo de Luhn (módulo 10)</em>. Finalmente,
+            imprimirá el emisor detectado, el veredicto de validez y, de resultar válida, el número enmascarado mostrando únicamente los últimos cuatro dígitos.
+        </section>
+
+        <br>
+
+        <pre><code>
+' Gambas module file
+
+' Tarjetas de credito
+
+Public Sub Main()
+  
+  
+  Dim entrada As String  'Tipo de dato de texto para el prefijo
+  Dim i As Integer
+  Dim esValido As Boolean
+  Dim car As String
+
+  Repeat
+    Print "Dame el numero de tu tarjeta (solo digitos): ";
+    Input entrada
+    
+    ' 1. Limpieza básica de espacios
+    entrada = Replace$(entrada, " ", "")
+    entrada = Replace$(entrada, "-", "")
+    
+    ' 2. Validar que no esté vacía
+    If Len(entrada) = 0 Then
+      esValido = False
+    Else
+      esValido = True
+      
+      ' 3. Recorrer cada carácter de 1 hasta la longitud total
+      For i = 1 To Len(entrada)
+        car = Mid$(entrada, i, 1)
+        
+        ' Si algún carácter no es dígito, marcamos como inválido
+        If Not IsDigit(car) Then
+          esValido = False
+          Break ' Salimos del bucle For de inmediato
+        Endif
+      Next
+    Endif
+    
+    If Not esValido Then
+      Print "Error: Ingresaste caracteres no numericos o el campo estaba vacio."
+    Endif
+
+  Until esValido
+
+  ' 4. Verificar la cantidad de dígitos
+  If Len(entrada) >= 13 And Len(entrada) <= 19 Then
+    Print "Longitud valida: tiene " & Len(entrada) & " digitos."
+  Else
+    Print "Longitud invalida: tiene " & Len(entrada) & " digitos (debe tener entre 13 y 19)."
+  Endif
+
+End Sub
+
+        </code></pre>
+
+
+        </section>
+
+
+
+    <br><br><br>
+
+
+    </main>
+</body>
+</html>

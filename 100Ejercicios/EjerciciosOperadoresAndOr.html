@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Solucionario: +10 Ejercicios Operadores AND y OR.</title>
+
+
+<link rel="stylesheet" href="../EstilosCapitulos.css">
+<link rel="stylesheet" href="../ParaEnseñarCodigo.css">
+<link rel="stylesheet" href="../MarcadoresGlobales.css">
+
+
+
+
+</head>
+
+<style>
+
+.titulo{
+
+    width: 450px;
+
+
+}
+
+
+    .ConsolaEjerc1{
+
+
+        width: 300px;  
+        height: auto; 
+        float: right;
+
+    }
+
+.Portada{
+
+        width: 200px;  
+        height: auto; 
+        float: right;
+
+}
+
+
+
+</style>
+
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="../GrimorioQuimiParaGentePractica.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./AndOr/titulo.png" alt="">
+            <h5 style="color: black;">CCT / QuimicaGentePractica-Problemario / Octubre-23-26</h5>
+        </center>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>Los operadores lógicos <span style="color: yellow;">AND</span> y <span style="color: yellow;">OR</span> nos permiten combinar múltiples condiciones dentro de una misma estructura <span style="color: yellow;">IF-ELSE</span>. Con <span style="color: yellow;">AND</span> exigimos que todas las condiciones se cumplan al mismo tiempo (ideal para definir <span style="color: yellow;">rangos cerrados</span> y requisitos simultáneos), mientras que con <span style="color: yellow;">OR</span> basta con que al menos una condición sea verdadera (muy útil para detectar <span style="color: yellow;">valores fuera de rango</span> o múltiples opciones válidas).
+            <br><br> Antes de pasar a esta parte practica es recomendable entender la estructura IF-ELSE y los operadores lógicos <a href="../../GrimorioPrograParaGentePractica/DiccionarioGambas/ExplicacionIfElse.html"><em style="color: yellow;">[Haz click - Explicacion IF-ELSE]</em></a>
+            </p>
+
+
+            <br><br><br>
+            <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt=""></center>
+            <br><br>
+            
+            
+        <img class="ConsolaEjerc1 marco-morado" src="./OperadoresANDyOR/ConsolaEJercicio1.jpeg" alt="">
+        <br>
+        <h4 style="color: yellow;"><strong>EJEMPLO 1:</strong> <em>Validación de Rango de pH Neutro (Operador AND)</em></h4>
+        <p>Solicita al usuario el valor de pH de una solución química (0.0 a 14.0).
+         Si el pH se encuentra entre 6.5 y 7.5 inclusive, muestra el mensaje <span style="color: yellow;">"Solución Prácticamente Neutra"</span>. En caso contrario, muestra <span style="color: yellow;">"Solución Ácida o Básica (Fuera de neutralidad)"</span>.</p>
+        
+        <br>
+
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim ph As Float
+
+    Print "Ingrese el valor de pH medido (0 - 14): ";
+    Input ph
+
+    If ph >= 6.5 And If ph <= 7.5 Then
+        Print "Solucion Practicamente Neutra (pH: " & ph & ")"
+    Else
+        Print "Solucion Acida o Basica (Fuera de neutralidad, pH: " & ph & ")"
+    Endif
+
+End
+        </code></pre>   
+
+    <br>
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./AndOr/AndOrEjercicio02.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 2:</strong> <em>Alarma por Temperatura Extrema (Operador OR)</em></h4>
+    <p>En un cuarto de almacenamiento de reactivos, la temperatura debe mantenerse estable. Pide al usuario la temperatura actual en grados Celsius. Si es menor a 5°C <span style="color: yellow;">O</span> mayor a 30°C, activa una <span style="color: yellow;">"ALARMA TERMICA"</span>; de lo contrario, indica que se encuentra en rango seguro.</p>
+    <br><br>
+
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim temp As Float
+
+    Print "Ingrese la temperatura del almacen (°C): ";
+    Input temp
+
+    If temp < 5.0 Or If temp > 30.0 Then
+        Print "ALARMA TERMICA: Temperatura fuera de los limites seguros (" & temp & " °C)"
+    Else
+        Print "Temperatura en rango operativo seguro (" & temp & " °C)"
+    Endif
+
+    Wait 20
+
+End
+        </code></pre>
+
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./AndOr/AndOrEjercicio03.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 3:</strong> <em>Control de Calidad de Lote Farmacéutico (Doble condición AND)</em></h4>
+    <p>Para aprobar un lote de comprimidos en control de calidad se requiere que la pureza sea mayor o igual al 98.5% <span style="color: yellow;">Y</span> que la humedad residual sea menor o igual al 2.0%. Diseña un programa que evalúe ambos parámetros simultáneamente.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim pureza As Float
+    Dim humedad As Float
+
+    Print "Ingrese el porcentaje de pureza (%): ";
+    Input pureza
+
+    Print "Ingrese el porcentaje de humedad residual (%): ";
+    Input humedad
+
+    ' Validacion de escala porcentual
+    If pureza < 0 Or If pureza > 100 Or If humedad < 0 Or If humedad > 100 Then
+        Print "Error: Los porcentajes deben estar entre 0 y 100."
+
+    ' Ambas condiciones deben cumplirse simultaneamente
+    Else If pureza >= 98.5 And If humedad <= 2.0 Then
+        Print "LOTE APROBADO: Cumple estandares de pureza y humedad."
+
+    Else
+        Print "LOTE RECHazado: No cumple con las especificaciones de calidad."
+
+    Endif
+
+End
+    </code></pre>
+
+
+    
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./AndOr/AndOrEjercicio04.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 4:</strong> <em>Descuento en Suministros de Laboratorio (Operador OR)</em></h4>
+    <p>Una distribuidora de material químico otorga un descuento especial del 20% si el comprador cumple al menos una de las siguientes condiciones:
+        <br><span style="color: yellow;">-</span> El monto de compra supera los $2,500.
+        <br><span style="color: yellow;">-</span> Presenta credencial vigente de estudiante o investigador (<span style="color: yellow;">credencial = 1</span>).
+        <br><span style="color: yellow;">-</span> En caso de no cumplir ninguna, paga el monto íntegro.
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim monto As Float
+    Dim credencial As Integer
+    Dim total As Float
+
+    Print "Ingrese el monto de la compra ($): ";
+    Input monto
+
+    Print "Cuenta con credencial academica vigente? (1 = Si, 0 = No): ";
+    Input credencial
+
+    If monto <= 0 Then
+        Print "Error: El monto ingresado no es valido."
+
+    Else If monto > 2500.0 Or If credencial = 1 Then
+        total = monto * 0.80
+        Print "Descuento del 20% aplicado."
+        Print "Total a pagar: $" & Format$(total, "0.00")
+
+    Else
+        total = monto
+        Print "Sin descuento aplicable."
+        Print "Total a pagar: $" & Format$(total, "0.00")
+
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./AndOr/AndOrEjercicio05.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 5:</strong> <em>Arranque Seguro de Reactor Químico (Combinación AND y OR)</em></h4>
+    <p>Un reactor químico solo puede iniciar su agitación térmica si se cumplen estas condiciones:
+        <br><span style="color: yellow;">-</span> La válvula de alivio está operativa (<span style="color: yellow;">valvula = 1</span>).
+        <br><span style="color: yellow;">-</span> La temperatura inicial está entre 20°C y 40°C inclusive.
+        <br><span style="color: yellow;">-</span> Cuenta con flujo de agua de enfriamiento (<span style="color: yellow;">agua = 1</span>) <span style="color: yellow;">O</span> sistema de nitrógeno de respaldo activo (<span style="color: yellow;">nitrogeno = 1</span>).
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim valvula As Integer
+    Dim temp As Float
+    Dim agua As Integer
+    Dim nitrogeno As Integer
+
+    Print "Valvula de alivio operativa (1 = Si, 0 = No): ";
+    Input valvula
+
+    Print "Temperatura inicial del reactor (°C): ";
+    Input temp
+
+    Print "Flujo de agua de enfriamiento activo (1 = Si, 0 = No): ";
+    Input agua
+
+    Print "Respaldo de nitrogeno activo (1 = Si, 0 = No): ";
+    Input nitrogeno
+
+    If (valvula = 1) And If (temp >= 20.0 And temp <= 40.0) And If (agua = 1 Or nitrogeno = 1) Then
+        Print ">> ARRANQUE AUTORIZADO: Condiciones de seguridad verificadas."
+    Else
+        Print ">> ARRANQUE BLOQUEADO: Verifique valvula, rango termico (20-40°C) y sistema de enfriamiento."
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./AndOr/AndOrEjercicio06.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 6:</strong> <em>Clasificación de Presión Arterial (Rangos con AND y OR)</em></h4>
+    <p>Evalúa la presión arterial sistólica y diastólica (en mmHg) de un paciente:
+        <br><span style="color: yellow;">-</span> Normal: Sistólica entre 90 y 120 <span style="color: yellow;">Y</span> Diastólica entre 60 y 80.
+        <br><span style="color: yellow;">-</span> Hipotensión: Sistólica menor a 90 <span style="color: yellow;">O</span> Diastólica menor a 60.
+        <br><span style="color: yellow;">-</span> Hipertensión: Sistólica mayor a 120 <span style="color: yellow;">O</span> Diastólica mayor a 80.
+    </p>
+    <br><br>
+    <pre class="pre-grande"><code> 
+' Gambas module file
+
+Public Sub Main()
+
+    Dim sistolica As Integer
+    Dim diastolica As Integer
+
+    Print "Ingrese presion sistolica (mmHg): ";
+    Input sistolica
+    Print "Ingrese presion diastolica (mmHg): ";
+    Input diastolica
+
+    If sistolica <= 0 Or If diastolica <= 0 Then
+        Print "Error: Valores de presion invalidos."
+
+    Else If (sistolica >= 90 And sistolica <= 120) And If (diastolica >= 60 And diastolica <= 80) Then
+        Print "Diagnostico: PRESION ARTERIAL NORMAL."
+
+    Else If sistolica < 90 Or If diastolica < 60 Then
+        Print "Alerta: HIPOTENSION detectada."
+
+    Else
+        Print "Alerta: HIPERTENSION o presion elevada detectada."
+
+    Endif
+
+End
+    </code></pre>
+
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./AndOr/AndOrEjercicio07.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 7:</strong> <em>Detección de Gases Tóxicos en Mina (Umbrales Múltiples)</em></h4>
+    <p>Un monitor atmosférico mide Monóxido de Carbono (CO en ppm) y Nivel de Oxígeno (O2 en %):
+        <br><span style="color: yellow;">-</span> Evacuación inmediata: Si el CO supera 50 ppm <span style="color: yellow;">O</span> el O2 cae por debajo de 19.5%.
+        <br><span style="color: yellow;">-</span> Precaución (Ventilación forzada): Si el CO está entre 25 y 50 ppm <span style="color: yellow;">Y</span> el O2 está entre 19.5% y 23.5%.
+        <br><span style="color: yellow;">-</span> Atmósfera Segura: Si el CO es menor a 25 ppm <span style="color: yellow;">Y</span> el O2 está entre 19.5% y 23.5%.
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim co As Float
+    Dim o2 As Float
+
+    Print "Concentracion de CO (ppm): ";
+    Input co
+
+    Print "Porcentaje de Oxigeno O2 (%): ";
+    Input o2
+
+    If co < 0 Or If o2 < 0 Or If o2 > 100 Then
+        Print "ERROR: Lectura de sensores fuera de escala."
+
+    Else If co > 50.0 Or If o2 < 19.5 Or If o2 > 23.5 Then
+        Print "PELIGRO CRITICO: Evacuacion inmediata de la galeria."
+
+    Else If (co >= 25.0 And co <= 50.0) And If (o2 >= 19.5 And o2 <= 23.5) Then
+        Print "PRECAUCION: Activar ventilacion forzada (CO en nivel de alerta)."
+
+    Else
+        Print "ATMOSFERA SEGURA: Condiciones optimas de trabajo."
+
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./AndOr/AndOrEjercicio08.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 8:</strong> <em>Selección de Becarios para Proyecto de Investigación</em></h4>
+    <p>Para postular a una beca de investigación en ingeniería química, el candidato debe cumplir:
+        <br><span style="color: yellow;">-</span> Estar en 7mo semestre o superior (<span style="color: yellow;">semestre >= 7</span>).
+        <br><span style="color: yellow;">-</span> Y además, tener un promedio mayor o igual a 8.5 <span style="color: yellow;">O</span> haber publicado al menos un artículo técnico (<span style="color: yellow;">articulos >= 1</span>).
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim semestre As Integer
+    Dim promedio As Float
+    Dim articulos As Integer
+
+    Print "Ingrese semestre actual (1 - 12): ";
+    Input semestre
+
+    Print "Ingrese promedio general (0 - 10): ";
+    Input promedio
+
+    Print "Cantidad de articulos publicados: ";
+    Input articulos
+
+    If semestre < 1 Or If semestre > 12 Or If promedio < 0 Or If promedio > 10 Or If articulos < 0 Then
+        Print "Error: Datos de entrada inconsistentes."
+
+    Else If (semestre >= 7) And If (promedio >= 8.5 Or articulos >= 1) Then
+        Print "CANDIDATO ACEPTADO: Cumple los requisitos para la beca de investigacion."
+
+    Else
+        Print "CANDIDATO NO ELEGIBLE: No cumple con el semestre o meritos requeridos."
+
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./AndOr/AndOrEjercicio09.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 9:</strong> <em>Clasificación de Espectro Electromagnético Visible</em></h4>
+    <p>Dada la longitud de onda en nanómetros (<span style="color: yellow;">nm</span>), determina si la radiación pertenece al espectro visible humano (entre 380 nm y 750 nm) y clasifica algunas bandas principales usando <span style="color: yellow;">AND</span> y <span style="color: yellow;">OR</span>:
+        <br><span style="color: yellow;">-</span> Menor a 380 nm o mayor a 750 nm: Invisible al ojo humano (UV o Infrarrojo).
+        <br><span style="color: yellow;">-</span> Entre 380 y 495 nm: Banda Azul / Violeta.
+        <br><span style="color: yellow;">-</span> Entre 496 y 590 nm: Banda Verde / Amarilla.
+        <br><span style="color: yellow;">-</span> Entre 591 y 750 nm: Banda Naranja / Roja.
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim lambda As Float
+
+    Print "Ingrese longitud de onda en nanometros (nm): ";
+    Input lambda
+
+    If lambda <= 0 Then
+        Print "Error: La longitud de onda debe ser positiva."
+
+    Else If lambda < 380.0 Or If lambda > 750.0 Then
+        Print "Radiacion NO visible (Ultravioleta o Infrarroja)."
+
+    Else If lambda >= 380.0 And If lambda <= 495.0 Then
+        Print "Espectro Visible: Region Violeta - Azul."
+
+    Else If lambda > 495.0 And If lambda <= 590.0 Then
+        Print "Espectro Visible: Region Verde - Amarilla."
+
+    Else
+        Print "Espectro Visible: Region Naranja - Roja."
+
+    Endif
+
+End
+</code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./AndOr/AndOrEjercicio10.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 10:</strong> <em>Almacenamiento de Sustancias Incompatibles (Matriz de Seguridad)</em></h4>
+    <p>En un almacén químico nunca deben guardarse juntos ácidos fuertes con cianuros, ni oxidantes fuertes con inflamables:
+        <br><span style="color: yellow;">-</span> Si (<span style="color: yellow;">acido = 1 Y cianuro = 1</span>) <span style="color: yellow;">O</span> (<span style="color: yellow;">oxidante = 1 Y inflamable = 1</span>), dispara alerta de incompatibilidad crítica.
+        <br><span style="color: yellow;">-</span> De lo contrario, autoriza el almacenamiento en el gabinete.
+    </p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim acido As Integer
+    Dim cianuro As Integer
+    Dim oxidante As Integer
+    Dim inflamable As Integer
+
+    Print "Presencia de Acido Fuerte? (1 = Si, 0 = No): ";
+    Input acido
+    Print "Presencia de Sales de Cianuro? (1 = Si, 0 = No): ";
+    Input cianuro
+    Print "Presencia de Agente Oxidante? (1 = Si, 0 = No): ";
+    Input oxidante
+    Print "Presencia de Solvente Inflamable? (1 = Si, 0 = No): ";
+    Input inflamable
+
+    If (acido = 1 And cianuro = 1) Or If (oxidante = 1 And inflamable = 1) Then
+        Print "PELIGRO QUIMICO: Mezcla incompatible detectada. Separe los reactivos de inmediato."
+    Else
+        Print "ALMACENAMIENTO SEGURO: No se detectan incompatibilidades criticas."
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+    <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt=""></center>
+    <br><br>
+
+<section>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicio 1: Rango de edad laboral (Operador AND)</h4>
+            <p>
+                Solicitar la edad de una persona e indicar si se encuentra en edad laboral activa (mayor o igual a 18 años Y menor o igual a 65 años). En caso contrario, mostrar "Fuera de rango laboral estándar".
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Ejercicio 2: Validación de calificación fuera de escala (Operador OR)</h4>
+            <p>
+                Pedir al usuario una calificación numérica. Utilizando el operador OR, verificar si el número ingresado es menor a 0 O mayor a 10; de ser así, mostrar "Error: Calificación inválida", de lo contrario mostrar "Calificación registrada correctamente".
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Ejercicio 3: Acceso a laboratorio restringido (Operador AND)</h4>
+            <p>
+                Para ingresar al laboratorio de instrumentación se requiere traer bata de algodón (1 = Sí, 0 = No) Y lentes de seguridad (1 = Sí, 0 = No). Elaborar un programa que permita el acceso únicamente si ambos requisitos se cumplen.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[4]</span> Ejercicio 4: Día de descanso o fin de semana (Operador OR)</h4>
+            <p>
+                Solicitar un número del 1 al 7 que represente el día de la semana (donde 1 es Lunes, 6 es Sábado y 7 es Domingo). Si el usuario ingresa 6 O 7, mostrar "Es fin de semana (Descanso)"; para cualquier otro día del 1 al 5, mostrar "Día laboral".
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[5]</span> Ejercicio 5: Estado líquido del agua a presión normal (Operador AND)</h4>
+            <p>
+                Leer la temperatura del agua en grados Celsius a 1 atm de presión. Si la temperatura es mayor a 0°C Y menor a 100°C, mostrar "El agua se encuentra en estado líquido"; en caso contrario, indicar que se encuentra en estado sólido, gaseoso o en cambio de fase.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[6]</span> Ejercicio 6: Descuento en transporte público (Operador OR)</h4>
+            <p>
+                Un sistema de transporte otorga tarifa preferencial (50% de descuento) si el pasajero es menor de 12 años, O si es mayor o igual a 60 años, O si cuenta con credencial de discapacidad (1 = Sí, 0 = No). Solicitar los datos y determinar si aplica la tarifa preferencial o tarifa normal.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[7]</span> Ejercicio 7: Clasificación de Índice de Masa Corporal (Rangos con AND)</h4>
+            <p>
+                Solicitar el IMC de un paciente y clasificarlo utilizando rangos con el operador AND: "Bajo peso" si es menor a 18.5; "Peso normal" si es mayor o igual a 18.5 Y menor o igual a 24.9; "Sobrepeso" si está entre 25.0 Y 29.9; y "Obesidad" si es mayor o igual a 30.0.
+            </p>
+
+            <br><br>
+
+            
+            <h4 style="color: yellow;"><span style="color: orangered;">[8]</span> Ejercicio 8: Número divisible entre 3 y 5 simultáneamente (Operador AND y OR)</h4>
+            <p>
+                Pedir un número entero positivo. Determinar si es múltiplo de 3 Y de 5 al mismo tiempo (usando Mod), si es múltiplo de 3 O de 5 (solo de uno de ellos), o si no es divisible por ninguno de los dos.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[9]</span> Ejercicio 9: Alerta de caldera industrial (Combinación de AND y OR)</h4>
+            <p>
+                Una caldera de vapor dispara su alarma de paro si la presión supera los 150 psi O la temperatura supera los 220°C. Sin embargo, si la presión está entre 100 y 150 psi Y la temperatura entre 180°C y 220°C, muestra "Operación en régimen nominal de trabajo". Cualquier valor inferior muestra "Caldera en fase de calentamiento".
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[10]</span> Ejercicio 10: Aprobación de crédito para equipo científico (Combinación de AND y OR)</h4>
+            <p>
+                Una institución aprueba financiamiento para comprar un espectrofotómetro si el solicitante tiene ingresos mensuales mayores o igual a $25,000 Y una antigüedad laboral mínima de 2 años; O bien, si presenta un aval hipotecario (1 = Sí, 0 = No) Y no tiene deudas vencidas en buró (0 = Sin deudas, 1 = Con deudas).
+            </p>
+
+            <br><br>
+
+
+        </section>
+
+
+
+    <br><br><br>
+
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Solucionario: Ejercicios explicados y resuletos del libro.</title>
+
+
+<link rel="stylesheet" href="../EstilosCapitulos.css">
+<link rel="stylesheet" href="../ParaEnseñarCodigo.css">
+<link rel="stylesheet" href="../MarcadoresGlobales.css">
+
+
+
+
+
+</head>
+
+<style>
+
+.titulo{
+
+    width: 450px;
+
+
+}
+
+
+    .ConsolaEjerc1{
+
+
+        width: 300px;  
+        height: auto; 
+        float: right;
+
+    }
+
+.Portada{
+
+        width: 200px;  
+        height: auto; 
+        float: right;
+
+}
+
+
+
+</style>
+
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="../GrimorioQuimiParaGentePractica.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./IfThen/titulo.png" alt="">
+            <h5 style="color: black;">CCT / QuimicaGentePractica-Problemario / Septiembre-19-26</h5>
+        </center>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>El IF-ELSE es una estructura muy intuitiva de usar es practicamente un <span style="color: yellow;">Si-No</span>, el problema esta cuando la <span style="color: yellow;">anidamos</span> y marcamos <span style="color: yellow;">rangos con AND y OR</span>. 
+            En esta parte vamos a entender los ejercicios mas clasicos en el que necesitamos usar esta estructura. 
+            <br><br> Antes de pasar a esta parte paractica es recomendable entender la estructura IF-ELSE <a href="../../GrimorioPrograParaGentePractica/DiccionarioGambas/ExplicacionIfElse.html"><em style="color: yellow;">[Haz click - Explicacion IF-ELSE]</em></a>
+            </p
+
+
+            <br><br><br>
+            <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt=""></center>
+            <br><br>
+            
+            
+        <img class="ConsolaEjerc1 marco-morado" src="./IfThen/IfThenEjercicio01.png" alt="">
+        <br>
+        <h4 style="color: yellow;"><strong>EJEMPLO 1:</strong> <em>Calificaciones</em></h4>
+        <p>Solicita al usuario su calificación final de un examen (número decimal de 0 a 10).
+         Si la calificación es mayor o igual a 6.0, muestra el mensaje <span style="color: yellow;">"Aprobado"</span>. En caso contrario, muestra <span style="color: yellow;">"Reprobado"</span>.</p>
+        
+        <br>
+
+        <pre><code>
+' Gambas module file
+
+  Public Sub Main()
+    
+    Dim n As Float
+    
+    Print "Digame su calificacion del (1-10)"
+    Input n
+    
+    If n >= 6 Then
+      Print "Usted aprobo, su calificacion fue: " & n
+    Else 
+      Print "Usted Reprobo, su calificacion fue: " & n      
+    Endif
+    
+  End
+        </code></pre>   
+
+    <br>
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./IfThen/IfThenEjercicio02.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 2:</strong> <em>Numeros pares</em></h4>
+    <p>Pide al usuario que ingrese un número entero. Determina si el número es par o impar (utiliza el operador residuo/módulo Mod). Considera un mensaje especial si el número ingresado es exactamente 0.</p>
+    <br><br>
+
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Byte
+
+    Print "Ingresa un numero hasta 255: ";
+    Input n
+
+    If (n Mod 2) = 0 Then
+        Print "Tu numero es par: " & n
+    Else
+        Print "Tu numero es impar: " & n
+    Endif
+
+    Wait 20
+
+End 
+        </code></pre>
+
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./IfThen/IfThenEjercicio03.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 3:</strong> <em>Condicionales Múltiples</em></h4>
+    <p>Un microcontrolador lee una entrada analógica que varía entre 0.0 y 5.0 voltios. Diseña un algoritmo que clasifique la lectura en los siguientes rangos de estado</p>
+    <p>Para resolver este ejercicio necesitamos usar el opeador AND para representar el rango. </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim voltaje As Float
+
+    Print "Ingrese la lectura de voltaje: ";
+    Input voltaje
+
+    ' 1. Filtro de seguridad (valores fuera de rango fisico)
+    If voltaje < 0.0 Or If voltaje > 5.0 Then
+        Print "Error: Voltaje fuera de rango operativo."
+
+    ' 2. Nivel Bajo: [0.0, 0.8)
+    Else If voltaje >= 0.0 And If voltaje < 0.8 Then
+        Print "Nivel Logico Bajo (LOW)"
+
+    ' 3. Zona Indeterminada: [0.8, 2.0]
+    Else If voltaje >= 0.8 And If voltaje <= 2.0 Then
+        Print "Zona Indeterminada / Ruido"
+
+    ' 4. Nivel Alto: (2.0, 5.0]
+    Else If voltaje > 2.0 And If voltaje <= 5.0 Then
+        Print "Nivel Logico Alto (HIGH)"
+
+    Endif
+
+End
+
+    </code></pre>
+
+
+    
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./IfThen/IfThenEjercicio04.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 4:</strong> <em>Tarifa Eléctrica Escalonada</em></h4>
+    <p>Una empresa cobra el consumo mensual de energía eléctrica en kWh bajo tres tarifas:
+        <br><span style="color: yellow;">-</span> Primeros 150 kWh o menos: cuota fija básica de $0.85 por cada kWh.
+        <br><span style="color: yellow;">-</span> De 151 a 300 kWh: los primeros 150 a $0.85 y el excedente a $1.20 por cada kWh.
+        <br><span style="color: yellow;">-</span> Más de 300 kWh: se considera tarifa de alto consumo y todos los kWh consumidos se cobran íntegramente a una tasa única de $2.50 por kWh.
+        <br><span style="color: yellow;">-</span> Valida primero que el consumo no sea un número negativo; si lo es, despliega "Consumo inválido".
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim consumo As Float
+    Dim total As Float
+
+    Print "Ingrese el consumo mensual en kWh: ";
+    Input consumo
+
+    If consumo < 0 Then
+        Print "Error: Consumo invalido (no puede ser negativo)."
+
+    Else If consumo <= 150 Then
+        total = consumo * 0.85
+        Print "Tarifa Basica aplicada."
+        Print "Total a pagar: $" & Format$(total, "0.00")
+
+    Else If consumo <= 300 Then
+        total = (150 * 0.85) + ((consumo - 150) * 1.20)
+        Print "Tarifa Intermedia aplicada."
+        Print "Total a pagar: $" & Format$(total, "0.00")
+
+    Else
+        total = consumo * 2.50
+        Print "Tarifa DAC (Alto Consumo) aplicada."
+        Print "Total a pagar: $" & Format$(total, "0.00")
+
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./IfThen/IfThenEjercicio05.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 5:</strong> <em>Interbloqueo de Seguridad</em></h4>
+    <p>Una prensa industrial solo debe descender si se cumplen estrictas condiciones de seguridad simultáneas:
+        <br><span style="color: yellow;">-</span> Barrera óptica despejada (<span style="color: yellow;">barrera = 0</span>).
+        <br><span style="color: yellow;">-</span> Ambos botones bimanuales activados (<span style="color: yellow;">btn1 = 1</span> y <span style="color: yellow;">btn2 = 1</span>).
+        <br><span style="color: yellow;">-</span> Presión hidráulica en rango operativo entre 120 y 200 bar inclusive.
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim barrera As Integer
+    Dim btnIzq As Integer
+    Dim btnDer As Integer
+    Dim presion As Float
+
+    Print "Estado barrera optica (0 = Despejada, 1 = Obstruida): ";
+    Input barrera
+
+    Print "Boton bimanual izquierdo (1 = Presionado, 0 = Suelto): ";
+    Input btnIzq
+
+    Print "Boton bimanual derecho (1 = Presionado, 0 = Suelto): ";
+    Input btnDer
+
+    Print "Presion hidraulica actual (bar): ";
+    Input presion
+
+    If barrera <> 0 Then
+        Print "BLOQUEO: Objeto detectado en zona de peligro (Barrera activa)."
+
+    Else If btnIzq <> 1 Or If btnDer <> 1 Then
+        Print "BLOQUEO: Operador debe presionar ambos botones simultaneamente."
+
+    Else If presion < 120 Or If presion > 200 Then
+        Print "BLOQUEO: Presion fuera de rango operativo (120 - 200 bar)."
+
+    Else
+        Print ">> CILINDRO HABILITADO: Iniciando carrera de prensado."
+
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./IfThen/IfThenEjercicio06.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 6:</strong> <em>Desigualdad Triangular y Clasificación</em></h4>
+    <p>Pide al usuario la longitud de tres lados (<span style="color: yellow;">a, b, c</span>). Primero valida si cumplen el teorema de la desigualdad triangular; si forman un triángulo válido, clasifícalo en Equilátero, Isósceles o Escaleno.</p>
+    <br><br>
+    <pre class="pre-grande"><code> 
+' Gambas module file
+
+Public Sub Main()
+
+    Dim a As Float
+    Dim b As Float
+    Dim c As Float
+
+    Print "Ingrese longitud del lado a: ";
+    Input a
+    Print "Ingrese longitud del lado b: ";
+    Input b
+    Print "Ingrese longitud del lado c: ";
+    Input c
+
+    If (a + b <= c) Or If (a + c <= b) Or If (b + c <= a) Then
+        Print "Error: Las longitudes NO forman un triangulo valido."
+
+    Else If (a = b) And If (b = c) Then
+        Print "Triangulo valido: EQUILATERO (3 lados iguales)."
+
+    Else If (a = b) Or If (a = c) Or If (b = c) Then
+        Print "Triangulo valido: ISOSCELES (2 lados iguales)."
+
+    Else
+        Print "Triangulo valido: ESCALENO (3 lados distintos)."
+
+    Endif
+
+End
+    </code></pre>
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./IfThen/IfThenEjercicio07.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 7:</strong> <em>Control de Nivel de Tanque con Histéresis</em></h4>
+    <p>Un sistema de bombeo llena un depósito de almacenamiento según el nivel medido en porcentaje (<span style="color: yellow;">0% a 100%</span>). Para evitar encendidos y apagados continuos (ciclado rápido):
+        <br><span style="color: yellow;">-</span> Si el nivel es menor a 20%: activa la bomba en flujo alto.
+        <br><span style="color: yellow;">-</span> Si está entre 20% y 80% inclusive: mantiene la bomba en flujo moderado.
+        <br><span style="color: yellow;">-</span> Si supera el 80% y es menor a 95%: apaga la bomba (nivel seguro).
+        <br><span style="color: yellow;">-</span> Si es mayor o igual a 95%: activa alarma de sobrellenado y abre válvula de drenaje.
+        <br><span style="color: yellow;">-</span> Cualquier valor fuera de 0 a 100 reporta sensor averiado.
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim nivel As Float
+
+    Print "Ingrese el nivel del tanque (0 - 100%): ";
+    Input nivel
+
+    If nivel < 0.0 Or If nivel > 100.0 Then
+        Print "ERROR: Lectura invalida. Sensor desconectado o fuera de escala."
+
+    Else If nivel < 20.0 Then
+        Print "ESTADO: Nivel critico bajo (" & Format$(nivel, "0.0") & "%). Bomba a FLUJO MAXIMO."
+
+    Else If nivel <= 80.0 Then
+        Print "ESTADO: Rango nominal (" & Format$(nivel, "0.0") & "%). Bomba a FLUJO MODERADO."
+
+    Else If nivel < 95.0 Then
+        Print "ESTADO: Tanque lleno (" & Format$(nivel, "0.0") & "%). Bomba APAGADA."
+
+    Else
+        Print "ALERTA: Sobrellenado (" & Format$(nivel, "0.0") & "%). Valvula de alivio ABIERTA."
+
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./IfThen/IfThenEjercicio08.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 8:</strong> <em>Calculadora de Acreditación con Asistencia Mínima</em></h4>
+    <p>Para aprobar una materia de laboratorio se evalúan dos criterios simultáneos:
+        <br><span style="color: yellow;">-</span> Asistencia mínima obligatoria del 80%.
+        <br><span style="color: yellow;">-</span> Promedio de exámenes y reportes mayor o igual a 6.0.
+        <br>Si la asistencia es menor al 80%, el alumno reprueba automáticamente por faltas sin importar su promedio. Si cumple la asistencia pero el promedio está entre 5.0 y 5.9, tiene derecho a examen extraordinario.
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim asistencia As Float
+    Dim promedio As Float
+
+    Print "Ingrese porcentaje de asistencia (0 - 100): ";
+    Input asistencia
+
+    Print "Ingrese promedio academico (0 - 10): ";
+    Input promedio
+
+    If asistencia < 0 Or If asistencia > 100 Or If promedio < 0 Or If promedio > 10 Then
+        Print "Error: Parametros de entrada fuera de escala."
+
+    Else If asistencia < 80.0 Then
+        Print "RESULTADO: REPROBADO por faltas (Asistencia: " & Format$(asistencia, "0.0") & "%)."
+
+    Else If promedio >= 6.0 Then
+        Print "RESULTADO: APROBADO con promedio de " & Format$(promedio, "0.00")
+
+    Else If promedio >= 5.0 Then
+        Print "RESULTADO: DERECHO A EXTRAORDINARIO (Promedio: " & Format$(promedio, "0.00") & ")."
+
+    Else
+        Print "RESULTADO: REPROBADO por promedio insuficiente (" & Format$(promedio, "0.00") & ")."
+
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./IfThen/IfThenEjercicio09.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 9:</strong> <em>Decodificador de Estado de Puerto Digital (Máscara de Bits)</em></h4>
+    <p>Un registro de 8 bits representa el estado de una máquina industrial mediante flags binarios. Se extraen dos bits usando operadores lógicos a nivel de bit (<span style="color: yellow;">And</span>):
+        <br><span style="color: yellow;">-</span> Bit 0 (peso 1): Paro de emergencia activado.
+        <br><span style="color: yellow;">-</span> Bit 1 (peso 2): Puerta de guarda cerrada.
+        <br><span style="color: yellow;">-</span> Bit 2 (peso 4): Motor principal en marcha.
+    </p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim registro As Byte
+    Dim paroEmergencia As Boolean
+    Dim puertaCerrada As Boolean
+    Dim motorActivo As Boolean
+
+    Print "Ingrese valor del registro de estado (0 - 255): ";
+    Input registro
+
+    ' Evaluacion de flags mediante operaciones bitwise
+    paroEmergencia = (registro And 1) <> 0
+    puertaCerrada = (registro And 2) <> 0
+    motorActivo = (registro And 4) <> 0
+
+    If paroEmergencia Then
+        Print "ESTADO CRITICO: Paro de emergencia activo. Maquina inhabilitada."
+
+    Else If Not puertaCerrada And If motorActivo Then
+        Print "PELIGRO: Puerta abierta con motor energizado. Deteniendo sistema de inmediato."
+
+    Else If puertaCerrada And If motorActivo Then
+        Print "OPERACION NORMAL: Guarda cerrada y proceso en produccion."
+
+    Else
+        Print "SISTEMA EN ESPERA: Guarda lista, motor apagado esperando orden de arranque."
+
+    Endif
+
+End
+</code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./IfThen/IfThenEjercicio10.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 10:</strong> <em>Determinación de Año Bisiesto (Reglas del Calendario Gregoriano)</em></h4>
+    <p>Un año es bisiesto si cumple rigurosamente las reglas del calendario gregoriano:
+        <br><span style="color: yellow;">-</span> Es divisible entre 4.
+        <br><span style="color: yellow;">-</span> Con la excepción de los años múltiplos de 100, que NO son bisiestos...
+        <br><span style="color: yellow;">-</span> A menos que también sean divisibles entre 400 (en cuyo caso SÍ son bisiestos).
+    </p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim anio As Integer
+
+    Print "Ingrese un anio a evaluar (ej. 2024, 1900, 2000): ";
+    Input anio
+
+    If anio <= 0 Then
+        Print "Error: Ingrese un anio de la era comun valido (> 0)."
+
+    ' Condicion gregoriana: divisible por 4 y no por 100, excepto si es divisible por 400
+    Else If ((anio Mod 4 = 0) And If (anio Mod 100 <> 0)) Or If (anio Mod 400 = 0) Then
+        Print "El anio " & Str$(anio) & " ES BISIESTO (febrero tiene 29 dias)."
+
+    Else
+        Print "El anio " & Str$(anio) & " NO ES BISIESTO (febrero tiene 28 dias)."
+
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+    <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt=""></center>
+    <br><br>
+
+<section>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicio 1: promedios</h4>
+            <p>
+                Se necesita obtener el promedio simple de un estudiante a partir de sus tres notas parciales.
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Ejercicio 2: Uno mas complicado</h4>
+            <p>
+                Elaborar un algoritmo que solicite el número de respuestas correctas,
+                incorrectas y en blanco, correspondientes a postulantes, y muestre su puntaje
+                final considerando, que por cada respuesta correcta tendrá 4 puntos,
+                respuestas incorrectas tendrá -1 y respuestas en blanco tendrá 0.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Ejercicio 3: Descuentos</h4>
+            <p>
+                Calcular el monto a pagar por una compra sabiendo que si el total supera los $100, 
+                se aplica un descuento del 15%. En caso contrario, que no hay descuento.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[4]</span> Ejercicio 4: Aprobado o Reprobado (Condicional doble - If-Else)</h4>
+            <p>
+                Ingresar la calificación final de un alumno. Si la nota es mayor o igual a 6, mostrar "Aprobado", de lo contrario mostrar "Reprobado".
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[5]</span> Ejercicio 5: Número par o impar (Condicional doble - If-Else)</h4>
+            <p>
+                Pedir al usuario un número entero y determinar si dicho número es par o impar.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[6]</span> Ejercicio 6: El mayor de tres números (Condicional múltiple - Else-If)</h4>
+            <p>
+                Solicitar tres números distintos por teclado y determinar cuál de los tres es el mayor.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[7]</span> Ejercicio 7: Estado de temperatura (Condicional múltiple - Else-If)</h4>
+            <p>
+                Leer la temperatura actual en grados Celsius y mostrar el estado del clima: "Frío" si es menor a 15°C, "Templado" si está entre 15°C y 25°C, y "Caluroso" si es mayor a 25°C.
+            </p>
+
+            <br><br>
+
+            
+            <h4 style="color: yellow;"><span style="color: orangered;">[8]</span> Ejercicio 8: Tarifas por tramos (Condicional múltiple - Else-If)</h4>
+            <p>
+                Una empresa de estacionamiento cobra según el tiempo transcurrido: hasta 1 hora cobra $20; entre más de 1 y hasta 3 horas cobra $15 por hora; y si supera las 3 horas cobra $10 por hora para todo el tiempo transcurrido. Calcular el total a cobrar dado el número de horas.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[9]</span> Ejercicio 9: Clasificación de triángulos (Condicionales anidados / Else-If)</h4>
+            <p>
+                Solicitar las longitudes de los tres lados de un triángulo y determinar si es "Equilátero" (tres lados iguales), "Isósceles" (dos lados iguales) o "Escaleno" (todos los lados diferentes), verificando previamente que los valores formen un triángulo válido.
+            </p>
+
+            <br>
+            <p><span style="color: yellow;">¿Ya te rendiste?</span> Dale otra oportunidad, pero si te atoraste con algunos,
+            <br> no olvides que en este archivo estan los scripts de cada ejercicio.
+            <br> <span style="color: yellow;"><a href="./SolucionesIfelse.md"><em>(Haga click para ver el ejercicio resuelto).</em></a></span></p></p>
+            <br><br>
+
+
+
+
+        </section>
+
+
+
+    <br><br><br>
+
+
+    </main>
+</body>
+</html>
+
+
+
+
+<!--    
+
+
+
+        <!-- 
+
+
+
+
+           <br><br>
+            <div class="next-chapter">
+                <a href="./CapituloExtra03QuimicaParaGentePractica.html">Siguiente capítulo →</a>
+            </div>
+-->
+
+
+        <br><br><br>
+    </main>
+</body>
+</html>
