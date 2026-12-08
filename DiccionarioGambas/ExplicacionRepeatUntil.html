@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Archivos del Curso: Actividades, ejercicios y lecturas.</title>
+
+    <link rel="stylesheet" href="../../../CSS/EstilosCapitulos.css">
+    <link rel="stylesheet" href="../../../CSS/ParaEnseñarCodigo.css">
+
+    
+</head>
+
+<style>
+
+.Atomo{
+    width: 350px;
+    float: right;
+    padding: 15px;
+}
+
+.decora{
+    width: 450px;  
+    height: auto; 
+    float: right;
+}
+
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== --> 
+    <div class="top-menu-button">
+        <a href="../../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="./DiccionarioGambasProgra.html">← Menú Diccionario</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo008/Titulo.png" alt="">
+            <h5 style="color: black;">CCT / QuimicaGentePractica-Cap001 / Agosto-17-26</h5>
+        </center>   
+        <br>
+        <h4 style="color: yellow;">Introduccion:</h4>
+        <p>es una estructura de control iterativa de tipo post-prueba. A diferencia del bucle WHILE, la condición de evaluación se revisa al final de cada iteración y no al principio, 
+        esto significa que <span style="color: yellow;">almenos itera el ciclo 1 vez.</span>, asi que tenemos una garantia de minima ejecucion.</p>
+
+
+        
+        <br><br>
+        <h4 style="color: yellow;">Ejemplo 1:</h4>
+        <p>En una línea de automatización neumática, un compresor presuriza un tanque pulmón. Se requiere un script de control en Gambas que monitorice la presión en bares ($P$) tras cada ciclo de bombeo. El sistema debe alertar si hay sobrepresión crítica o detener el llenado cuando alcance la presión de trabajo adecuada.</p>
+        
+        <br><br>
+
+        <pre class="pre-grande"><code>
+        Public Sub Main()
+
+            Dim presion As Float
+            Dim ciclos As Integer = 0
+            Dim entrada As String
+
+            Repeat
+                Print "\nIngrese lectura de presion [bar] (-1 para abortar): ";
+                Input entrada
+                presion = CFloat(Val(entrada))
+
+                Inc ciclos
+
+                ' Despliegue de estado mientras la presion siga en rango de carga
+                If presion >= 0 And If presion < 6.0 Then
+                    Print ">> [ESTADO]: Presurizando tanque... (" & Format$(presion, "0.00") & " bar)"
+                Endif
+
+            Until (presion >= 6.0) Or (presion = -1)
+
+            Print "\n------------------------------------------"
+            Print ">> CICLO ITERATIVO FINALIZADO"
+            Print ">> Total de ciclos registrados: " & Str$(ciclos)
+
+            ' Evaluacion post-bucle del criterio de parada
+            If presion = -1 Then
+                Print ">> [RESULTADO]: Proceso abortado manualmente por el operador."
+            Else If presion > 8.5 Then
+                Print ">> [PELIGRO]: Sobrepresion critica detectada (" & Format$(presion, "0.00") & " bar). Valvula abierta."
+            Else
+                Print ">> [RESULTADO]: Presion nominal alcanzada (" & Format$(presion, "0.00") & " bar). Listo para servicio."
+            Endif
+            Print "=========================================="
+
+        End
+        </code></pre>
+
+
+        <br><br><br>
+
+
+    </main>
+</body>
+</html>

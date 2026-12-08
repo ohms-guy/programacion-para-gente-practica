@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Archivos del Curso: Actividades, ejercicios y lecturas.</title>
+
+    <link rel="stylesheet" href="../../../CSS/EstilosCapitulos.css">
+    <link rel="stylesheet" href="../../../CSS/ParaEnseñarCodigo.css">
+
+    
+</head>
+
+<style>
+
+.Atomo{
+    width: 350px;
+    float: right;
+    padding: 15px;
+}
+
+.decora{
+    width: 450px;  
+    height: auto; 
+    float: right;
+}
+
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== --> 
+    <div class="top-menu-button">
+        <a href="../../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="./DiccionarioGambasProgra.html">← Menú Diccionario</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo008/Titulo.png" alt="">
+            <h5 style="color: black;">CCT / QuimicaGentePractica-Cap001 / Agosto-17-26</h5>
+        </center>   
+        <br>
+        <h4 style="color: yellow;">Introduccion:</h4>
+        <p>Es la evolución limpia y ordenada de tener muchos If...Then...ElseIf anidados. 
+        En lugar de preguntar repetidamente si una variable es igual a algo, se lo preguntas una sola vez al iniciom esto es un menu de opciones, debes de escribir mucho IF-ELSE en serie,
+        directamente podemos darle la opcion de decir al usuario, segun el valor de los datos que llamemos que haga una accion. 
+        Esto es muy facil de entender directamente en el codigo. En español esto seria un <span style="color: yellow;">Según</span>.</p>
+        <br><br>    
+    
+        <h4 style="color: yellow;"><strong>EJEMPLO 1: <em>Segun el grado de obecidad</em></strong></h4>
+            
+            <pre><code>
+Proceso SoyProcesoPrincipal 
+	grado_obesidad  <- -3
+	Segun grado_obesidad Hacer
+		1:
+			Escribir "Obesidad leve"
+		2:
+			Escribir "Obesidad severa"
+		3:
+			Escribir "Obesidad mórbida"
+		De Otro Modo:
+			Escribir "Fuera de rango"
+	Fin Segun
+FinProceso            </code></pre>
+
+        <br><br>
+
+        <center><img src="./SelectCase/Diagrama1.png" alt=""></center>
+        <center><img src="./SelectCase/Diagrama2.png" alt=""></center>
+        
+        <br><br>
+        
+        <pre class="pre-grande"><code>
+
+    ' Gambas module file (Main.module)
+
+    Public Sub Main()
+
+    Dim n As Integer
+
+    Print "Ingresa un número (1-10): ";
+    Input n
+
+    Select Case n
+        Case 1
+        Print "Uno: inicio."
+        Case 2
+        Print "Dos: par."
+        Case 3
+        Print "Tres: trío."
+        Case 4
+        Print "Cuatro: cuarteto."
+        Case 5
+        Print "Cinco: mitad."
+        Case 6
+        Print "Seis: docena media."
+        Case 7
+        Print "Siete: suerte."
+        Case 8
+        Print "Ocho: octeto."
+        Case 9
+        Print "Nueve: casi diez."
+        Case 10
+        Print "Diez: tope."
+        Default
+        Print "Fuera de rango (1-10)."
+    End Select
+
+    End Sub
+
+        </code></pre>
+
+        <br><br><br>
+
+
+    </main>
+</body>
+</html>

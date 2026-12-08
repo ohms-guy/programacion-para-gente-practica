@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Archivos del Curso: Actividades, ejercicios y lecturas.</title>
+
+    <link rel="stylesheet" href="../../../CSS/EstilosCapitulos.css">
+    <link rel="stylesheet" href="../../../CSS/ParaEnseñarCodigo.css">
+
+    
+</head>
+
+<style>
+
+.Atomo{
+    width: 350px;
+    float: right;
+    padding: 15px;
+}
+
+.decora{
+    width: 450px;  
+    height: auto; 
+    float: right;
+}
+
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== --> 
+    <div class="top-menu-button">
+        <a href="../../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="./DiccionarioGambasProgra.html">← Menú Diccionario</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo008/Titulo.png" alt="">
+            <h5 style="color: black;">CCT / QuimicaGentePractica-Cap001 / Agosto-17-26</h5>
+        </center>   
+
+
+        <br><br>
+
+        <pre class="pre-grande"><code>
+' Gambas module file
+
+  Public Sub Main()
+  
+  Dim nApodo As String
+  Dim nNombre As String
+  
+  Print "Dime tu nombre"
+  Input nNombre
+  
+  Print "Dime tu apodo"
+  Input nApodo
+  
+  nNombre = nApodo
+  
+  Print "Le asignamos tu apodo a tu variable nombre por lo tanto es: " & nNombre
+    
+  Wait 30
+  
+End
+        </code></pre>
+
+        <center><img src="./Asignar/DiagramaAsignar.png" alt=""></center>
+
+        <center><img src="./Asignar/DiagramaAsignar1.png" alt=""></center>
+
+        <br><br>
+        <center><img src="./Asignar/Consola.jpg" alt=""></center>
+
+
+    </main>
+</body>
+</html>

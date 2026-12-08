@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Archivos del Curso: Actividades, ejercicios y lecturas.</title>
+
+    <link rel="stylesheet" href="../../../CSS/EstilosCapitulos.css">
+    <link rel="stylesheet" href="../../../CSS/ParaEnseñarCodigo.css">
+
+    
+</head>
+
+<style>
+
+.titulo{
+
+    width: 450px;
+
+
+}
+
+.consola{
+    width: 350px;
+    float: right;
+}
+
+.decora{
+    width: 450px;  
+    height: auto; 
+    float: right;
+}
+
+
+.estructura{
+    width: 850px;
+
+
+
+
+}
+
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== --> 
+    <div class="top-menu-button">
+        <a href="../../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="./DiccionarioGambasProgra.html">← Menú Diccionario</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./IfElse/titulo.png" alt="">
+            <h5 style="color: black;">CCT / QuimicaGentePractica-Cap001 / Agosto-17-26</h5>
+        </center>   
+        <br>
+        <img class="consola marco-morado" src="./IfElse/ConsolaIf-Else.jpg" alt="">
+
+        <h4 style="color: yellow;">Introduccion:</h4>
+        <p>No obligatoriamente necesitamos usar el <span style="color: yellow;">ELSE</span> tambien,
+         en alghunos escenarios solo con usar el <span style="color: yellow;">IF</span> nos basta para hacer funcionar al algoritmo, es decir escribimos IF para
+         la condicion que queremos que muestre y si no directamente acaba el script. Veamos un ejemplo usando IF-ELSE, en español esto lo conoceriamos como un <span style="color: yellow;">SI-NO</span> </p>
+        <br><br>
+
+        <h4 style="color: yellow;">Estructura IF-ELSE</h4>
+        <p>Esta estructura anotala en tu formulario mental. Puede llegar a ser olvidadiza. 
+        <br>Es comun olvidar poner el EndIf en un examen y que eso baje puntos. </p>
+        
+            <center><img class="estructura" src="./IfElse/Estructura.png" alt=""></center>
+
+
+
+
+
+        <br><br>
+        <img class="consola marco-morado" src="./IfElse/ConsolaIf-Else.jpg" alt="">
+
+
+
+        <br><br>
+        <h4 style="color: yellow;"><strong>EJEMPLO 1:</strong> <em>Usando IF y ELSE</em></h4>
+        <p>Una sentencia if...else es una estructura de control en programación que permite que un programa tome decisiones y ejecute diferentes bloques de código según si una condición se evalúa como verdadera o falsa</p>
+        <br><br>
+        <pre class="pre-grande"><code>
+    ' Gambas module file
+
+    Public Sub Main()
+    
+    Dim edad As Byte
+    
+    Print " ¿ Cual es tu edad?"
+    Input edad
+    
+    If edad > = 18 Then 
+        Print "Eres mayor de edad"
+    Else
+        Print "Eres menor de edad"    
+
+    Endif
+    
+    Wait 10  
+        
+    End
+        </code></pre>
+        <br><br>
+
+
+        <br>
+
+            <h4 style="color: yellow;">Explicacion:</h4>
+            <p>Para aqui la unica condicion que escribimos en el IF es que el valor que esta almacenado dentro de edad sea mayor o igual que 18, si no se comple esta condicion entonces entra al Else, este imprime otro mensaje</p>
+
+
+
+
+
+
+
+        <center><img src="./IfElse/DiagramaDeFlujoIfElse02o.png" alt=""></center>
+
+
+
+
+
+
+
+        <br><br>
+
+        <br><br><br>
+
+
+        <h4 style="color: yellow;"><strong>EJEMPLO 2:</strong> <em>Solo usando IF</em></h4>
+        <p>Una estructura IF en programación es una declaración de control que permite ejecutar un bloque de código solo si una condición especificada es verdadera </p>
+        <pre><code>
+    ' Gambas module file
+
+    Public Sub Main()
+    
+    Dim edad As Byte
+    
+    Print "¿Cual es tu edad?"
+    Input edad
+    
+    If edad >= 18 Then 
+        Print "Eres mayor de edad"
+    Endif
+        
+    End
+
+        </code></pre>
+
+
+        <center><img src="./IfElse/DiagramaDeFlujoIf02o.png" alt=""></center>
+
+        
+        <br><br>
+
+        <h4 style="color: yellow;"> <strong>EJEMPLO 3:</strong> <em>IF-ELSE, IF-ELSE</em></h4>
+        <p>Tambien podemos "anidar" o mejor dicho escribir un IF-ELSE despues de otro IF-ELSE, esto es facil de entender cuando lo vemos en diagram de flujo clasico</p>
+
+        <pre><code>
+    Proceso SoyProcesoPrincipal 
+        edad  < - 18
+        Si edad <  18 Entonces
+            Escribir "Menor de edad"
+        SiNo
+            Si edad == 18 Entonces
+                Escribir "Muestra tu identificación"
+            SiNo
+                Escribir "Mayor de edad"
+            Fin Si
+        Fin Si
+    FinProceso
+        </code></pre>
+
+        <br><br>
+
+
+        <center><img src="./IfElse/DiagramaDeFlujoDoble02.png" alt=""></center>
+
+
+
+
+
+        <br><br><br>
+
+
+    </main>
+</body>
+</html>
