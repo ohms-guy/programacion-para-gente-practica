@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Nuestro primer programa.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.formularios{
+    width: 750px;  
+    height: auto; 
+}
+
+.gamabasescritorio{
+    width: 250px;  
+    height: auto; 
+    float: right;
+}
+
+.VariableNueva{
+    width: 600px;  
+    height: auto; 
+}
+
+.consola1{
+    width: 300px;  
+    height: auto; 
+    float: right;
+    padding: 10px;
+}
+
+.HolaMundo{
+    width: 600px;  
+    height: auto; 
+}
+
+.evoluciona{
+    width: 700px;  
+    height: auto; 
+}
+
+.virtual{
+    width: 200px;  
+    height: auto; 
+    float: right;
+}
+
+.titulo{
+    width: 450px;  
+    height: auto; 
+    padding: 15px;
+}
+
+.decora{
+    width: 250px;  
+    height: auto; 
+    float: right;
+}
+
+.GNU{
+    width: 950px;  
+    height: auto; 
+}
+</style>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img src="./CapituloExtra01/titulo2.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-CapExtra01 / Agosto-17-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>Este módulo sirve para comprender la importancia de la programación en consola antes de saltar al diseño gráfico, conociendo las instrucciones fundamentales y la estructura básica de una aplicación en Gambas.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> Nuestra amiga la consola
+                <br><span style="color: yellow;">2.- </span> Hola mundo y comandos Print e Input
+                <br><span style="color: yellow;">3.- </span> Pausar la consola y concatenación de variables
+                <br><span style="color: yellow;">4.- </span> Ejemplos resueltos
+                <br><span style="color: yellow;">5.- </span> Ejercicios propuestos
+                <br><span style="color: yellow;">6.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Nuestra amiga la consola</h4>
+            <p>Muchos usuarios al empezar con Gambas u otros lenguajes de programación visual, lo primero que hacen es poner en el formulario botones, textbox, labelbox, etc..., crear varios formularios, volver a crear botones, textobox, caja de dibujos.... y ya creen que el programa esta practicamente terminado... se equivocan, han hecho el 1% del programa, les queda el 99%.</p>
+            <p>La etapa de diseño de formularios, es una de las estapas finales a la hora de hacer los programas. <span style="color: yellow;">No podemos empezar la casa por el techo, hay que hacerlo desde abajo...</span></p>
+            <p>Dependiendo de nuestro “problema” nuestro programa puede ser pequeño, grande o inmenso.... Los problemas que haremos en este manual, para empezar, seran pequeños, y nos van a permitir centrarnos en conocer y aprender las ordenes de programación..... y la consola nos va a ayudar a hacer esto.</p>
+            <p>Posteriormente, dedicaremos varios capitulos a la creación de formularios, y los distintos tipos de componentes, sus utilidades, y aprenderemos a “enlazar” y organizar nuestro código dentro de ellos.</p>
+            <br>
+
+            <center><h4 style="color: yellow;"><em>¡Evolucion de GAMBAS3!</em></h4></center>
+            <center><img class="evoluciona" src="./CapituloExtra01/evo.png" alt=""></center>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+            
+        <section>
+            <h4 style="color: yellow;">Interacción en Consola</h4>
+            <p>
+                A la hora de escribir en la consola usaremos la orden <span style="color: yellow;">Print</span>:<br>
+                <a href="http://gambaswiki.org/wiki/lang/print?l=es"><em>(Enlace a la documentación de Print en Gambas)</em></a>
+            </p>
+            <p>
+                A la hora de recibir datos desde la consola, usaremos la orden <span style="color: yellow;">Input</span>:<br>
+                <a href="http://gambaswiki.org/wiki/lang/input?l=es"><em>(Enlace a la documentación de Input en Gambas)</em></a>
+            </p>
+            <p><strong>Nota:</strong> Para la programación visual, usaremos una serie de componentes específicos (labeltext, textbox, etc..) que insertaremos en los formularios, eso lo veremos más adelante..</p>
+
+            <br><br>
+            <center><img class="consola1" src="./CapituloExtra01/Consola.png" alt=""></center>
+
+            <h4 style="color: yellow;">Nuestro Primer Programa en Gambas en Modo Consola</h4>
+            <p> Vamos a hacer nuestro primer programa en Gambas3 y como en cualquier curso de programacin el primer programa que debemos de ejecutar es el famoso <span style="color: yellow;">Hola Mundo.</span>
+            <br> Lo vamos a hacer en modo <span style="color: yellow;">"consola"</span>, y te preguntarás: <em>¿que es modo consola?</em></p>
+            <p>Pues, que se ejecuta directamente en la la terminal y que solo nos saldrá texto, sin aparecer los típicos formularios, 
+            botones, etc.. a los que estamos acostumbrados en los programas actuales.</p>
+
+            <p>Y volveras a preguntar... <em>¿pero es que gambas no es visual, no puedo hacer formularios...?</em></p>
+            <p>Si, en Gambas podemos hacer maravillas a nivel grafico por que podemos usar la <span style="color: yellow;">API</span> de <span style="color: yellow;">OpenGL</span>, podemos hacer de todo desde 
+            los programas en modo consola y otros en modo Visual, pero los proyectos mas basicos y por los cuales vamos a iniciar son en <span style="color: yellow;">consola</span>. 
+            Ahora te pregunto a ti: <strong>¿una casa se empieza por la pintura?</strong></p>
+            <p>Esta claro que no, pues con la programación pasa lo mismo. No iniciamos un pastel por la decoracion superficial. 
+            Las interfaces visuales son el tejado de la casa, las veremos mucho mas adelante. 
+            Debemos empezar desde abajo (desde la cimentación de la casa o la masa del pastel) para ir poco a poco construyendo nuestro programa (la casa), hasta llegar a los formularios.</p>
+            
+            <p>Muchos usuarios noveles, lo primero que hacen cuando entran en el ide de gambas, es hacerse sus formularios, con sus botones, imágenes, etc, y creen que ya casi han terminado su programa... están muy equivocados... les falta el 99% de su programa. Lo importante es la parte que interacciona con los formularios, el código.</p>
+            <p>Por lo tanto en esta parte inicial del curso, iremos explicando como crear el código y haremos todos los programas en modo consola... para luego, explicar como añadirle los formularios. De eso modo aprenderás a crear tus programas.</p>
+
+            <br><br>
+
+            <h4 style="color: yellow;">"HOLA MUNDO" (creando el proyecto paso a paso)</h4>
+            <p>Vamos a abrir gambas y hacer esto paso a paso:</p>
+            <p>
+                <span style="color: yellow;">1)</span> Si estas conectado a un server ejecutamos el IDE de gambas3 en la terminal: <code>$ gambas3</code>,
+                 si lo descargaste de forma nativa o en una maquina virtual, procedemos a abrilo como cualquier otro programa<br><br>
+                <span style="color: yellow;">2)</span> Elegimos en el menu "Nueva Aplicación".<br><br>
+                <span style="color: yellow;">3)</span> A continuación elegimos el tipo de proyecto:<br>
+- <em>Tipo:</em> Elegimos aplicación de consola (o gráfica si más adelante usaremos formularios).<br>
+- <em>Opciones:</em> Elegimos internalización, para que podamos traducir nuestra aplicación a otros idiomas.<br>
+- Pulsamos el botón siguiente.<br><br>
+                <span style="color: yellow;">4)</span> Elegimos el directorio donde se creará la aplicación.<br><br>
+                <span style="color: yellow;">5)</span> A continuación escribimos el nombre del directorio del proyecto y el titulo de la nueva aplicación. Por ejemplo, pongamos "HolaMundo".<br><br>
+                <span style="color: yellow;">6)</span> Ahora se inicia el Ide de programación, apareciendo la ventana de "Consejo del Día". Podemos ver varios consejos pulsando los botones de "siguiente" y "previo". Pulsad "Cerrar".<br><br>
+                <span style="color: yellow;">7)</span> Bien, ahora estamos en el ide de gambas... en el Área de trabajo: En la parte izquierda, esta el arbol de nuestro proyecto, donde iremos añadiendo los archivos a nuestra aplicación (formularios, clases, módulos, imagenes, etc..).
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;">Hola mundo</h4>
+            <p>Mas abajo analisamos completamente cada uno de estos comandos, la unica funcion de este programa es mostrar en consola el mensaje "Hola mundo", eso si solo lo hace durante un periodo muy muy corto de tiempo, no le estamos diciendo al compilador que deje la consola abierta, 
+            asi que podemos agregar un input para que espere una intervencion humana.
+            </p>
+
+            <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+  Print "¡Hola, mundo!"
+
+End
+            </code></pre>
+
+            <br>
+            <h4 style="color: yellow;">Analisis del programa</h4>
+            <p>Este mensaje se puede correr en todos los prgramas, lo unico que varia es la sintaxis gambas3 al ser un interprete de BASIC es bastante facil de usar. 
+                <span style="color: black;">
+                    <strong>NOTA:</strong>
+                    <em>(Para representar el nivel de indentacion en papel, usamos bolitas como se puede ver.)</em>
+                </span>
+            </p>
+
+            <center><img class="HolaMundo" src="./CapituloExtra01/HolaMundo.png" alt=""></center>
+            <br>
+        </section>        
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Para que el programa no se cierre:</h4>
+            <p>Cuando lo compilamos no pasan ni 3 segundos y se cierra automaticamnte, eso es por que no necesita esperarse a ninguna instruccion. 
+            Lo que vamos a hacer es crear una variable y al final preguntar por ella de esta forma no se cierra.</p>
+            <p>Concretamente solo debemos de agregar dos simples lineas...
+            <br>
+            <span style="color: black;">
+                <strong>NOTA:</strong>
+                <em>(Usamos Dim para dimensionar decirle al compilador haz espacio para esto, y tambien usamos As para definir una variable como algun tipo de dato, mas adelante vamos a profundizar en esto.)</em>
+            </span>
+            </p>
+
+            <pre><code>
+    Dim pausa As Byte
+
+    Input pausa
+            </code></pre>
+
+            <center><img class="VariableNueva" src="./CapituloExtra01/VariableNueva.png" alt=""></center>
+            <br>
+            <p>Ahora si podemos ver el mensaje que queremos en la consola, aunque no lo parezca poder imprimir el mensaje que queramos es el primer paso para convertirse en un gran programador.</p>
+            <center><img class="marco-morado" src="./CapituloExtra01/HolaSkibidiMundo.png" alt=""></center>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Preguntas en gambas</h4>
+            <p>Con dos simples comandos que acabamos de ver,
+             es decir <span style="color: yellow;">Input</span> y <span style="color: yellow;">Print</span> podemos desbloquear cientos de posibilidades. 
+            <br>La idea es imprimir un mensaje en la consola, y que el usuario le responda, ahora podemos pedir informacion. </p>
+
+            <center><img class="formularios" src="./CapituloExtra01/EstructuraParaFormularios.png" alt=""></center>
+            
+            <p>Ademas acabamos de descubrir algo nuevo, la <span style="color: yellow;">Concatenacion</span> esto lo usamos cuando queremos ligar un mensaje a lado de otro.
+            <br>No necesariamente otro mensaje, lo mas comun es ligar una variable, asi creamos mensajes personalizados segun los datos que nos halla dado el usuario.</p>
+        </section>
+        <br>
+
+        <h4 style="color: yellow;">Script para regresarle la informacion al usuario</h4>
+        <p>En este script le pedimos al usuario su edad <span style="color: rgb(247, 24, 24);">(SIN RESTRICCIONES)</span> y la almacenamos en la variable Edad, <br>esta variable es de tipo <span style="color: yellow;">Byte</span>,
+        los bytes solo pueden almacenar <em style="color: yellow;">desde 0 hasta 255</em>, y por que no hemos puesto aun ninguna condicion puede entregar cualquier numero dentro de ese rango y funcionara correctamente.</p>
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+  Dim Edad As Byte
+  Dim pausa As Byte
+  Print "¿Cuál es tu edad?"
+  Input Edad
+
+  Print "Tu edad es " & Edad
+
+  Input pausa
+End
+        </code></pre>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br>
+
+        <h4 style="color: yellow;">Ejemplo 1:</h4>
+        <p>Calcular el cuadrado de un numero dado por el usuario...
+        <br><span style="color: black;"><strong>NOTA:</strong> <em>(Implica, solicitar un numero al usuario, asignarlo a una variable, realizar el cálculo de multiplicación por el mismo número (opción 1) o utilizar el operador de potencia, guardar el resultado o mostrarlo.)</em></span></p>
+        
+        <pre><code>
+    ' Gambas module file
+
+    Public Sub Main()
+    
+    Dim n As Byte ' los bytes no pueden ser negativos por eso usamos byte.
+    Dim resultado As Byte  
+        
+    Repeat 
+        Print "Ingresa tu numero deseado"
+        Input n
+
+    Until (n &gt; 0)
+    
+    resultado = (n * n)
+    Print "El cuadrado de tu numero es: " & resultado
+    
+    Wait 50
+    
+    End
+        </code></pre>
+
+        <br><br>
+        <p><span style="color: yellow;">Explicacion:</span> Esto no lo dice el enunciado, pero yo di por hecho que no ibamos a manejar numeros negativos (para evitar leyes de los signos), 
+        por eso en este ejemplo esta escrito un <span style="color: yellow;">repeat-until</span> (hasta-que)</p>
+
+        <center><img class="marco-morado" src="./CapituloExtra01/Ejemplo1.png" alt=""></center>
+
+        <br><br>
+
+        <h4 style="color: yellow;">Ejemplo 2:</h4>
+        <p>Pedir al usuario un numero, si este número es mayor o igual a veinte y menor o igual a cuarenta, mostrar el mensaje "Usted se encuentra en su adultez temprana".</p>
+
+        <pre><code>
+    ' Gambas module file
+
+    Public Sub Main()
+
+    Dim n As Byte 
+
+    Print "Digame su edad: ";
+    Input n
+
+    If (n &gt;= 20 And n &lt;= 40) Then 
+        Print "Usted se encuentra en su adultez temprana"
+
+    Endif
+    
+    End
+        </code></pre>
+        <br><br>
+        <p> 
+            <span style="color: yellow;">Explicacion:</span> Lo mas complicado, por no decir LO UNICO COMPLICADO de este ejercicio es saber utilizar el conector logico <span style="color: yellow;">AND</span>, si ambas premisas son verdaderas entonces muestra el siguiente mensaje.
+        </p>
+
+        <center><img class="marco-morado" src="./CapituloExtra01/Ejemplo2.png" alt=""></center>
+
+        <br><br>
+
+        <h4 style="color: yellow;">Ejemplo 3:</h4>
+        <p>Modificar el ejercicio anterior, pero solamente puede usar "&gt;" y "&lt;", además, en caso de que el valor introducido por el usuario sea uno fuera de ese rango de edades, deberá mostrar "Valor fuera de rango"</p>
+            
+        <br>
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+  Dim n As Byte 
+
+  Print "Digame su edad: ";
+  Input n
+  
+  If (n &gt; 5 And n &lt; 10) Then 
+    Print "Usted es un infante"
+    
+  Else If (n &lt; 25 And n &gt; 18) Then
+    Print "Usted es un adulto joven"
+    
+  ' Y exponencialmente, vamos agregando mas pasos    
+    
+  ' Fuera del rango
+  Else If (n &lt; 0 Or n &gt; 103) Then
+    Print "Valor fuera de rango"
+        
+  Endif
+  
+End
+        </code></pre>
+
+        <br><br>
+        <p>
+            <span style="color: yellow;">Explicacion:</span> Por que en este ejercicio no podemos usar &gt;= y asi, tuvimos que usar el Else If, podemos escribir todos los Else If que queramos el If lo permite.
+        </p>
+
+        <center><img class="marco-morado" src="./CapituloExtra01/Ejemplo3.png" alt=""></center>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ley de Ohm</h4>
+            <p>Pedir al usuario el voltaje (V) y la intensidad de corriente (I) 
+            <br> para calcular el valor de la resistencia (R) óptima en un circuito.</p>
+            <br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Potencia Eléctrica (Efecto Joule)</h4>
+            <p>Pedir al usuario la corriente (I) y la resistencia (R) 
+            <br> para calcular la potencia disipada (P) en forma de calor por el componente.</p>
+            <br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Segunda Ley de Newton</h4>
+            <p>Pedir al usuario la masa de un objeto (m) y su aceleración (a) 
+            <br> para calcular la fuerza neta (F) requerida para moverlo.</p>
+            <br>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>Empezar directamente con la parte gráfica puede ser tentador, pero como aprendimos, esto es como empezar la casa por el tejado. Tomarnos el tiempo para dominar la consola, utilizando instrucciones como <code>Print</code> y <code>Input</code>, nos da las herramientas necesarias para escribir la lógica sólida que requiere el 99% de nuestro código. Una vez dominado el funcionamiento interno, enlazar el código con formularios visuales será pan comido.</p>
+        </section>
+
+        <div class="next-chapter">
+            <a href="./CapituloExtraGambas02.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

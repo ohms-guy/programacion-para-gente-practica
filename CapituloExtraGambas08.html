@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ejemplos Prácticos: Condiciones IF...THEN</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.virtual{
+    width: 200px;  
+    height: auto; 
+    float: right;
+}
+
+.titulo{
+    width: 550px;  
+    height: auto; 
+    padding: 15px;
+}
+
+.decora{
+    width: 250px;  
+    height: auto; 
+    float: right;
+}
+
+.GNU{
+    width: 950px;  
+    height: auto; 
+}
+</style>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./CapituloExtra07/título.png" alt="">   
+            <h5 style="color: black;">CCT / ProgramacionPractica-CapExtra08 / Septiembre-25-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>La mejor forma de dominar las estructuras de control es viendo y escribiendo código real. En este módulo aplicaremos la teoría del capítulo anterior analizando tres ejemplos clásicos de algoritmia resueltos con bifurcaciones condicionales y luego pondrás a prueba tu lógica con ejercicios propuestos.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> Ejemplo 1: Número Par o Impar
+                <br><span style="color: yellow;">2.- </span> Ejemplo 2: Sistema de Descuentos
+                <br><span style="color: yellow;">3.- </span> Ejemplo 3: Calculadora de Años Bisiestos
+                <br><span style="color: yellow;">4.- </span> Ejercicios propuestos
+                <br><span style="color: yellow;">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo 1: Número Par o Impar</h4>
+            <p><span style="color: yellow;">El problema:</span> Necesitamos un programa que le pida al usuario un número entero y determine matemáticamente si ese número es par o impar.</p>
+            <p><span style="color: yellow;">La solución:</span> Utilizaremos el operador módulo (<code>%</code> en otros lenguajes, o <code>MOD</code>). Si el residuo de dividir un número entre 2 es cero, el número es par. Si no lo es, por descarte (ELSE), es impar.</p>
+<pre><code>' Gambas module file
+Public Sub Main()
+    Dim numero As Integer
+    
+    Print "--- DETECTOR DE PARES E IMPARES ---"
+    Print "Introduce un numero entero:"
+    Input numero
+    
+    ' Evaluamos el residuo de la division entre 2
+    If (numero Mod 2) = 0 Then
+        Print "El numero "; numero; " es PAR."
+    Else
+        Print "El numero "; numero; " es IMPAR."
+    Endif
+End</code></pre>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo 2: Sistema de Descuentos</h4>
+            <p><span style="color: yellow;">El problema:</span> Una tienda ofrece un 15% de descuento solo si el total de la compra del cliente supera o iguala los $1000. Queremos calcular el total a pagar.</p>
+            <p><span style="color: yellow;">La solución:</span> Usaremos un IF para evaluar la variable <code>compra</code>. Si cumple la condición (&gt;= 1000), aplicamos matemáticas de porcentajes. Si no la cumple, el total a pagar se queda igual.</p>
+<pre><code>' Gambas module file
+Public Sub Main()
+    Dim compra As Float
+    Dim total As Float
+    
+    Print "--- CALCULADORA DE DESCUENTOS ---"
+    Print "Introduce el total de la compra:"
+    Input compra
+    
+    If compra &gt;= 1000 Then
+        ' Aplicamos un 15% de descuento
+        total = compra - (compra * 0.15)
+        Print "¡Felicidades! Tienes un 15% de descuento aplicado."
+    Else
+        ' No hay descuento
+        total = compra
+        Print "No alcanzas el minimo de $1000 para el descuento."
+    Endif
+    
+    Print "El total a pagar es: $"; total
+End</code></pre>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo 3: Calculadora de Años Bisiestos</h4>
+            <p><span style="color: yellow;">El problema:</span> Saber si un año es bisiesto no es tan simple como dividir entre 4. La regla dicta: Un año es bisiesto si es divisible entre 4, <strong>EXCEPTO</strong> si es divisible entre 100, a menos que <strong>TAMBIÉN</strong> sea divisible entre 400.</p>
+            <p><span style="color: yellow;">La solución:</span> Este es un excelente ejemplo para usar operadores lógicos (<code>AND</code> / <code>OR</code>) dentro de un solo IF, en lugar de hacer una locura de anidamientos.</p>
+<pre><code>' Gambas module file
+Public Sub Main()
+    Dim anio As Integer
+    
+    Print "--- CALCULADORA DE AÑO BISIESTO ---"
+    Print "Introduce un año (ej. 2024):"
+    Input anio
+    
+    ' Agrupamos la logica usando parentesis para respetar la jerarquia
+    If (anio Mod 4 = 0 And anio Mod 100 &lt;&gt; 0) Or (anio Mod 400 = 0) Then
+        Print "El año "; anio; " ES bisiesto (Febrero tiene 29 dias)."
+    Else
+        Print "El año "; anio; " NO es bisiesto (Febrero tiene 28 dias)."
+    Endif
+End</code></pre>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Positivo, Negativo o Cero</h4>
+            <p>Escribe un programa en Gambas 3 que solicite al usuario un número real (<code>Float</code>) y determine mediante una estructura <code>If...Else If...Else</code> si el número es <span style="color: yellow;">positivo</span>, <span style="color: yellow;">negativo</span> o exactamente <span style="color: yellow;">cero</span>.</p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Clasificador de Triángulos</h4>
+            <p>Crea un script que pida las longitudes de tres lados (<span style="color: yellow;">a</span>, <span style="color: yellow;">b</span> y <span style="color: yellow;">c</span>) y realice dos verificaciones:</p>
+            <p>
+                <span style="color: yellow;">1.-</span> Primero comprueba si realmente pueden formar un triángulo usando la desigualdad triangular: <code>(a + b &gt; c) And (a + c &gt; b) And (b + c &gt; a)</code>.<br>
+                <span style="color: yellow;">2.-</span> Si es válido, indica si es <span style="color: yellow;">Equilátero</span> (tres lados iguales), <span style="color: yellow;">Isósceles</span> (dos lados iguales) o <span style="color: yellow;">Escaleno</span> (todos diferentes). Si no es válido, imprime un mensaje de error.
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Sistema de Calificaciones y Becas</h4>
+            <p>Solicita al usuario su calificación final (de 0 a 100) y su porcentaje de asistencia (de 0 a 100). El programa debe evaluar e imprimir:</p>
+            <p>
+                <span style="color: yellow;">-</span> Si la calificación es menor a 0 o mayor a 100: mostrar <span style="color: yellow;">"Dato inválido"</span>.<br>
+                <span style="color: yellow;">-</span> Si tiene calificación &gt;= 90 <span style="color: yellow;">Y</span> asistencia &gt;= 85: mostrar <span style="color: yellow;">"Aprobado con Beca de Excelencia"</span>.<br>
+                <span style="color: yellow;">-</span> Si tiene calificación &gt;= 60 <span style="color: yellow;">Y</span> asistencia &gt;= 80: mostrar <span style="color: yellow;">"Aprobado"</span>.<br>
+                <span style="color: yellow;">-</span> En cualquier otro caso: mostrar <span style="color: yellow;">"Reprobado"</span>.
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[4]</span> Acceso con Usuario y Contraseña</h4>
+            <p>Declara dos constantes o variables con un usuario y contraseña correctos (por ejemplo, <code>"admin"</code> y <code>"gambas2026"</code>). Pide ambos datos al usuario con <code>Input</code> y utiliza un condicional con el operador <span style="color: yellow;">And</span> para conceder el acceso solo si ambos coinciden exactamente. Si falla, indica si el error fue por usuario incorrecto, contraseña incorrecta o ambos.</p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>Como puedes observar en estos ejemplos, el bloque <code>IF...THEN...ELSE</code> es fundamental para crear programas dinámicos que reaccionan a los datos del usuario. El ejemplo del año bisiesto demuestra que a veces la complejidad no reside en anidar múltiples IFs, sino en construir una <strong>condición lógica robusta</strong> en una sola línea combinando <code>AND</code> y <code>OR</code>. Dominar esto te preparará para escribir código mucho más limpio y eficiente.</p>
+        </section>
+
+        <div class="next-chapter">
+            <a href="./Capitulo008ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

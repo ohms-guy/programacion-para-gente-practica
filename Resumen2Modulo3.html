@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Guía para dominar REPEAT-UNTIL y WHILE-WEND.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+
+        .titulo {
+            width: 450px;  
+            height: auto; 
+        }
+
+        .Pizarron {
+            width: 1150px;  
+            height: auto; 
+        }
+
+        .Ejemplo1 {
+            width: 750px;  
+            height: auto; 
+        }
+
+        .factorial {
+            width: 150px;  
+            height: auto; 
+        }
+
+        .vectores {
+            width: 950px;  
+            height: auto; 
+        }
+
+        h4 {
+            color: #ffeb3b;
+        }
+
+        span.keyword {
+            color: #ffeb3b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="./GrimorioProgramacionParaGentePractica.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-GuiaExamenArreglos / Diciembre-08-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido de la Guía:</h4>
+            <p>Esta guía reúne exactamente el tipo de problemas y restricciones que aparecen en el examen práctico de arreglos y bucles condicionales en Gambas 3. Aquí nos enfocaremos en resolver ejercicios completos utilizando exclusivamente <span class="keyword">While...Wend</span> y <span class="keyword">Repeat...Until</span> (sin usar <code>For...Next</code> ni <code>Break</code>) sobre vectores y matrices.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción y estructura típica del examen (10 puntos)
+                <br><span class="keyword">2.- </span> Acordeón rápido: Reglas de oro sin usar For...Next
+                <br><span class="keyword">3.- </span> Bloque I (3 pts): Vectores con While...Wend y Repeat...Until
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo resuelto 1: Consumos del restaurante (7 días, cuotas e impuestos)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejercicios propuestos de Vectores
+                <br><span class="keyword">4.- </span> Bloque II (3 pts): Vectores con ciclos anidados y ordenamiento
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo resuelto 2: Bubble-Sort y búsqueda sin For ni Break
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejercicios propuestos de Vectores + Anidación
+                <br><span class="keyword">5.- </span> Bloque III (4 pts): Matrices 2D con bucles condicionales anidados
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo resuelto 3: Tablero 3×4 aleatorio, conteo y ordenamiento por filas
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejercicios propuestos de Matrices
+                <br><span class="keyword">6.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introducción</h4>
+            <p>Si analizamos el contenido de los exámenes anteriores, lo que vimos fue una recopilación de ejercicios de lógica enfocados en restricciones estrictas: en el examen pasado fueron los bucles <em style="color: yellow;">FOR-NEXT y SELECT-CASE</em>, donde estaba prohibido resolver los problemas usando <em style="color: yellow;">IF-ELSE</em>.</p>
+
+            <p>
+                Este capítulo es una guía directa para el examen de arreglos (también llamados <span style="color: yellow;">ARRAYS</span>) y bucles condicionales: <span style="color: yellow;">REPEAT-UNTIL y WHILE-WEND</span>. El objetivo principal de esta guía es saber capturar, validar, acomodar y ordenar valores dentro de vectores y matrices usando algoritmos de ordenamiento y ciclos condicionales sin tocar un solo <code>For</code>.
+                <br><br>La estructura típica de un examen de este bloque suele repartirse así:<br>
+                <br><span style="color: yellow;">1.-</span> Ejercicio de vectores (3 puntos)
+                <br><span style="color: yellow;">2.-</span> Ejercicio de vectores con ciclos anidados y ordenamiento (3 puntos)
+                <br><span style="color: yellow;">3.-</span> Ejercicio de matrices 2D (4 puntos)
+                <br><br>
+                En este documento dejaremos a un lado la teoría extensa y nos dedicaremos de lleno a resolver ejemplos completos en Gambas 3 y practicar con ejercicios tipo examen.
+            </p>
+        </section>
+
+        <!-- ================= ACORDEÓN RÁPIDO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Acordeón rápido: Reglas de oro para el examen</h4>
+            <p>Antes de ver los ejemplos resueltos, ten presentes estas cuatro reglas de sintaxis en Gambas 3 para que tu código compile a la primera:</p>
+            <table>
+                <tr>
+                    <th>Regla</th>
+                    <th>Forma correcta en Gambas 3</th>
+                    <th>Error típico que debes evitar</th>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Declaración local</span></td>
+                    <td><code>Dim v As New Float[7]</code><br><code>Dim m As New Integer[3, 4]</code></td>
+                    <td>Escribir <code>Dim v[7] As Float</code> dentro de <code>Main()</code> ("Las matrices incrustadas están prohibidas aquí").</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Límites de índice</span></td>
+                    <td>De <code>0</code> hasta <code>v.Max</code> (<code>While i &lt;= v.Max</code> o <code>Until i &gt; v.Max</code>)</td>
+                    <td>Usar <code>i &lt;= v.Count</code> (provoca error <em>Out of bounds</em> en la última vuelta).</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Bucles anidados</span></td>
+                    <td>Reiniciar el índice interno (<code>c = 0</code>) <span class="keyword">adentro</span> del bucle externo.</td>
+                    <td>Inicializar <code>c = 0</code> afuera de ambos bucles (solo recorre la primera fila).</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Salir sin Break</span></td>
+                    <td>Usar una bandera booleana en la condición: <code>While i &lt; n And Not encontrado</code></td>
+                    <td>Usar <code>Break</code> o <code>For...Next</code> cuando el examen los prohíbe explícitamente.</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- ================= EJEMPLOS RESUELTOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <!-- ===== BLOQUE 1: VECTORES ===== -->
+        <section>
+            <h4 style="color: yellow;">Bloque I (3 puntos): Vectores</h4>
+            <br>
+            <h4 style="color: yellow;">Ejemplo 1: Consumos del restaurante (7 días, cuotas y desglose fiscal)</h4>
+            <p>Desarrolle un programa de consola que utilice un arreglo unidimensional <span style="color: yellow;">(vector)</span> para almacenar los montos totales de consumo de un restaurante durante <span style="color: yellow;">7 días</span>, solicitando dichos valores al usuario por teclado para posteriormente imprimirlos a manera de lista. El programa deberá evaluar cada día y, en caso de que el monto total registrado sea menor a <code>$1,345.60</code>, deberá mostrar el aviso <code>"no se cumplio la cuota"</code>, desplegando además el mensaje <code>"alerta critica"</code> si la cuota no se cumple en más de 3 días durante la semana. Finalmente, se deberá imprimir el vector completo en formato horizontal separando cada elemento con un guion (<code>-</code>) a lo largo de tres filas etiquetadas como <code>Valor original:</code>, <code>(16%) IVA:</code> y <code>(4%) IMPUESTO:</code>, mostrando en cada una el monto base y los respectivos cálculos fiscales de cada día.</p>
+            
+            <center><img class="marco-morado vectores" src="./ResumenGuiaArreglos/vectores.jpg" alt="Diagrama del ejercicio de vectores"></center>
+            <br>
+            <p><span style="color: yellow;">Pseudocódigo de referencia:</span> Como guía visual previa al código final, este esquema muestra cómo crear el arreglo, poblarlo y aplicarle recorridos secuenciales.</p>
+            <center><img class="vectores" src="./ResumenGuiaArreglos/Respuesta1.png" alt="Pseudocódigo de referencia"></center>
+            <br>
+
+            <p><span class="keyword">Solución completa en Gambas 3 (usando únicamente While...Wend y Repeat...Until):</span></p>
+<pre><code>' Gambas module file (Main.module)
+
+Public Sub Main()
+
+  Dim consumos As New Float[7]
+  Dim i As Integer
+  Dim diasSinCuota As Integer = 0
+  Dim entrada As String
+  Dim valor As Float
+
+  ' 1. Captura de los 7 días con Repeat...Until (validando montos no negativos)
+  i = 0
+  While i &lt;= consumos.Max
+    Repeat
+      Print "Ingresa el consumo del dia "; (i + 1); " ($): ";
+      Line Input entrada
+      Try valor = CFloat(entrada)
+      If Error Or valor &lt; 0 Then
+        Print "Error: Ingresa un monto numerico valido (&gt;= 0)."
+        valor = -1
+      Endif
+    Until valor &gt;= 0
+
+    consumos[i] = valor
+    i += 1
+  Wend
+
+  ' 2. Lista vertical y evaluación de cuota ($1,345.60)
+  Print ""
+  Print "=== REPORTE DIARIO DE CONSUMOS ==="
+  i = 0
+  While i &lt;= consumos.Max
+    Print "Dia "; (i + 1); ": $"; Format(consumos[i], "0.00");
+    If consumos[i] &lt; 1345.60 Then
+      Print " -&gt; no se cumplio la cuota"
+      diasSinCuota += 1
+    Else
+      Print " -&gt; cuota cumplida"
+    Endif
+    i += 1
+  Wend
+
+  If diasSinCuota &gt; 3 Then
+    Print ""
+    Print "!!! alerta critica: mas de 3 dias sin cumplir la cuota (" &amp; diasSinCuota &amp; " dias) !!!"
+  Endif
+
+  ' 3. Impresión horizontal en 3 filas separadas por guion (-)
+  Print ""
+  Print "Valor original: ";
+  i = 0
+  While i &lt;= consumos.Max
+    Print Format(consumos[i], "0.00");
+    If i &lt; consumos.Max Then Print " - ";
+    i += 1
+  Wend
+  Print ""
+
+  Print "(16%) IVA:      ";
+  i = 0
+  While i &lt;= consumos.Max
+    Print Format(consumos[i] * 0.16, "0.00");
+    If i &lt; consumos.Max Then Print " - ";
+    i += 1
+  Wend
+  Print ""
+
+  Print "(4%) IMPUESTO:  ";
+  i = 0
+  While i &lt;= consumos.Max
+    Print Format(consumos[i] * 0.04, "0.00");
+    If i &lt; consumos.Max Then Print " - ";
+    i += 1
+  Wend
+  Print ""
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <!-- ===== BLOQUE 2: VECTORES CON CICLOS ANIDADOS ===== -->
+        <section>
+            <h4 style="color: yellow;">Bloque II (3 puntos): Vectores con ciclos anidados y ordenamiento</h4>
+            <br>
+            <h4 style="color: yellow;">Ejemplo 2: Bubble-Sort y búsqueda de posición sin usar For ni Break</h4>
+            <p>Un problema clásico del segundo bloque pide: llenar un vector de <code>10</code> enteros con números aleatorios del <code>1</code> al <code>50</code>, imprimirlo desordenado, ordenarlo de menor a mayor con <span class="keyword">Bubble-Sort</span> usando únicamente ciclos <code>While...Wend</code> anidados, y pedir un número al usuario para buscarlo con <code>Repeat...Until</code> indicando su índice o avisando que no existe (sin usar <code>Break</code>).</p>
+
+<pre><code>' Gambas module file (Main.module)
+
+Public Sub Main()
+
+  Dim datos As New Integer[10]
+  Dim i As Integer
+  Dim j As Integer
+  Dim aux As Integer
+  Dim objetivo As Integer
+  Dim posEncontrada As Integer = -1
+  Dim encontrado As Boolean = False
+
+  Randomize
+
+  ' 1. Llenar el vector con While...Wend
+  i = 0
+  While i &lt;= datos.Max
+    datos[i] = Rand(1, 50)
+    i += 1
+  Wend
+
+  Print "Vector original:"
+  i = 0
+  While i &lt;= datos.Max
+    Print datos[i]; " ";
+    i += 1
+  Wend
+  Print ""
+
+  ' 2. Bubble-Sort ascendente con While...Wend anidados
+  i = 0
+  While i &lt; datos.Max
+    j = 0
+    While j &lt; datos.Max - i
+      If datos[j] &gt; datos[j + 1] Then
+        aux = datos[j]
+        datos[j] = datos[j + 1]
+        datos[j + 1] = aux
+      Endif
+      j += 1
+    Wend
+    i += 1
+  Wend
+
+  Print ""
+  Print "Vector ordenado (menor a mayor):"
+  i = 0
+  While i &lt;= datos.Max
+    Print datos[i]; " ";
+    i += 1
+  Wend
+  Print ""
+
+  ' 3. Búsqueda secuencial con Repeat...Until sin usar Break
+  Print ""
+  Print "Ingresa el numero que deseas buscar: ";
+  Input objetivo
+
+  i = 0
+  Repeat
+    If datos[i] = objetivo Then
+      encontrado = True
+      posEncontrada = i
+    Endif
+    i += 1
+  Until encontrado Or i &gt; datos.Max
+
+  If encontrado Then
+    Print "Numero encontrado en el indice: "; posEncontrada
+  Else
+    Print "El numero no se encuentra en el arreglo."
+  Endif
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <!-- ===== BLOQUE 3: MATRICES ===== -->
+        <section>
+            <h4 style="color: yellow;">Bloque III (4 puntos): Matrices 2D con bucles condicionales anidados</h4>
+            <br>
+            <h4 style="color: yellow;">Ejemplo 3: Matriz 3×4 aleatoria ("X" y "O"), conteo por fila y validación</h4>
+            <p>El ejercicio de mayor puntaje del examen suele evaluar matrices bidimensionales. En este ejemplo generamos una matriz de <code>3 × 4</code> llena aleatoriamente con los caracteres <code>"X"</code> y <code>"O"</code>, la dibujamos en formato de cuadrícula, contamos cuántas <code>"X"</code> hay en cada fila y verificamos si alguna fila quedó llena únicamente con símbolos iguales, todo usando <code>While...Wend</code> anidados:</p>
+
+<pre><code>' Gambas module file (Main.module)
+
+Public Sub Main()
+
+  Dim tablero As New String[3, 4]
+  Dim f As Integer
+  Dim c As Integer
+  Dim contX As Integer
+  Dim totalX As Integer = 0
+  Dim totalO As Integer = 0
+
+  Randomize
+
+  ' 1. Llenar e imprimir la matriz 3x4
+  Print "=== TABLERO 3x4 GENERADO ==="
+  f = 0
+  While f &lt; 3
+    c = 0
+    contX = 0
+    While c &lt; 4
+      If Rand(0, 1) = 0 Then
+        tablero[f, c] = "X"
+        contX += 1
+        totalX += 1
+      Else
+        tablero[f, c] = "O"
+        totalO += 1
+      Endif
+
+      Print tablero[f, c]; "\t";
+      c += 1
+    Wend
+
+    Print " | X en fila " &amp; f &amp; ": " &amp; contX
+    If contX = 4 Or contX = 0 Then
+      Print "   -&gt; Fila " &amp; f &amp; " completa del mismo simbolo!"
+    Endif
+
+    f += 1
+  Wend
+
+  Print "----------------------------------------"
+  Print "Total global de X: "; totalX
+  Print "Total global de O: "; totalO
+
+End</code></pre>
+        </section>
+
+        <!-- ================= EJERCICIOS PROPUESTOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicio (Bloque I — Vectores): Sensor de temperatura de motor</h4>
+            <p>Un sensor registra las temperaturas en grados Celsius de un motor a lo largo de 6 intervalos de tiempo:
+            <br><span style="color: yellow;">--</span> Declara un vector de tipo <code>Float</code> de tamaño 6 (<code>Dim temp As New Float[6]</code> dentro de <code>Main()</code>, o <code>Private temp[6] As Float</code> a nivel de módulo).
+            <br><span style="color: yellow;">--</span> Pide al usuario que ingrese los 6 valores por teclado usando un ciclo <code>While...Wend</code> y valida con <code>Repeat...Until</code> que cada lectura esté entre <code>-20.0</code> y <code>250.0</code> °C.
+            <br><span style="color: yellow;">--</span> Recorre el vector para calcular e imprimir: el promedio de temperatura, la temperatura máxima y cuántos intervalos superaron los <code>95.0</code> °C.</p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Ejercicio (Bloque I — Vectores): Juego de los 3 vasos y la perla</h4>
+            <p>Simula el juego de los tres vasos utilizando un vector <code>vasos As New Integer[3]</code> y ciclos <code>Repeat...Until</code>:
+            <br><span style="color: yellow;">--</span> Inicializa las 3 casillas en <code>0</code> y coloca un <code>1</code> (la perla) en una posición aleatoria <code>Rand(0, 2)</code>.
+            <br><span style="color: yellow;">--</span> Pide al jugador que elija un vaso (<code>1</code>, <code>2</code> o <code>3</code>), validando que no ingrese un número fuera de rango.
+            <br><span style="color: yellow;">--</span> Permite repetir partidas acumulando victorias y derrotas hasta que el jugador decida salir.</p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Ejercicio (Bloque II — Vectores + Anidación): Ranking de tiempos de vuelta</h4>
+            <p>Captura en un vector <code>tiempos As New Float[8]</code> los tiempos en segundos de 8 vueltas en pista usando <code>While...Wend</code>:
+            <br><span style="color: yellow;">--</span> Ordena el vector de menor a mayor (mejor tiempo primero) usando <span class="keyword">Selection Sort</span> o <span class="keyword">Bubble-Sort</span> sin usar <code>For...Next</code>.
+            <br><span style="color: yellow;">--</span> Imprime el podio con los 3 mejores tiempos (<code>tiempos[0]</code>, <code>tiempos[1]</code> y <code>tiempos[2]</code>) y la diferencia entre la vuelta más rápida y la más lenta.</p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[4]</span> Ejercicio (Bloque III — Matrices): Ordenar cada fila de una matriz 3×5</h4>
+            <p>Crea una matriz dinámica de enteros de <code>3 × 5</code> y resuelve lo siguiente usando únicamente <code>While...Wend</code> anidados:
+            <br><span style="color: yellow;">--</span> Llénala con números aleatorios entre <code>10</code> y <code>99</code> e imprímela en formato de tabla.
+            <br><span style="color: yellow;">--</span> Aplica Bubble-Sort de manera independiente sobre <span class="keyword">cada una de las 3 filas</span> para ordenar sus 5 elementos de menor a mayor (necesitarás 3 ciclos <code>While</code> anidados: uno para la fila <code>f</code> y dos para ordenar las columnas de esa fila).
+            <br><span style="color: yellow;">--</span> Vuelve a imprimir la matriz ya ordenada por filas.</p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[5]</span> Ejercicio (Bloque III — Matrices): Tablero de Gato (3×3) con verificación</h4>
+            <p>Declara una matriz <code>gato As New String[3, 3]</code> e inicialízala con guiones <code>"-"</code> usando dos <code>While...Wend</code> anidados:
+            <br><span style="color: yellow;">--</span> Controla los turnos de dos jugadores (<code>"X"</code> y <code>"O"</code>) con un bucle <code>Repeat...Until</code> hasta que haya un ganador o se llenen las 9 casillas (empate).
+            <br><span style="color: yellow;">--</span> Valida que las coordenadas <code>[fila, columna]</code> estén entre <code>0</code> y <code>2</code> y que la celda elegida contenga <code>"-"</code> antes de marcar la jugada.</p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>Dominar <span class="keyword">While...Wend</span> y <span class="keyword">Repeat...Until</span> sobre vectores y matrices te da control total sobre el flujo de ejecución incluso cuando te prohíben usar <code>For...Next</code> o <code>Break</code>. Si recuerdas siempre las cuatro reglas clave —declarar arreglos dinámicos con <code>New</code> dentro de las subrutinas, vigilar el límite <code>.Max</code> para evitar desbordamientos, reiniciar el contador interno en cada vuelta de los ciclos anidados y usar banderas booleanas para detener búsquedas—, tienes asegurado el dominio de los tres bloques del examen.</p>
+        </section>
+
+        <br><br>
+
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./GrimorioProgramacionParaGentePractica.html">← Volver al Menú del Curso</a>
+        </div>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Teoría de Programación y Lluvia de Ideas</title>
+
+<link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+        <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+
+</head>
+
+<style>
+    .decora {
+        width: 250px;  
+        height: auto; 
+        float: right;
+        padding: 15px;
+    }
+
+    .titulo {
+        width: 650px;  
+        height: auto; 
+    }
+</style>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./CapituloExtra03/titulo.jpg" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Teoria01 / Septiembre-09-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>Compendio teórico formal sobre arquitectura de lenguajes, paradigmas de desarrollo, ciclo de vida del software, equivalencias entre PSeInt y GAMBAS, modelado de algoritmos y verificación manual mediante trazas de memoria.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> Introducción
+                <br><span style="color: yellow;">2.- </span> Conceptos Fundamentales, Niveles y Tipos de Lenguajes
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Algoritmos, Programas, Traductores y Niveles de Lenguaje
+                <br><span style="color: yellow;">3.- </span> Paradigmas de Programación
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Imperativo, POO, Declarativo y Funcional
+                <br><span style="color: yellow;">4.- </span> Ciclo de Vida para Resolver Problemas
+                <br><span style="color: yellow;">5.- </span> Diagramas de Flujo (Simbología ANSI)
+                <br><span style="color: yellow;">6.- </span> Tipos de Algoritmos
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Cualitativos vs Cuantitativos / Computacionales vs No Computacionales
+                <br><span style="color: yellow;">7.- </span> Tabla Comparativa: Pseudocódigo (PSeInt) vs Código GAMBAS
+                <br><span style="color: yellow;">8.- </span> Puntos Clave y Comparativa de Bucles
+                <br><span style="color: yellow;">9.- </span> Pruebas de Escritorio (Traza manual de memoria)
+                <br><span style="color: yellow;">10.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introducción:</h4>
+            <p>A diferencia de la práctica lógica, en los exámenes de programación también se evalúa la comprensión de los cimientos tecnológicos. Este resumen recopila la <span style="color: yellow;">teoría pura</span> esencial: cómo se comunican las máquinas, qué enfoques existen para programar, cómo se estructuran las soluciones gráficamente y la equivalencia directa entre pseudocódigo (<span style="color: yellow;">PSeInt</span>) y su implementación real en <span style="color: yellow;">GAMBAS</span>.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <!-- ==== SECCIÓN 1 ==== -->
+        <section>
+            <h4 style="color: yellow;">1. Conceptos Fundamentales y Niveles de Lenguajes</h4>
+            <p><span style="color: yellow;">Algoritmo:</span> Secuencia finita, ordenada y lógica de pasos para resolver un problema.
+            <br><span style="color: yellow;">Programa:</span> Conjunto de algoritmos estructurados para ejecutarse en una computadora.</p>
+
+            <p><span style="color: yellow;">Traductores:</span> Pueden ser de dos tipos:
+                <br><em style="color: yellow;">- Compiladores:</em> Traduce todo el código a lenguaje máquina antes de ejecutar (ej. C).
+                <br><em style="color: yellow;">- Intérprete:</em> Lee y ejecuta línea por línea (ej. Python, Gambas en modo script).
+            </p>
+
+            <p><span style="color: yellow;">Niveles de Lenguaje:</span> <em>Máquina (binario) -- &gt; (bajo nivel) -- &gt; (cercano al lenguaje humano).</em> Los lenguajes se clasifican según qué tan cerca están de la máquina (hardware) o del entendimiento humano:</p>
+
+            <p><span style="color: yellow;">Lenguaje Máquina:</span> Es el nivel más bajo. Está compuesto enteramente por código binario (ceros y unos). Es el único idioma que el procesador (CPU) comprende directamente. No requiere traducción, pero es incomprensible para el humano.</p>
+            
+            <p><span style="color: yellow;">Lenguajes de Bajo Nivel (Ensamblador):</span> Utilizan mnemotécnicos (abreviaturas en inglés como ADD, MOV, SUB) en lugar de ceros y unos para dar instrucciones al hardware. Son extremadamente rápidos y ligeros, pero dependen de la arquitectura específica del procesador.</p>
+            
+            <p><span style="color: yellow;">Lenguajes de Alto Nivel:</span> Utilizan un vocabulario muy cercano al lenguaje humano (generalmente en inglés) y matemáticas abstractas. Son portables entre diferentes computadoras. Requieren un Compilador o un Intérprete para traducirse a lenguaje máquina. (Ejemplos: Python, Java, C++, PSeInt, GAMBAS).</p>
+        </section>
+
+        <br><br>
+
+        <!-- ==== SECCIÓN 2 ==== -->
+        <section>
+            <h4 style="color: yellow;">2. Paradigmas de Programación</h4>
+            <p>Un paradigma es un "estilo", un enfoque o una filosofía fundamental sobre cómo se debe estructurar y resolver un problema a través del código. Dependen principalmente de las siguientes clasificaciones:</p>
+
+            <p><span style="color: yellow;">Paradigma Imperativo / Procedimental / Estructurado:</span> Se le da a la computadora una lista exacta de instrucciones paso a paso (cómo hacerlo). Utiliza secuencias, condicionales y bucles. Es el enfoque clásico (Ejemplo: C, Gambas, PSeInt, Pascal).</p>
+            
+            <p><span style="color: yellow;">Orientado a Objetos (POO):</span> Modela el problema dividiéndolo en "Objetos" que tienen características (atributos) y acciones (métodos). Permite reutilizar código simulando conceptos del mundo real (Ejemplo: Java, Python, C#, C++).</p>
+            
+            <p><span style="color: yellow;">Paradigma Declarativo:</span> Te enfocas en decirle a la máquina qué resultado quieres obtener, no cómo obtenerlo paso a paso. (Ejemplo: SQL para bases de datos, Prolog en paradigma lógico).</p>
+            
+            <p><span style="color: yellow;">Paradigma Funcional:</span> Basado en la evaluación de funciones matemáticas puras. Evita el cambio de estado y la mutación de datos. (Ejemplo: Haskell, Lisp).</p>
+        </section>
+
+        <br><br>
+
+        <!-- ==== SECCIÓN 3 ==== -->
+        <section>
+            <h4 style="color: yellow;">3. Ciclo de Vida para Resolver Problemas</h4>
+            <p>
+                <span style="color: yellow;">Comprensión:</span> Análisis de entradas, procesos y salidas esperadas.
+                <br><span style="color: yellow;">Diseño:</span> Representación lógica mediante Pseudocódigo o Diagramas de Flujo (Clásico o Nassi-Shneiderman / NS).
+                <br><span style="color: yellow;">Codificación:</span> Escritura en el lenguaje destino (GAMBAS) respetando su sintaxis.
+                <br><span style="color: yellow;">Ejecución y Pruebas:</span> Compilación/interpretación y prueba de escritorio (rastreo manual de variables).
+                <br><span style="color: yellow;">Depuración (Debugging):</span> Detección y corrección de errores.
+                <br><span style="color: yellow;">Mantenimiento y Documentación:</span> Comentarios internos y optimización de código.
+            </p>
+        </section>
+
+        <br><br>
+
+        <!-- ==== SECCIÓN 4 ==== -->
+        <section>
+            <h4 style="color: yellow;">4. Diagramas de Flujo</h4>
+            <p>Un diagrama de flujo es la representación gráfica y visual de un algoritmo. Utiliza formas geométricas estandarizadas (Norma ANSI) conectadas por flechas para indicar la dirección (flujo) de la ejecución.</p>
+
+            <p><span style="color: yellow;">Óvalo (Elipse):</span> Marca el Inicio y el Fin absoluto del diagrama.</p>
+            
+            <p><span style="color: yellow;">Paralelogramo:</span> Representa la Entrada o Salida de datos (leer información del usuario o imprimirla en pantalla).</p>
+            
+            <p><span style="color: yellow;">Rectángulo:</span> Indica un Proceso, operación matemática, cálculo o asignación de variables.</p>
+            
+            <p><span style="color: yellow;">Rombo:</span> Representa una Decisión o Condicional. De él salen dos caminos dependiendo de si la condición evaluada es Verdadera o Falsa.</p>
+            
+            <p><span style="color: yellow;">Círculo:</span> Actúa como un Conector para enlazar partes del diagrama en la misma página cuando el espacio se agota.</p>
+        </section>
+
+        <br><br>
+
+        <!-- ==== SECCIÓN 5 ==== -->
+        <section>
+            <h4 style="color: yellow;">5. Tipos de Algoritmos</h4>
+            <p>Aunque un algoritmo es una serie de pasos lógicos para resolver un problema, se pueden clasificar dependiendo de su naturaleza o de quién los ejecuta:</p>
+
+            <p><span style="color: yellow;">Algoritmos Cualitativos:</span> Sus pasos se describen mediante palabras y no involucran cálculos matemáticos. Operan mediante lógica de acciones. (Ejemplo: Los pasos para cambiar la llanta de un auto o una receta de cocina).</p>
+            
+            <p><span style="color: yellow;">Algoritmos Cuantitativos:</span> Dependen estrictamente de cálculos matemáticos y lógicos para definir sus pasos y llegar al resultado. (Ejemplo: La fórmula para calcular la hipotenusa de un triángulo o el cálculo de nómina).</p>
+            
+            <p><span style="color: yellow;">Algoritmos Computacionales:</span> Aquellos que son lo suficientemente complejos o estructurados para requerir ser traducidos a un lenguaje de programación y ejecutados por una computadora.</p>
+            
+            <p><span style="color: yellow;">Algoritmos No Computacionales:</span> Aquellos diseñados para ser ejecutados exclusivamente por un ser humano, sin intervención de una máquina.</p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA Y SINTAXIS) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <!-- ==== SECCIÓN 6 ==== -->
+        <section>
+            <h4 style="color: yellow;">6. Equivalencia: Pseudocódigo (PSeInt) vs Código GAMBAS</h4>
+            <p>Tabla de referencia rápida para traducir estructuras lógicas de pseudocódigo a sintaxis funcional en GAMBAS:</p>
+
+            <table border="1" cellpadding="8" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Operación / Estructura</th>
+                        <th>Pseudocódigo (PSeInt)</th>
+                        <th>Código GAMBAS</th>
+                        <th>Función / Propósito</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Salida de datos</td>
+                        <td>Escribir "texto"</td>
+                        <td>Print "texto"</td>
+                        <td>Mostrar mensajes o valores en pantalla.</td>
+                    </tr>
+                    <tr>
+                        <td>Entrada de datos</td>
+                        <td>Leer variable</td>
+                        <td>Input variable</td>
+                        <td>Capturar el dato ingresado por el usuario.</td>
+                    </tr>
+                    <tr>
+                        <td>Asignación</td>
+                        <td>variable &lt;- valor</td>
+                        <td>variable = valor</td>
+                        <td>Guardar o sobreescribir un dato en la variable.</td>
+                    </tr>
+                    <tr>
+                        <td>Condicional simple / doble</td>
+                        <td>Si ... Entonces<br>SiNo<br>FinSi</td>
+                        <td>If ... Then<br>Else<br>Endif</td>
+                        <td>Bifurcación lógica según una condición (verdadero/falso).</td>
+                    </tr>
+                    <tr>
+                        <td>Selección múltiple</td>
+                        <td>Segun var Hacer<br>caso:<br>De Otro Modo:<br>FinSegun</td>
+                        <td>Select var<br>Case ...<br>Default<br>End Select</td>
+                        <td>Evaluar múltiples casos o armar menús de opciones.</td>
+                    </tr>
+                    <tr>
+                        <td>Bucle pre-condición</td>
+                        <td>Mientras cond Hacer<br>FinMientras</td>
+                        <td>While cond<br>Wend</td>
+                        <td>Itera mientras la condición sea verdadera (0 o más veces).</td>
+                    </tr>
+                    <tr>
+                        <td>Bucle post-condición</td>
+                        <td>Repetir<br>Hasta Que cond</td>
+                        <td>Repeat<br>Until cond</td>
+                        <td>Ejecuta al menos una vez antes de verificar la condición.</td>
+                    </tr>
+                    <tr>
+                        <td>Bucle determinado</td>
+                        <td>Para i &lt;- 1 Hasta N Con Paso P Hacer<br>FinPara</td>
+                        <td>For i = 1 To N Step P<br>Next</td>
+                        <td>Repetición con un número determinado de iteraciones.</td>
+                    </tr>
+                    <tr>
+                        <td>Estructura de programa</td>
+                        <td>Proceso Nombre<br>FinProceso</td>
+                        <td>Public Sub Main()<br>End</td>
+                        <td>Punto de entrada de ejecución del código principal.</td>
+                    </tr>
+                    <tr>
+                        <td>Subrutina / Modularidad</td>
+                        <td>SubProceso Nombre<br>FinSubProceso</td>
+                        <td>Public/Private Sub Nombre()<br>End</td>
+                        <td>Bloque reutilizable invocado desde otro punto del programa.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <br><br>
+
+            <h4 style="color: yellow;">Puntos clave para resolver ejercicios y programar:</h4>
+            <p>
+                <span style="color: yellow;">Interacción Básica:</span> Uso secuencial de Escribir (mensajes e instrucciones), Leer (captura) y concatenación (coma , para unir texto con variables).
+                <br><span style="color: yellow;">Flujo Modular:</span> La validación condicional Si edad &gt;= 18 actúa como filtro de acceso para invocar una subrutina (EsMayor).
+            </p>
+
+            <h4 style="color: yellow;">Comparativa de Bucles:</h4>
+            <p>
+                <span style="color: yellow;">Mientras (While):</span> Evalúa la condición antes de buscar en el primer cajón.
+                <br><span style="color: yellow;">Repetir (Repeat):</span> Entra forzosamente a buscar en el cajón al menos una vez antes de verificar si ya revisó los 10.
+                <br><span style="color: yellow;">Para (For):</span> Itera de forma automática y controlada a lo largo de las 3 vitrinas sin requerir incremento manual de variables.
+            </p>
+        </section>
+
+        <br><br>
+
+        <!-- ==== SECCIÓN 7 ==== -->
+        <section>
+            <h4 style="color: yellow;">7. Pruebas de Escritorio</h4>
+
+            <p>Una <span style="color: yellow;">prueba de escritorio</span> es la simulación manual de la ejecución de un algoritmo en papel. Consiste en actuar exactamente como si fueras la computadora: ejecutas instrucción por instrucción en orden secuencial y registras cómo cambian los valores de las variables en la memoria paso a paso.</p>
+
+            <p>En los exámenes de programación es el método clásico para verificar que el código funciona sin necesidad de compilarlo, y sirve para detectar errores lógicos como bucles infinitos o condiciones mal planteadas.</p>
+
+            <p><span style="color: yellow;">Estructura de la tabla:</span> Se dibuja una cuadrícula donde cada columna representa una variable declarada, las condiciones booleanas a evaluar y la salida final en pantalla. Cada fila representa un cambio de estado en el tiempo o una vuelta del ciclo.</p>
+
+            <p><span style="color: yellow;">Regla de oro:</span> Solo se escribe en una casilla cuando una variable cambia de valor mediante una asignación (<span style="color: yellow;">&lt;-</span> o <span style="color: yellow;">=</span>) o por una lectura (<span style="color: yellow;">Leer</span>). Si el valor no cambia en ese renglón, se mantiene el valor previo.</p>
+
+            <p><span style="color: yellow;">Ejemplo a evaluar:</span> Analicemos este algoritmo de suma acumulada con un bucle:</p>
+
+            <pre><code>
+    Algoritmo PruebaAcumulador
+        Definir contador, total Como Entero
+        contador &lt;- 1
+        total &lt;- 0
+        
+        Mientras contador &lt;= 3 Hacer
+            total &lt;- total + contador
+            contador &lt;- contador + 1
+        FinMientras
+        
+        Escribir "Total: ", total
+    FinAlgoritmo
+            </code></pre>
+
+            <br>
+            <p><span style="color: yellow;">Tabla de seguimiento (Traza manual):</span></p>
+
+            <pre><code>
+    Momento / Paso  | contador | total | Condición (contador &lt;= 3) | Salida Pantalla
+    ----------------|----------|-------|---------------------------|----------------
+    Inicialización  | 1        | 0     | -                         | 
+    Evaluación 1    | 1        | 0     | Verdadera (1 &lt;= 3)        | 
+    Operación 1     | 1        | 1     | -                         | 
+    Incremento 1    | 2        | 1     | -                         | 
+    Evaluación 2    | 2        | 1     | Verdadera (2 &lt;= 3)        | 
+    Operación 2     | 2        | 3     | -                         | 
+    Incremento 2    | 3        | 3     | -                         | 
+    Evaluación 3    | 3        | 3     | Verdadera (3 &lt;= 3)        | 
+    Operación 3     | 3        | 6     | -                         | 
+    Incremento 3    | 4        | 6     | -                         | 
+    Evaluación 4    | 4        | 6     | Falsa (4 &lt;= 3) -&gt; Salir   | 
+    Fin Algoritmo   | 4        | 6     | -                         | Total: 6
+            </code></pre>
+
+            <p>La prueba demuestra que el bucle se ejecutó exactamente 3 veces. El valor final de <span style="color: yellow;">contador</span> en memoria es 4 (el valor que rompió el ciclo), el valor final acumulado en <span style="color: yellow;">total</span> es 6, y la consola imprime <span style="color: yellow;">Total: 6</span>.</p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>
+                Aprender a programar es dominar la lógica del problema antes de escribir código: escribir sintaxis sin entender cómo opera la máquina es como armar un circuito a ciegas. Comprender los niveles de abstracción del lenguaje, la filosofía del paradigma que usas, el flujo de control (decisiones, bucles y modularidad) y la disciplina de seguir el estado de la memoria en una prueba de escritorio es lo que separa a quien solo copia comandos de quien verdaderamente domina la computación.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./Capitulo007ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+        <br><br>
+
+    </main>
+</body>
+</html>

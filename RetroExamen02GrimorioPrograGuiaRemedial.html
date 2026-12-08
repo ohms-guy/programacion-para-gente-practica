@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Guía remedial.</title>
+    
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .hojaDerecha {
+            width: 500px;  
+            height: auto; 
+            float: right;
+        }
+
+        .titulo {
+            width: 450px;  
+            height: auto; 
+        }
+
+        .CicloForEB {
+            width: 900px;  
+            height: auto; 
+        }
+
+        .consola3 {
+            width: 600px;  
+            height: auto; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="./GrimorioProgramacionParaGentePractica.html">← Menú Curso</a>
+    </div>
+
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / RetroExamen02GrimorioPrograGuiaRemedial / Septiembre-15-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido de la Guía:</h4>
+            <p>
+                <span style="color: yellow;">1.- </span> ¿Por qué esta materia es tan difícil?
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Estrategias para programar en papel.
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Texto motivacional.
+                <br>
+                <br><span style="color: yellow;">2.- </span> Estructura tipo FOR <br>
+                <span style="color: #5a5065;">.......</span><em>(SENCILLOS)</em>
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Imprimir hasta 20
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Aleatorios hasta 20 con la función <span style="color: yellow;">Randomize</span>
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Aleatorios hasta 20 con la función <span style="color: yellow;">MOD</span>
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> <em>x</em> hasta 20
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> <em>x</em> hasta <em>y</em>
+                <br><span style="color: #5a5065;">.......</span><em>(INTERMEDIOS)</em>
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ciclos anidados de <em>i = 0</em>
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Prueba de escritorio de anidados
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Estructura de árbol de 3 ciclos anidados 6x6x6
+                <br><span style="color: #5a5065;">.......</span><em>(AVANZADOS)</em>
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ejercicios aplicados de MOD en un FOR
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ejercicios aplicados de FOR con operadores lógicos
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Resumen teórico de FOR para dar cierre.
+                <br>
+                <br><span style="color: yellow;">3.- </span> Ejercicios aplicados 
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> 5 problemas de Ciclos FOR-NEXT
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> 5 problemas de WHILE-WEND
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> 5 problemas de IF...THEN...
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> 5 problemas de Select Case...
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> 5 problemas de Choose
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> 5 problemas usando operadores lógicos
+                <br>
+                <br><span style="color: yellow;">4.- </span> Conclusión de la guía.
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Últimos consejos
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ejercicios sin responder
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Reto para el lector
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introducción.</h4>
+            <p>Todo mundo quiere aprender a programar, pero no todo el mundo sabe programar; por eso hay montones de videos de cómo aprender a programar y cursos que cuestan una fortuna, que terminan siendo comunidades sectarias, 
+            pero la realidad es que la única forma de aprender a programar <em style="color: yellow;">¡es programando!</em> Así que no solo te quedes en la teoría: agarra una hoja de papel y una pluma y transcribe en código, además de plantearte ejercicios.</p>
+
+            <br><br>
+
+            <h4 style="color: yellow;">¿Por qué esta materia es tan difícil?</h4>
+            <p>Los dos exámenes de este curso debo admitir que NO SON FACILES; es normal malinterpretar las instrucciones u olvidar escribir cierto comando, ya que somos personas.
+            Es por eso que quiero escribir en este documento un repaso práctico de todo lo que hemos visto, 
+            eso sí, siendo un capítulo opcional para no afectar el curso.</p>
+
+            <img class="marco-morado hojaDerecha" src="./RetroExamen02_Remedial/ExamenFoto1.png" alt="">
+            <img class="marco-morado hojaDerecha" src="./RetroExamen02_Remedial/ExamenFoto2.png" alt="">
+
+            <div style="clear: both;"></div>
+            <br><br>
+
+            <p> 
+                <span style="color: yellow;">Motivación:</span> Esta materia recompensa la perseverancia; tu nivel como programador depende directamente de cuánto tiempo inviertas
+                y qué hagas en ese tiempo. Este documento no te va a salvar la materia: mejor ve esto como un <span style="color: yellow;">"checkpoint"</span>.
+                <br>Haz una remembranza de temas y después ponte a programar.
+            </p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Estructura tipo FOR</h4>
+            <p>Es una estructura de control que nos permite repetir el segmento de un bloque de código un número determinado de veces; 
+            el ejemplo más clásico es escribir en la consola los números de un rango determinado.</p>
+            <br>
+            <center><img class="CicloForEB" src="./RetroExamen02_Remedial/EstructuraBasicaCicloFor.png" alt=""></center>
+            <br>
+            <p>La estructura básica de un ciclo <span style="color: yellow;">For</span> en Gambas 3 se define mediante las instrucciones <span style="color: yellow;">For, To y Next</span>.
+            <br>Cuida mucho el nivel de indentación: el <code>Next</code> está al mismo nivel que el <code>For</code>.</p>
+
+            <pre><code>For Variable = ValorInicial To ValorFinal [ Step Incremento ]
+    ' Código a ejecutar repetidamente
+Next</code></pre>
+
+            <br><br><br>
+
+            <h4 style="color: yellow;"><strong>Ejemplo simple:</strong> <em>Imprimir la tabla de multiplicar del 7</em></h4>
+            <p>Este ejemplo genera la tabla de multiplicar del número 7 utilizando un ciclo For.
+            <br>Hacemos una variable <code>i</code> que va del 1 al 10, y la multiplicamos por una constante entera que es 7.</p>
+
+            <center><img class="marco-morado CicloForEB" src="./RetroExamen02_Remedial/Codigo01.png" alt=""></center>
+            <br>
+            <pre><code>' Gambas module file
+
+Public Sub Main() 
+
+  Dim i As Integer       
+  Dim numero As Integer = 7       
+  Dim resultado As Integer      
+  Dim pausa As String      
+
+  Print "==================================="
+  Print "    TABLA DE MULTIPLICAR DEL " &amp; CStr(numero)      
+  Print "==================================="
+
+  ' Ciclo For del 1 al 10
+  For i = 1 To 10 
+    resultado = numero * i 
+    Print CStr(numero) &amp; " x " &amp; CStr(i) &amp; " = " &amp; CStr(resultado)  
+  Next 
+
+  Print "==================================="
+  Print "¡Script ejecutado con éxito!"
+  
+  ' El programa se detendrá aquí y esperará a que presiones Enter
+  Print "Presiona ENTER para salir..."
+  Line Input pausa    
+
+End</code></pre>
+
+            <br>
+            <p>En la imagen podemos ver los comentarios de cómo funciona cada línea de este script.</p>
+            <center><img class="marco-morado" src="./RetroExamen02_Remedial/Consola01.png" alt=""></center>
+            <br>
+
+            <h4 style="color: yellow;">Análisis completo del script de la tabla del 7.</h4>
+            <p>Antes de pasar al primer ejemplo formal del ciclo FOR, acabemos de analizar este script con el fin de entender bien la estructura FOR, además de ver la concatenación de mensajes.</p>
+
+            <center><img class="CicloForEB" src="./RetroExamen02_Remedial/Codigo02.png" alt=""></center>
+        </section>
+
+        <!-- ================= MARCADOR REMEDIAL 1 ================= -->
+        <br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./RetroExamen02_Remedial/MarcadorReme1.png" alt="Marcador Remedial 1"></center>
+        <br>
+
+        <section>
+            <h4 style="color: yellow;">Imprimir hasta 20</h4>
+            <p>Cuando ves el código piensas que es fácil, pero cuando tienes las instrucciones y tú debes llegar al script, se vuelve complicado. Es por eso que aquí escribiremos unos ejercicios con enunciados.</p>
+            <p>Pero antes de pasar a eso, es importante escribir en una hoja de papel el siguiente script; considéralo como tener un formulario. Para imprimir los números hasta el 20, solo necesitas ajustar los límites del ciclo For para que recorra desde el 1 hasta el 20.</p>
+            <center><img class="marco-morado" src="./RetroExamen02_Remedial/Consola02.png" alt=""></center>
+
+            <br><br>
+
+            <pre><code>' Gambas module file
+
+Public Sub Main()
+
+  Dim i As Integer
+  Dim pausa As String
+
+  Print "Imprimiendo números del 1 al 20:"
+  Print "==================================="
+
+  ' Ciclo For del 1 al 20
+  For i = 1 To 20
+    Print i
+  Next
+
+  Print "==================================="
+  
+  ' Pausa para evitar que la consola se cierre sola
+  Print "Presiona ENTER para salir..."
+  Line Input pausa
+
+End</code></pre>
+        </section>
+
+        <!-- ================= MARCADOR REMEDIAL 2 ================= -->
+        <br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./RetroExamen02_Remedial/MarcadorReme2.png" alt="Marcador Remedial 2"></center>
+        <br>
+
+        <section>
+            <h4 style="color: yellow;">Aleatorios hasta 20 con la función Randomize</h4>
+            <p>Para generar números aleatorios tenemos muchas funciones; en este script lo logramos usando la función de números aleatorios que es <em style="color: yellow;">Rnd()</em>. 
+            <br><br>
+            <span style="color: yellow;">Ejemplo:</span>
+            Crear un programa en consola que simule el lanzamiento de un par de dados y calcule cuántas veces se obtuvo una tirada alta.</p>
+            <br>
+
+            <center><img class="consola3 marco-morado" src="./RetroExamen02_Remedial/Consola03.png" alt=""></center>
+
+            <p>Las partes resaltadas con la etiqueta amarilla son para generar la función Randomize,
+            <br>ya que queremos generar números aleatorios para simular los dados.</p>
+
+            <br>
+
+            <pre class="pre-grande"><code>' Gambas module file
+
+Public Sub Main()
+
+  ' Declaración de variables
+  Dim i As Integer
+  Dim dado1 As Integer
+  Dim dado2 As Integer
+  Dim suma As Integer
+  Dim contadorAltas As Integer = 0
+  Dim pausa As String
+
+  ' 1. Inicializar la semilla de números aleatorios
+  <mark>Randomize</mark>
+
+  Print "=== SIMULADOR DE 15 LANZAMIENTOS DE DADOS ==="
+  Print ""
+
+  ' 2. Ciclo For para repetir 15 veces
+  For i = 1 To 15
+    ' Generar valores enteros entre 1 y 6
+    <mark>dado1 = Int(Rnd(1, 7))</mark>
+    <mark>dado2 = Int(Rnd(1, 7))</mark>
+    
+    ' Sumar los resultados
+    suma = dado1 + dado2
+
+    ' 3. Impresión con formato concatenado
+    Print "Lanzamiento " &amp; CStr(i) &amp; ": Dado 1 = " &amp; CStr(dado1) &amp; ", Dado 2 = " &amp; CStr(dado2) &amp; " -&gt; Total = " &amp; CStr(suma)
+
+    ' 4. Condición para evaluar tiradas altas
+    If suma &gt;= 10 Then
+      contadorAltas = contadorAltas + 1
+    Endif
+  Next
+
+  Print ""
+  Print "============================================="
+  ' 5. Impresión del conteo final y pausa
+  Print "Total de tiradas mayores o iguales a 10: " &amp; CStr(contadorAltas)
+  Print "============================================="
+  Print ""
+  Print "Presiona ENTER para salir..."
+  Line Input pausa
+
+End</code></pre>
+        </section>
+
+        <!-- ================= MARCADOR REMEDIAL 3 ================= -->
+        <br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./RetroExamen02_Remedial/MarcadorReme3.png" alt="Marcador Remedial 3"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Aleatorios hasta 20 con la función MOD</h4>
+            <p>El operador <span style="color: yellow;">Mod</span> <em style="color: yellow;">(módulo)</em> 
+            obtiene el residuo de una división entera. Al dividir cualquier entero positivo entre 20, los posibles residuos van estrictamente desde 0 hasta 19.</p>
+            <center><img src="./RetroExamen02_Remedial/Residuo.png" alt=""></center>
+            <p>Por lo tanto, si sumas <span style="color: yellow;">1</span> al resultado (<code>(numero Mod 20) + 1</code>), obtienes un rango exacto de 1 a 20.</p>
+            
+            <br><br>
+            <h4 style="color: yellow;">¿Cómo se ve esto en matemáticas?</h4>
+            <p>El residuo nunca puede ser 20, porque si sobraran 20,
+            el cociente subiría en 1 y el residuo volvería a ser 0.
+            Por eso el residuo natural va de 0 a 19, y sumarle 1
+            lo convierte exactamente en el rango de 1 a 20.</p>
+            <center><img src="./RetroExamen02_Remedial/Residuo2.png" alt=""></center>
+
+            <br><br>
+
+            <pre class="pre-grande"><code>' Gambas module file
+
+Public Sub Main()
+
+  Dim i As Integer
+  Dim valorBase As Integer
+  Dim aleatorio20 As Integer
+  Dim pausa As String
+
+  ' Inicializa la semilla del generador
+  Randomize
+
+  Print "=== ALEATORIOS HASTA 20 USANDO MOD ==="
+  Print ""
+
+  For i = 1 To 10
+    ' 1. Generamos un entero grande cualquiera (ej. entre 0 y 9999)
+    valorBase = Int(Rnd(0, 10000))
+    
+    ' 2. Aplicamos Mod 20 (devuelve 0 a 19) y sumamos 1 (obtiene 1 a 20)
+    aleatorio20 = (valorBase Mod 20) + 1
+    
+    Print "Valor base: " &amp; CStr(valorBase) &amp; " -&gt; Mod 20 + 1 = " &amp; CStr(aleatorio20)
+  Next
+
+  Print ""
+  Print "========================================"
+  Print "Presiona ENTER para salir..."
+  Line Input pausa
+
+End</code></pre>
+        </section>
+
+        <!-- ================= MARCADOR REMEDIAL 4 ================= -->
+        <br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./RetroExamen02_Remedial/MarcadorReme4.png" alt="Marcador Remedial 4"></center>
+        <br>
+
+        <section>
+            <h4 style="color: yellow;">De un número dado hasta 20</h4>
+            <p>Cuando escribimos <em style="color: yellow;">x</em> es para representar cualquier número, 
+            <br>es decir, le diremos al usuario que introduzca él el número.</p>
+            <p>Aquí lo diferente es la captura de datos: esto lo hacemos con la función <span style="color: yellow;">Input</span>, y lo ponemos justo después de un mensaje que se imprime en pantalla. 
+                <strong style="color: red;">(NÚMERO INTRODUCIDO)</strong></p>
+
+            <br><br>
+
+            <center><img src="./RetroExamen02_Remedial/Consola04.png" alt=""></center>
+            <p>El susodicho <code>Input</code> del que hablo está remarcado en amarillo para no olvidarlo.</p>
+            <br>
+
+            <pre class="pre-grande"><code>' Gambas module file (Main.module)
+
+Public Sub Main()
+
+  Dim inicio As Integer
+  Dim i As Integer
+
+  ' Solicitar el número al usuario por teclado
+  Print "Introduce el número de inicio: ";
+  <mark>Input</mark> inicio
+
+  ' Validar el rango antes de entrar al ciclo
+  If inicio &gt; 20 Then
+    Print "El número ingresado (" &amp; inicio &amp; ") ya es mayor que 20."
+  Else
+    Print ""
+    Print "=== Conteo desde " &amp; inicio &amp; " hasta 20 ==="
+    
+    ' Ciclo que recorre desde el número dado hasta 20
+    For i = inicio To 20
+      Print i
+    Next
+    
+    Print "=== Fin del conteo ==="
+  Endif
+
+End</code></pre>
+        </section>
+
+        <!-- ================= MARCADOR REMEDIAL 5 ================= -->
+        <br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./RetroExamen02_Remedial/MarcadorReme5.png" alt="Marcador Remedial 5"></center>
+        <br>
+        
+        <section>
+            <h4 style="color: yellow;">x hasta y</h4>
+            <p>Como sabemos, en Gambas la palabra clave <code>To</code> funciona como el operador de rango para indicar el límite inferior <em style="color: yellow;">x</em>
+             y el límite superior <em style="color: yellow;">y</em> dentro de una estructura de control; lo escribiremos como <em style="color: yellow;">(For variable = x To y)</em>.</p>
+            <br>
+
+            <center><img class="marco-morado" src="./RetroExamen02_Remedial/Consola05.png" alt=""></center>
+            
+            <br>
+            <pre class="pre-grande"><code>' Gambas module file
+
+Public Sub Main()
+
+  Dim x As Integer
+  Dim y As Integer
+  Dim i As Integer
+  Dim paso As Integer
+
+  ' 1. Pedimos al usuario que ingrese los números mediante consola
+  Print "Por favor, ingresa el número inicial (X):"
+  Input x
+  
+  Print "Por favor, ingresa el número final (Y):"
+  Input y
+
+  Print "\nIniciando recorrido desde " &amp; x &amp; " hasta " &amp; y &amp; ":"
+  Print "----------------------------------------"
+
+  ' 2. Determinamos si el recorrido es ascendente o descendente
+  If x &lt;= y Then
+    paso = 1    ' Sube de 1 en 1
+  Else
+    paso = -1   ' Baja de 1 en 1
+  Endif
+
+  ' 3. Ejecutamos el bucle For...To con el salto calculado
+  For i = x To y Step paso
+    Print "Valor: " &amp; i
+  Next
+
+  Print "----------------------------------------"
+  Print "Recorrido finalizado."
+
+End</code></pre>
+        </section>
+
+        <br><br><br><br>
+
+    </main>
+</body>
+</html>

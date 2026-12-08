@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Capítulo 041: Componentes gráficos simples para un programa en GAMBAS</title>
+
+<link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+        <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+
+        .titulo{
+
+                width: 825px;  
+                height: auto; 
+                padding: 15px;
+            
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo041/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap041 / Noviembre-26-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Antes de construir una aplicación de escritorio completa, necesitas conocer las piezas que tienes en la caja de herramientas de Gambas3. En este capítulo catalogamos los componentes gráficos simples (controles), sus propiedades universales, cómo nombrarlos con orden y cómo manipularlos desde código.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: La caja de herramientas visual (gb.gui)
+                <br><span class="keyword">2.- </span> Anatomía común de todo componente gráfico
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Propiedades universales (Name, Geometría, Estados y Estilo)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Convención de prefijos para nombrar controles
+                <br><span class="keyword">3.- </span> Catálogo de componentes gráficos simples
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Controles de texto (Label, TextBox, TextArea)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Controles de acción y selección (Button, CheckBox, RadioButton, ComboBox)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Controles visuales y contenedores (PictureBox, Panel, Frame)
+                <br><span class="keyword">4.- </span> Ejemplos prácticos en código (FMain.class)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: Leer selecciones (TextBox, ComboBox, RadioButton y CheckBox)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: Controlar estados dinámicos (Enabled, Visible y Password)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: Cargar imágenes en PictureBox y cuadros de diálogo
+                <br><span class="keyword">5.- </span> Ejercicios propuestos
+                <br><span class="keyword">6.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: La caja de herramientas visual</h4>
+            <p>Cuando diseñas un circuito electrónico, primero aprendes para qué sirve una resistencia, un LED, un pulsador y un interruptor antes de soldar la placa completa. En el desarrollo de interfaces gráficas (<span class="keyword">GUI</span>) en Gambas3 pasa exactamente lo mismo: cada ventana se construye combinando piezas reutilizables llamadas <span class="keyword">componentes</span> o <span class="keyword">controles</span>.</p>
+            <p>Al crear un proyecto gráfico en Gambas3, el IDE activa el componente <span class="keyword">gb.gui</span>, que dibuja controles nativos adaptados automáticamente a tu entorno de escritorio Linux (GTK en XFCE/GNOME o Qt en KDE). En este capítulo vamos a dominar los 10 controles simples que resuelven el 90% de cualquier aplicación de escritorio real.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Anatomía común de todo componente gráfico</h4>
+            <p>Aunque un botón y una caja de texto hacen cosas distintas, todos los controles gráficos de Gambas heredan de una misma clase base (<code>Control</code>). Eso significa que casi todos comparten las mismas <span class="keyword">propiedades universales</span> en el panel derecho del IDE:</p>
+            <p>
+                <span class="keyword">Name:</span> Es el identificador único del control dentro de tu código. No puede llevar espacios ni acentos. Es lo primero que debes cambiar al arrastrar cualquier pieza al formulario.
+                <br><br>
+                <span class="keyword">X, Y, Width, Height:</span> Definen la geometría en píxeles. <code>X</code> y <code>Y</code> marcan la esquina superior izquierda respecto al formulario; <code>Width</code> (ancho) y <code>Height</code> (alto) definen el tamaño.
+                <br><br>
+                <span class="keyword">Enabled (True / False):</span> Controla si el usuario puede interactuar con la pieza. Cuando es <code>False</code>, el control se ve atenuado (gris) y bloquea clics o teclado.
+                <br><br>
+                <span class="keyword">Visible (True / False):</span> Muestra u oculta el control por completo en tiempo de ejecución sin destruirlo de la memoria.
+                <br><br>
+                <span class="keyword">Background / Foreground:</span> Definen el color de fondo y el color del texto respectivamente.
+                <br><br>
+                <span class="keyword">Font y ToolTip:</span> <code>Font</code> ajusta la tipografía y tamaño; <code>ToolTip</code> muestra un pequeño texto flotante de ayuda cuando el usuario deja el puntero del ratón encima.
+            </p>
+            <br>
+            <h4>Convención de prefijos para nombrar controles</h4>
+            <p>En cuanto tu formulario pasa de cinco controles, dejar nombres como <code>TextBox1</code>, <code>Button3</code> o <code>Label7</code> vuelve tu código ilegible. Usa siempre prefijos de tres letras antes del nombre descriptivo:</p>
+            <p>
+                <span class="keyword">lbl</span> → Label (ejemplo: <code>lblEstado</code>)
+                <br><span class="keyword">txt</span> → TextBox (ejemplo: <code>txtUsuario</code>)
+                <br><span class="keyword">txa</span> → TextArea (ejemplo: <code>txaBitacora</code>)
+                <br><span class="keyword">btn</span> → Button (ejemplo: <code>btnGuardar</code>)
+                <br><span class="keyword">chk</span> → CheckBox (ejemplo: <code>chkAcepto</code>)
+                <br><span class="keyword">rdb</span> → RadioButton (ejemplo: <code>rdbModoOscuro</code>)
+                <br><span class="keyword">cmb</span> → ComboBox (ejemplo: <code>cmbCarrera</code>)
+                <br><span class="keyword">pic</span> → PictureBox (ejemplo: <code>picAvatar</code>)
+                <br><span class="keyword">pnl / fra</span> → Panel o Frame (ejemplo: <code>fraSistema</code>)
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Controles de texto (Entrada y salida escrita)</h4>
+            <p>Son los encargados de mostrar etiquetas informativas o capturar caracteres desde el teclado:</p>
+            <p>
+                <span class="keyword">Label (Etiqueta):</span> Muestra texto de solo lectura. El usuario no puede hacer clic para escribir dentro.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Propiedades clave: <code>Text</code> (contenido), <code>Alignment</code> (alineación izquierda, centro, derecha), <code>AutoResize</code> (ajusta su tamaño al texto).
+                <br><br>
+                <span class="keyword">TextBox (Caja de texto):</span> Captura una <span class="keyword">sola línea</span> de texto (nombres, correos, números, contraseñas).
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Propiedades clave: <code>Text</code>, <code>Password</code> (si es <code>True</code> oculta lo escrito con asteriscos o puntos), <code>ReadOnly</code> (permite copiar el texto pero no editarlo), <code>MaxLength</code> (límite de caracteres).
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Métodos y eventos útiles: <code>Clear()</code>, <code>SetFocus()</code>, y los eventos <code>_Change()</code> (se dispara con cada tecla) y <code>_Activate()</code> (se dispara al presionar Enter).
+                <br><br>
+                <span class="keyword">TextArea (Área de texto):</span> Igual que el TextBox, pero soporta <span class="keyword">múltiples líneas</span>, saltos de línea (<code>gb.NewLine</code>) y barras de desplazamiento automáticas. Ideal para notas, logs o resúmenes largos.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Propiedades clave: <code>Text</code>, <code>Wrap</code> (si es <code>True</code> corta las líneas largas automáticamente para evitar scroll horizontal), <code>ReadOnly</code>.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Controles de acción y selección</h4>
+            <p>Permiten que el usuario dispare procesos o elija configuraciones sin tener que escribir nada a mano (lo que reduce errores de captura):</p>
+            <p>
+                <span class="keyword">Button (Botón):</span> El disparador de acciones por excelencia.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Propiedades clave: <code>Text</code>, <code>Picture</code> (permite poner un icono junto al texto), <code>Default</code> (si es <code>True</code>, presionar Enter en el formulario activa este botón).
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Evento principal: <code>_Click()</code>.
+                <br><br>
+                <span class="keyword">CheckBox (Casilla de verificación):</span> Representa una opción independiente de encendido/apagado (Sí o No). Puedes tener cinco CheckBox marcados al mismo tiempo.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Propiedad clave: <code>Value</code> (devuelve <code>True</code> si está marcada o <code>False</code> si está vacía).
+                <br><br>
+                <span class="keyword">RadioButton (Botón de opción):</span> Representa una selección <span class="keyword">mutuamente excluyente</span>. Dentro de un mismo contenedor (el formulario, un Panel o un Frame), solo uno puede estar en <code>True</code> a la vez; al marcar uno, los demás se desmarcan solos.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Propiedad clave: <code>Value</code> (<code>True</code> o <code>False</code>).
+                <br><br>
+                <span class="keyword">ComboBox (Lista desplegable):</span> Presenta un menú desplegable compacto con múltiples opciones.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Propiedades clave: <code>List</code> (arreglo de opciones), <code>Text</code> (texto de la opción elegida), <code>Index</code> (posición numérica empezando en 0; vale <code>-1</code> si no hay nada seleccionado), <code>ReadOnly</code> (si es <code>True</code> impide que el usuario escriba opciones inventadas).
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Método clave: <code>Add("Texto")</code> para llenar la lista desde código.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Controles visuales y contenedores</h4>
+            <p>Sirven para mostrar gráficos y organizar visualmente las demás piezas dentro de la ventana:</p>
+            <p>
+                <span class="keyword">PictureBox (Caja de imagen):</span> Despliega imágenes en formatos PNG, JPG o SVG dentro del formulario.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Propiedades clave: <code>Picture</code> (archivo de imagen cargado), <code>Stretch</code> (ajusta la imagen al tamaño de la caja), <code>Mode</code> (permite mantener proporción con <code>PictureBox.Contain</code>).
+                <br><br>
+                <span class="keyword">Panel y Frame (Contenedores):</span> Son cajas que guardan otros controles adentro. Si mueves u ocultas un Panel, todo lo que metiste dentro se mueve o se oculta con él. El <code>Frame</code> además dibuja un borde con título (<code>Text</code>).
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <span class="keyword">Regla vital:</span> Si necesitas dos preguntas independientes con <code>RadioButton</code> en la misma ventana (por ejemplo: "Turno" y "Sistema Operativo"), <span class="keyword">debes encerrar cada grupo dentro de su propio Frame o Panel</span> para que no se desmarquen entre sí.
+            </p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: Leyendo controles combinados (Ficha de Registro)</h4>
+            <p>Imagina un formulario con un <code>TextBox</code> (<code>txtNombre</code>), un <code>ComboBox</code> (<code>cmbCarrera</code>), un <code>Frame</code> que contiene dos <code>RadioButton</code> (<code>rdbLinux</code> y <code>rdbWindows</code>), un <code>CheckBox</code> (<code>chkBeca</code>), un <code>Button</code> (<code>btnGenerar</code>) y un <code>TextArea</code> (<code>txaResumen</code>).</p>
+            <p>Así se inicializan las opciones al abrir la ventana y se recolectan todos sus estados al presionar el botón:</p>
+
+            <pre><code>
+' Gambas class file
+
+Public Sub Form_Open()
+
+    Me.Center
+
+    ' Llenamos el ComboBox por código al arrancar
+    cmbCarrera.ReadOnly = True
+    cmbCarrera.Add("Ingeniería Mecatrónica")
+    cmbCarrera.Add("Ingeniería en Sistemas")
+    cmbCarrera.Add("Ingeniería Química")
+    cmbCarrera.Index = 0 ' Selecciona el primer elemento por defecto
+
+    ' Dejamos un RadioButton marcado desde el inicio
+    rdbLinux.Value = True
+
+    ' Configuramos el TextArea como salida de solo lectura
+    txaResumen.ReadOnly = True
+    txaResumen.Wrap = True
+
+End
+
+Public Sub btnGenerar_Click()
+
+    Dim sSistema As String
+    Dim sBeca As String
+    Dim sSalida As String
+
+    ' 1. Validar que el TextBox no esté vacío (Trim quita espacios sobrantes)
+    If Trim(txtNombre.Text) = "" Then
+        Message.Warning("Escribe un nombre antes de continuar.")
+        txtNombre.SetFocus
+        Return
+    Endif
+
+    ' 2. Evaluar los RadioButton
+    If rdbLinux.Value = True Then
+        sSistema = "GNU/Linux"
+    Else
+        sSistema = "Windows"
+    Endif
+
+    ' 3. Evaluar el CheckBox
+    If chkBeca.Value = True Then
+        sBeca = "Sí cuenta con beca"
+    Else
+        sBeca = "Sin beca"
+    Endif
+
+    ' 4. Armar texto multilínea usando gb.NewLine y mostrarlo en TextArea
+    sSalida = "=== FICHA DE REGISTRO ===" &amp; gb.NewLine
+    sSalida &amp;= "Alumno: " &amp; txtNombre.Text &amp; gb.NewLine
+    sSalida &amp;= "Carrera: " &amp; cmbCarrera.Text &amp; gb.NewLine
+    sSalida &amp;= "Sistema favorito: " &amp; sSistema &amp; gb.NewLine
+    sSalida &amp;= "Estatus: " &amp; sBeca
+
+    txaResumen.Text = sSalida
+
+End
+            </code></pre>
+            <br>
+            <p><em>Detalle importante:</em> El operador <code>&amp;=</code> concatena texto nuevo al final de lo que ya tenía la variable, y <code>gb.NewLine</code> inserta un salto de línea limpio dentro del <code>TextArea</code>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: Estados dinámicos (Enabled, Visible y Password)</h4>
+            <p>Uno de los usos más comunes de los eventos de un <code>CheckBox</code> es desbloquear botones o mostrar/ocultar una contraseña en tiempo real:</p>
+
+            <pre><code>
+' Si el usuario marca "Mostrar contraseña", quitamos los asteriscos del TextBox
+Public Sub chkVerClave_Click()
+
+    txtClave.Password = Not chkVerClave.Value
+
+End
+
+' El botón "Enviar" solo se habilita si el usuario acepta los términos
+Public Sub chkAcepto_Click()
+
+    btnEnviar.Enabled = chkAcepto.Value
+
+    If chkAcepto.Value = True Then
+        lblAviso.Visible = False
+    Else
+        lblAviso.Visible = True
+        lblAviso.Foreground = Color.Red
+        lblAviso.Text = "Debes aceptar los términos para continuar."
+    Endif
+
+End
+            </code></pre>
+            <br>
+            <p>Fíjate en la elegancia de <code>btnEnviar.Enabled = chkAcepto.Value</code>: como ambas propiedades son de tipo <code>Boolean</code>, puedes asignar una directamente a la otra sin escribir un <code>If</code> innecesario.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: Cargar una imagen en PictureBox y confirmar salida</h4>
+            <p>Si guardas una imagen llamada <code>logo.png</code> dentro de la carpeta de tu proyecto de Gambas, puedes cargarla desde código usando el operador <code>&amp;/</code> (que une rutas de carpetas en Linux sin duplicar diagonales) y usar <code>Message.Question</code> antes de cerrar una ventana:</p>
+
+            <pre><code>
+Public Sub btnCargarLogo_Click()
+
+    ' Ajusta la imagen al tamaño del recuadro sin deformarla
+    picLogo.Mode = PictureBox.Contain
+
+    Try picLogo.Picture = Picture.Load(Application.Path &amp;/ "logo.png")
+    If Error Then
+        Message.Error("No se encontró el archivo logo.png en el proyecto.")
+    Endif
+
+End
+
+Public Sub btnSalir_Click()
+
+    Dim iRespuesta As Integer
+
+    ' Devuelve 1 para el primer botón ("Sí") y 2 para el segundo ("No")
+    iRespuesta = Message.Question("¿Seguro que quieres cerrar la aplicación?", "Sí", "No")
+
+    If iRespuesta = 1 Then
+        Me.Close
+    Endif
+
+End
+            </code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Ejercicios propuestos de componentes simples</h4>
+            <p>
+                <span class="keyword">Ejercicio 1: Pantalla de Login simulada</span>
+                <br>Crea un formulario con dos <code>TextBox</code> (<code>txtUser</code> y <code>txtPass</code> con <code>Password = True</code>), un <code>CheckBox</code> para mostrar/ocultar la contraseña y un <code>Button</code> de acceso. Si el usuario escribe <code>admin</code> y <code>1234</code>, muestra <code>Message.Info("Acceso concedido")</code>; de lo contrario, muestra <code>Message.Error</code> y limpia <code>txtPass</code>.
+                <br><br>
+                <span class="keyword">Ejercicio 2: Configurador de Pedido (Doble grupo de RadioButtons)</span>
+                <br>Coloca dos <code>Frame</code> separados en una ventana: uno llamado "Tamaño" (Chico, Mediano, Grande) y otro llamado "Bebida" (Agua, Refresco, Café), cada uno con sus <code>RadioButton</code>. Agrega tres <code>CheckBox</code> para ingredientes extra y un botón que imprima el ticket final en un <code>TextArea</code>.
+                <br><br>
+                <span class="keyword">Ejercicio 3: Selector de temas visuales</span>
+                <br>Usa un <code>ComboBox</code> con las opciones "Modo Claro", "Modo Oscuro" y "Modo Terminal". En el evento <code>cmbTema_Click()</code>, cambia el <code>Me.Background</code> del formulario y el <code>Foreground</code> de tus etiquetas para que la interfaz cambie de paleta de colores al instante.
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Toda interfaz gráfica compleja, por impresionante que parezca, no es más que una combinación ordenada de estos componentes básicos: texto que informa (<code>Label</code>), cajas que capturan (<code>TextBox</code>, <code>TextArea</code>), selectores que restringen errores (<code>CheckBox</code>, <code>RadioButton</code>, <code>ComboBox</code>), botones que disparan eventos (<code>Button</code>) y contenedores que agrupan el diseño (<code>Panel</code>, <code>Frame</code>).
+            </p>
+            <p>
+                Conocer sus propiedades, nombrar cada pieza con un prefijo claro y saber cómo leer o modificar su estado desde <code>FMain.class</code> te da control total sobre la ventana. Ahora que ya conoces todas las herramientas del banco de trabajo, en el siguiente capítulo las pondremos a trabajar juntas para construir y validar un programa gráfico completo desde cero.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./Capitulo042ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

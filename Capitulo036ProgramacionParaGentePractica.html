@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ejercicios de Vectores en GAMBAS.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-EjerciciosVectores / Noviembre-27-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Los vectores (arreglos unidimensionales) son la estructura de datos fundamental para almacenar y procesar colecciones ordenadas de valores del mismo tipo. En este capítulo repasamos las reglas exactas de sintaxis en Gambas 3, resolvemos cuatro problemas clave paso a paso y cerramos con una batería de ejercicios prácticos diseñados para dominar recorridos, búsquedas, contadores y restricciones de examen.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: Por qué un vector vale más que 50 variables sueltas
+                <br><span class="keyword">2.- </span> Repaso exprés: Reglas clave de vectores en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Vectores de tamaño fijo vs Vectores dinámicos (.Add, .Count, .Max)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Indexado base cero y cómo evitar errores Out of Bounds
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Los 4 patrones maestros sobre vectores
+                <br><span class="keyword">3.- </span> Ejemplos resueltos en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: Estadísticas completas (Suma, promedio, máximo, mínimo y filtro)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: Captura con centinela (-99) usando vector dinámico y While...Wend
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: Contador de frecuencias (Simulador de votaciones)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 4: Vectores paralelos (Registro de inventario y precios)
+                <br><span class="keyword">4.- </span> Batería de ejercicios propuestos (Nivel clase y examen)
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: Por qué un vector vale más que 50 variables sueltas</h4>
+            <p>Imagina que te piden calcular el promedio de 32 temperaturas diarias y luego decir <span class="keyword">cuántos días superaron ese promedio</span>. Si solo usas variables individuales (<code>temp1</code>, <code>temp2</code>... hasta <code>temp32</code>), tendrías que escribir 32 lecturas, 32 sumas y 32 condicionales <code>If</code> a mano. Sería muy difícil de mantener.</p>
+            <p>Un <span class="keyword">vector</span> (o arreglo 1D) agrupa todos esos valores bajo un solo nombre en casillas numeradas consecutivas. Así puedes recorrer 10, 32 o 100,000 elementos con exactamente el mismo bucle de 5 líneas. Además, dominar vectores es el requisito directo para entender ordenamientos, búsquedas y matrices.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Declaración correcta en Gambas 3 (Fijos vs Dinámicos)</h4>
+            <p>Al igual que en matrices, dentro de una subrutina o función en Gambas 3 <span class="keyword">no se permiten arreglos incrustados</span> (<code>Dim v[10] As Integer</code> lanza error). Tienes tres formas limpias y válidas de crear un vector:</p>
+
+<pre><code>' 1. Vector de tamaño fijo inicializado en ceros (10 casillas: índices 0 al 9)
+Dim notas As New Integer[10]
+
+' 2. Vector dinámico vacío (crece conforme usas .Add)
+Dim registros As New Float[]
+registros.Add(15.5)
+registros.Add(22.0)
+
+' 3. Vector inicializado directamente con valores literales
+Dim dias As String[] = ["Lun", "Mar", "Mie", "Jue", "Vie"]</code></pre>
+            <br>
+            <p><span class="keyword">Propiedades y métodos que debes saber de memoria:</span></p>
+            <p>
+                <span class="keyword">vec.Count</span> (o <code>vec.Length</code>): Devuelve cuántos elementos tiene actualmente el vector.
+                <br><span class="keyword">vec.Max</span>: Devuelve el último índice válido (equivale a <code>vec.Count - 1</code>; si el vector está vacío vale <code>-1</code>).
+                <br><span class="keyword">vec.Add(valor)</span>: Agrega un nuevo elemento al final del vector dinámico.
+                <br><span class="keyword">vec.Clear()</span>: Borra todos los elementos y deja el tamaño en 0.
+                <br><span class="keyword">vec.Reverse()</span>: Invierte el orden del vector en su sitio.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Indexado base cero y el error Out of Bounds</h4>
+            <p>En Gambas 3, la primera casilla de cualquier vector es el índice <span class="keyword">0</span>, y la última es <span class="keyword">Count - 1</span>. Si declaras <code>Dim v As New Integer[5]</code>, las únicas posiciones válidas son <code>v[0], v[1], v[2], v[3]</code> y <code>v[4]</code>.</p>
+            <p>Intentar leer o escribir <code>v[5]</code> o <code>v[-1]</code> detendrá tu programa con el clásico error <span class="keyword">Out of bounds</span> (índice fuera de rango). Por eso, al recorrer con <code>While</code> usa <code>i &lt; v.Count</code> (o <code>i &lt;= v.Max</code>), y no <code>i &lt;= v.Count</code>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Los 4 patrones maestros que resuelven la mayoría de ejercicios</h4>
+            <p>Cuando leas un problema de vectores en un examen, casi siempre es una combinación de estos cuatro bloques lógicos:</p>
+            <table>
+                <tr>
+                    <th>Patrón</th>
+                    <th>Qué hace</th>
+                    <th>Regla de inicialización</th>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Acumulador</span></td>
+                    <td>Suma todos los valores (<code>suma = suma + v[i]</code>) para calcular totales o promedios.</td>
+                    <td>Inicializar en <span class="keyword">0</span> antes del bucle.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Contador</span></td>
+                    <td>Cuenta cuántos elementos cumplen un <code>If</code> (<code>cont = cont + 1</code>).</td>
+                    <td>Inicializar en <span class="keyword">0</span> antes del bucle.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Máximo / Mínimo</span></td>
+                    <td>Encuentra el extremo del vector y guarda su índice.</td>
+                    <td>Inicializar con <span class="keyword">v[0]</span> (evita inicializar en 0 si puede haber números negativos).</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Búsqueda / Bandera</span></td>
+                    <td>Verifica si existe un valor y en qué posición está.</td>
+                    <td><code>pos = -1</code> o <code>encontrado = False</code>.</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: Estadísticas de un vector en dos pasadas</h4>
+            <p>Generamos un vector de 10 temperaturas entre <code>-5</code> y <code>38</code> grados. En la primera pasada calculamos la suma, el máximo y el mínimo (con sus posiciones). En la segunda pasada, ya que conocemos el promedio exacto, contamos cuántos días superaron esa media:</p>
+
+<pre><code>' Gambas module file (Main.module)
+
+Public Sub Main()
+
+    Dim temps As New Integer[10]
+    Dim i As Integer
+    Dim suma As Integer = 0
+    Dim promedio As Float
+    Dim mayor As Integer
+    Dim menor As Integer
+    Dim posMayor As Integer = 0
+    Dim posMenor As Integer = 0
+    Dim arribaPromedio As Integer = 0
+
+    ' 1. Llenar el vector con datos aleatorios (incluye negativos)
+    Randomize
+    Print "Temperaturas registradas:"
+    For i = 0 To temps.Max
+        temps[i] = Rand(-5, 38)
+        Print "Día "; (i + 1); ": "; temps[i]; " °C"
+    Next
+
+    ' 2. Inicializamos mayor y menor con el PRIMER elemento real del vector
+    mayor = temps[0]
+    menor = temps[0]
+
+    ' 3. Primera pasada: suma, máximo y mínimo
+    For i = 0 To temps.Max
+        suma = suma + temps[i]
+
+        If temps[i] &gt; mayor Then
+            mayor = temps[i]
+            posMayor = i
+        Endif
+
+        If temps[i] &lt; menor Then
+            menor = temps[i]
+            posMenor = i
+        Endif
+    Next
+
+    promedio = suma / temps.Count
+
+    ' 4. Segunda pasada: contar cuántos elementos superan el promedio
+    For i = 0 To temps.Max
+        If temps[i] &gt; promedio Then
+            arribaPromedio = arribaPromedio + 1
+        Endif
+    Next
+
+    Print ""
+    Print "=== REPORTE ==="
+    Print "Promedio general:     "; Format(promedio, "0.00"); " °C"
+    Print "Temperatura máxima:   "; mayor; " °C (Día "; (posMayor + 1); ")"
+    Print "Temperatura mínima:   "; menor; " °C (Día "; (posMenor + 1); ")"
+    Print "Días sobre la media:  "; arribaPromedio
+
+End</code></pre>
+            <br>
+            <p><em>Nota crítica:</em> Fíjate por qué necesitamos <span class="keyword">dos bucles separados</span>: no puedes saber qué días superaron el promedio hasta que hayas terminado de sumar los 10 elementos en el primer bucle.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: Captura con centinela (-99) usando While...Wend (sin For)</h4>
+            <p>Cuando no sabes de antemano cuántos datos va a capturar el usuario, usas un <span class="keyword">vector dinámico</span> (<code>New Float[]</code>) junto con un valor centinela que detiene la captura. Aquí resolvemos todo usando únicamente <code>While...Wend</code>:</p>
+
+<pre><code>Public Sub CapturaConCentinela()
+
+    Dim litros As New Float[]
+    Dim sEntrada As String
+    Dim valor As Float
+    Dim i As Integer
+    Dim total As Float = 0
+
+    Print "=== REGISTRO DE CARGAS DE COMBUSTIBLE ==="
+    Print "Ingresa los litros cargados (escribe -99 para terminar):"
+    Input sEntrada
+
+    Try valor = CFloat(sEntrada)
+    If Error Then valor = -99
+
+    ' Bucle controlado por el valor centinela -99
+    While valor &lt;&gt; -99
+        If valor &gt; 0 Then
+            litros.Add(valor)
+        Else
+            Print "Aviso: Solo se aceptan cantidades positivas."
+        Endif
+
+        Print "Siguiente carga (-99 para terminar):"
+        Input sEntrada
+        Try valor = CFloat(sEntrada)
+        If Error Then valor = 0
+    Wend
+
+    ' Validamos que el usuario sí haya ingresado al menos un dato
+    If litros.Count = 0 Then
+        Print "No se capturaron datos."
+        Return
+    Endif
+
+    ' Recorremos el vector dinámico con While para sumar y mostrar
+    Print ""
+    Print "Cargas almacenadas:"
+    i = 0
+    While i &lt; litros.Count
+        Print "  Carga #"; (i + 1); ": "; litros[i]; " L"
+        total = total + litros[i]
+        i = i + 1
+    Wend
+
+    Print "Total de cargas: "; litros.Count
+    Print "Total de litros: "; total; " L"
+    Print "Promedio/carga:  "; Format(total / litros.Count, "0.00"); " L"
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: Vector de contadores de frecuencia (Sistema de votos)</h4>
+            <p>Un truco muy útil de los vectores es usar <span class="keyword">el propio valor de entrada como índice</span> para llevar conteos sin escribir diez <code>If</code> distintos. Imagina una encuesta con 5 candidatos numerados del <code>1</code> al <code>5</code> y 50 votos simulados:</p>
+
+<pre><code>Public Sub ConteoVotos()
+
+    ' Usamos 5 casillas: índice 0 = Candidato 1 ... índice 4 = Candidato 5
+    Dim votos As New Integer[5]
+    Dim i As Integer
+    Dim votoElegido As Integer
+    Dim ganador As Integer = 0
+
+    Randomize
+
+    ' Simulamos 50 votos aleatorios entre 1 y 5
+    For i = 1 To 50
+        votoElegido = Rand(1, 5)
+        ' Restamos 1 para mapear [1..5] a los índices reales [0..4]
+        votos[votoElegido - 1] = votos[votoElegido - 1] + 1
+    Next
+
+    Print "=== RESULTADOS DE VOTACIÓN ==="
+    For i = 0 To votos.Max
+        Print "Candidato "; (i + 1); ": "; votos[i]; " votos"
+        If votos[i] &gt; votos[ganador] Then
+            ganador = i
+        Endif
+    Next
+
+    Print ""
+    Print "Ganador: Candidato "; (ganador + 1); " con "; votos[ganador]; " votos."
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 4: Vectores paralelos (Catálogo de productos)</h4>
+            <p>Un vector solo puede guardar un tipo de dato a la vez. Si necesitas relacionar el <span class="keyword">nombre</span> de un producto (<code>String</code>) con su <span class="keyword">precio</span> (<code>Float</code>) y su <span class="keyword">existencia</span> (<code>Integer</code>), usas <span class="keyword">vectores paralelos</span>: el mismo índice <code>i</code> conecta los datos del mismo registro en los tres vectores.</p>
+
+<pre><code>Public Sub InventarioParalelo()
+
+    Dim productos As String[] = ["Resistencia", "LED Azul", "Protoboard", "Sensor IR"]
+    Dim precios As Float[] = [1.5, 3.0, 65.0, 42.5]
+    Dim stock As Integer[] = [100, 40, 8, 15]
+    Dim i As Integer
+    Dim valorTotal As Float = 0
+    Dim subtotal As Float
+
+    Print "Producto\tPrecio\tStock\tSubtotal"
+    Print "-------------------------------------------"
+
+    For i = 0 To productos.Max
+        subtotal = precios[i] * stock[i]
+        valorTotal = valorTotal + subtotal
+        Print productos[i]; "\t$"; precios[i]; "\t"; stock[i]; "\t$"; subtotal
+    Next
+
+    Print "-------------------------------------------"
+    Print "Valor total del inventario: $"; valorTotal
+
+End</code></pre>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Batería de ejercicios propuestos de Vectores</h4>
+            <p>Resuelve estos seis retos en Gambas 3. Para practicar al nivel de examen, intenta resolver los ejercicios 4, 5 y 6 usando exclusivamente <code>While...Wend</code> o <code>Repeat...Until</code> (sin <code>For</code> ni <code>Break</code>).</p>
+            <br>
+            <p>
+                <span class="keyword">Ejercicio 1: Inversión manual de un vector (In-Place)</span>
+                <br>Crea un vector de 8 números enteros. Sin usar <code>.Reverse()</code> ni crear un segundo vector copia, invierte el orden de sus elementos usando dos índices (<code>izq = 0</code> y <code>der = vec.Max</code>) que caminan hacia el centro intercambiando <code>vec[izq]</code> con <code>vec[der]</code> mientras <code>izq &lt; der</code>.
+                <br><br>
+                <span class="keyword">Ejercicio 2: Separador de pares e impares</span>
+                <br>Llena un vector <code>origen</code> con 20 números aleatorios entre <code>1</code> y <code>100</code>. Declara dos vectores dinámicos vacíos llamados <code>pares</code> e <code>impares</code>. Recorre <code>origen</code> y clasifica cada número en el vector que corresponda usando <code>Mod 2</code>. Al final imprime los tres vectores y cuántos elementos quedó en cada uno.
+                <br><br>
+                <span class="keyword">Ejercicio 3: Rotación circular a la derecha</span>
+                <br>Dado el vector <code>[10, 20, 30, 40, 50]</code>, desplaza todos sus elementos una posición a la derecha de modo que el último pase a la primera casilla, quedando <code>[50, 10, 20, 30, 40]</code>. Pista: guarda <code>ultimo = v[v.Max]</code> primero y recorre el vector <span class="keyword">de atrás hacia adelante</span> para no sobreescribir datos antes de moverlos.
+                <br><br>
+                <span class="keyword">Ejercicio 4 (Nivel Examen): Juego de los 3 vasos y la perla</span>
+                <br>Simula el clásico juego de mesa usando un vector <code>vasos As New Integer[3]</code> lleno de ceros y coloca un <code>1</code> (la perla) en una posición aleatoria <code>Rand(0, 2)</code>. Usa un bucle <code>Repeat...Until</code> que permita al jugador adivinar en qué vaso está la perla (validando que elija 1, 2 o 3). Dale un máximo de 2 intentos o permite jugar rondas acumulando aciertos hasta que escriba <code>0</code> para salir.
+                <br><br>
+                <span class="keyword">Ejercicio 5 (Nivel Examen): Control de 32 mediciones y centinela</span>
+                <br>Crea un vector de tamaño fijo <code>New Float[32]</code> para registrar consumos diarios de un taller. Permite capturar valores con un bucle <code>While...Wend</code> hasta llenar las 32 posiciones <span class="keyword">o</span> hasta que el usuario ingrese <code>-99</code> (lo que ocurra primero). Al terminar, muestra cuántas mediciones válidas se guardaron, el consumo más alto, el más bajo y cuántos días excedieron un límite de <code>50.0</code>.
+                <br><br>
+                <span class="keyword">Ejercicio 6 (Jefe Final): Eliminación de duplicados y fusión ordenada</span>
+                <br>Genera dos vectores de 10 enteros aleatorios del <code>1</code> al <code>15</code> cada uno. Crea un tercer vector dinámico <code>union</code> que contenga todos los números de ambos vectores <span class="keyword">sin repetir ninguno</span> (antes de hacer <code>union.Add(x)</code>, escribe una función auxiliar que verifique si <code>x</code> ya existe dentro de <code>union</code>). Por último, ordena <code>union</code> de menor a mayor con Bubble-Sort o Selection Sort e imprímelo.
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Dominar vectores es el punto de inflexión donde dejas de programar calculadoras de una sola variable y empiezas a procesar conjuntos reales de información. Recordar la sintaxis dinámica <code>New Tipo[]</code> en Gambas 3, respetar las fronteras de <code>0</code> a <code>vec.Max</code> e inicializar correctamente acumuladores, contadores y extremos con <code>vec[0]</code> evita la gran mayoría de los errores en tiempo de ejecución.
+            </p>
+            <p>
+                Ya sea que necesites capturar datos indefinidos con un centinela, llevar frecuencias por índice, relacionar tablas mediante vectores paralelos o manipular elementos sin usar <code>For</code>, las herramientas que practicaste en este capítulo son las mismas que sostienen los algoritmos de búsqueda, ordenamiento y matrices del resto del curso.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./GrimorioProgramacionParaGentePractica.html">← Volver al Menú del Curso</a>
+        </div>
+
+    </main>
+</body>
+</html>

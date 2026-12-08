@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ejercicios de Matrices en GAMBAS.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-EjerciciosMatrices / Noviembre-27-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Las matrices (arreglos bidimensionales) son la base de tablas de datos, tableros de videojuegos, imágenes digitales y álgebra lineal computacional. En este capítulo repasamos las reglas técnicas indispensables para declarar y recorrer matrices en Gambas 3, analizamos cuatro problemas clásicos resueltos línea por línea y cerramos con una batería completa de ejercicios prácticos de nivel examen.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: Del vector lineal a la cuadrícula 2D
+                <br><span class="keyword">2.- </span> Repaso exprés: Reglas clave de matrices en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Declaración correcta (y cómo evitar el error de "matrices incrustadas")
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Coordenadas [fila, columna] e indexado desde 0
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Recorrido por filas vs Recorrido por columnas
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Fórmulas de diagonales en matrices cuadradas (N×N)
+                <br><span class="keyword">3.- </span> Ejemplos resueltos en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: Ventas por sucursal (Sumas por fila, por columna y tabla)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: Diagonales y búsqueda del máximo con coordenadas
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: Tablero aleatorio "X" y "O" (3×4) usando únicamente While...Wend
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 4: Matriz transpuesta (Intercambio de filas por columnas)
+                <br><span class="keyword">4.- </span> Batería de ejercicios propuestos (Nivel clase y examen)
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: Del vector lineal a la cuadrícula 2D</h4>
+            <p>Un vector (arreglo 1D) sirve muy bien para guardar una sola lista: las calificaciones de un alumno o los precios de 7 días. Pero en cuanto necesitas cruzar <span class="keyword">dos dimensiones al mismo tiempo</span> —por ejemplo, 3 sucursales durante 4 trimestres, un tablero de Batalla Naval o una cuadrícula de píxeles—, un arreglo simple se queda corto.</p>
+            <p>Ahí entra la <span class="keyword">matriz</span>: una estructura organizada en <span class="keyword">filas (horizontales)</span> y <span class="keyword">columnas (verticales)</span>. Dominar matrices consiste principalmente en una sola habilidad: controlar <span class="keyword">dos bucles anidados</span> sin perderle la pista a qué índice controla las filas (<code>f</code>) y cuál controla las columnas (<code>c</code>).</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Declaración correcta en Gambas 3 (El error más común)</h4>
+            <p>En Gambas 3 existe una trampa de sintaxis que frena a la mayoría la primera vez que declara una matriz dentro de una subrutina o función local:</p>
+<pre><code>' INCORRECTO dentro de Public Sub Main():
+' Dim tabla[3, 4] As Integer  -&gt; Error: "Las matrices incrustadas están prohibidas aquí"
+
+' CORRECTO en cualquier Sub o Function (Arreglo dinámico 2D):
+Dim tabla As New Integer[3, 4]   ' 3 filas (0..2) y 4 columnas (0..3)
+Dim tablero As New String[3, 3]  ' 3 filas (0..2) y 3 columnas (0..2)</code></pre>
+            <br>
+            <p><span class="keyword">Regla de memoria:</span> Dentro de tus subrutinas usa siempre <code>Dim nombre As New Tipo[filas, columnas]</code>. Además, si necesitas saber el tamaño de una matriz en tiempo de ejecución, Gambas te lo entrega con <code>tabla.Bounds[0]</code> (cantidad de filas) y <code>tabla.Bounds[1]</code> (cantidad de columnas).</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Coordenadas [f, c] y los dos tipos de recorrido</h4>
+            <p>En Gambas 3 las matrices son <span class="keyword">base cero</span>. Una matriz de <code>3 × 4</code> tiene filas del <code>0</code> al <code>2</code> y columnas del <code>0</code> al <code>3</code>. Siempre se escribe primero la fila y después la columna: <code>matriz[fila, columna]</code>.</p>
+            <p>Según lo que te pida el problema, puedes barrer la cuadrícula de dos maneras opuestas:</p>
+            <p>
+                <span class="keyword">Recorrido por Filas (Horizontal — el más común):</span>
+                <br>El bucle <span class="keyword">externo</span> controla la fila <code>f</code> y el bucle <span class="keyword">interno</span> recorre todas las columnas <code>c</code> de esa fila. Es el que usas para llenar la matriz, imprimirla en formato de tabla o sumar cada renglón.
+                <br><br>
+                <span class="keyword">Recorrido por Columnas (Vertical):</span>
+                <br>Inviertes los bucles: el bucle <span class="keyword">externo</span> fija la columna <code>c</code> y el bucle <span class="keyword">interno</span> baja por todas las filas <code>f</code>. Es ideal cuando quieres calcular totales por columna, buscar una racha vertical en un tablero o sacar el promedio de un examen específico.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Acordeón geométrico para matrices cuadradas (N × N)</h4>
+            <p>Cuando una matriz tiene el mismo número de filas y columnas (<code>N × N</code>, con índices de <code>0</code> a <code>N - 1</code>), la mayoría de los ejercicios de examen se resuelven con estas cuatro condiciones sobre <code>f</code> y <code>c</code>:</p>
+            <table>
+                <tr>
+                    <th>Zona de la matriz</th>
+                    <th>Condición matemática</th>
+                    <th>Ejemplo en 3×3 (N = 3)</th>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Diagonal Principal</span></td>
+                    <td><span class="keyword">f = c</span></td>
+                    <td><code>[0,0], [1,1], [2,2]</code></td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Diagonal Secundaria</span></td>
+                    <td><span class="keyword">f + c = N - 1</span></td>
+                    <td><code>[0,2], [1,1], [2,0]</code></td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Triángulo Superior</span></td>
+                    <td><span class="keyword">c &gt; f</span></td>
+                    <td>Todo lo que queda arriba de la diagonal principal</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Borde / Perímetro</span></td>
+                    <td><span class="keyword">f = 0 Or f = N - 1 Or c = 0 Or c = N - 1</span></td>
+                    <td>Primera/última fila y primera/última columna</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: Ventas por sucursal (Sumas por fila, por columna y tabla)</h4>
+            <p>Tenemos 3 sucursales (filas) y 4 trimestres (columnas). El programa llena la matriz con ventas simuladas, imprime la tabla alineada con tabulaciones (<code>"\t"</code>), calcula el total anual de cada sucursal (recorrido por filas) y el total global de cada trimestre (recorrido por columnas):</p>
+
+<pre><code>' Gambas module file (Main.module)
+
+Public Sub Main()
+
+    Dim ventas As New Integer[3, 4]
+    Dim f As Integer
+    Dim c As Integer
+    Dim sumaFila As Integer
+    Dim sumaCol As Integer
+    Dim totalGlobal As Integer = 0
+
+    Randomize
+
+    ' 1. Llenar la matriz con ventas aleatorias entre 100 y 999
+    For f = 0 To 2
+        For c = 0 To 3
+            ventas[f, c] = Rand(100, 999)
+        Next
+    Next
+
+    ' 2. Imprimir en formato tabular + Total por Fila (Sucursal)
+    Print "Sucursal\tT1\tT2\tT3\tT4\t| Total Anual"
+    Print "-------------------------------------------------------------"
+
+    For f = 0 To 2
+        sumaFila = 0  ' Reiniciar acumulador antes de cada fila
+        Print "Suc "; (f + 1); "\t\t";
+
+        For c = 0 To 3
+            Print ventas[f, c]; "\t";
+            sumaFila = sumaFila + ventas[f, c]
+        Next
+
+        totalGlobal = totalGlobal + sumaFila
+        Print "| "; sumaFila
+    Next
+
+    Print "-------------------------------------------------------------"
+
+    ' 3. Recorrido por COLUMNAS para sumar cada Trimestre
+    Print "Total Trim\t";
+    For c = 0 To 3
+        sumaCol = 0  ' Reiniciar acumulador antes de cada columna
+        For f = 0 To 2
+            sumaCol = sumaCol + ventas[f, c]
+        Next
+        Print sumaCol; "\t";
+    Next
+    Print "| "; totalGlobal
+
+End</code></pre>
+            <br>
+            <p><em>Detalle clave:</em> Fíjate dónde se reinician <code>sumaFila = 0</code> y <code>sumaCol = 0</code>: adentro del bucle externo y justo antes del interno. Si los pones afuera, terminarás acumulando los valores de las filas o columnas anteriores.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: Matriz cuadrada 4×4 (Diagonales y valor máximo con coordenadas)</h4>
+            <p>Este script genera una matriz de 4×4, imprime su contenido, suma ambas diagonales y localiza el número más grande junto con la fila y columna exactas donde apareció:</p>
+
+<pre><code>Public Sub AnalizarCuadrada()
+
+    Dim m As New Integer[4, 4]
+    Dim n As Integer = 4
+    Dim f As Integer
+    Dim c As Integer
+    Dim sumaPrin As Integer = 0
+    Dim sumaSec As Integer = 0
+    Dim mayor As Integer
+    Dim filaMax As Integer = 0
+    Dim colMax As Integer = 0
+
+    Randomize
+
+    ' Llenado e impresión
+    Print "=== MATRIZ 4x4 ==="
+    For f = 0 To n - 1
+        For c = 0 To n - 1
+            m[f, c] = Rand(1, 50)
+            Print m[f, c]; "\t";
+        Next
+        Print ""
+    Next
+
+    ' Inicializamos el mayor con la esquina superior izquierda [0, 0]
+    mayor = m[0, 0]
+
+    For f = 0 To n - 1
+        For c = 0 To n - 1
+            ' Diagonal principal (f = c)
+            If f = c Then
+                sumaPrin = sumaPrin + m[f, c]
+            Endif
+
+            ' Diagonal secundaria (f + c = n - 1)
+            If f + c = n - 1 Then
+                sumaSec = sumaSec + m[f, c]
+            Endif
+
+            ' Búsqueda del máximo guardando coordenadas
+            If m[f, c] &gt; mayor Then
+                mayor = m[f, c]
+                filaMax = f
+                colMax = c
+            Endif
+        Next
+    Next
+
+    Print ""
+    Print "Suma diagonal principal:  "; sumaPrin
+    Print "Suma diagonal secundaria: "; sumaSec
+    Print "Valor máximo: "; mayor; " en coordenadas ["; filaMax; ", "; colMax; "]"
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: Tablero aleatorio "X" y "O" (3×4) usando únicamente While...Wend</h4>
+            <p>Un clásico ejercicio de examen bajo restricción estricta de bucles: generar una matriz de 3 filas × 4 columnas con letras <code>"X"</code> y <code>"O"</code> al azar, contar cuántas hay de cada una y verificar cuántas columnas tienen <span class="keyword">tres letras iguales seguidas</span> (triada vertical), todo sin usar un solo <code>For</code>:</p>
+
+<pre><code>Public Sub MatrizXO_While()
+
+    Dim mat As New String[3, 4]
+    Dim f As Integer
+    Dim c As Integer
+    Dim totalX As Integer = 0
+    Dim totalO As Integer = 0
+    Dim columnasIguales As Integer = 0
+
+    Randomize
+
+    ' 1. Llenar e imprimir con While...Wend anidados
+    Print "=== TABLERO ALEATORIO 3x4 ==="
+    f = 0
+    While f &lt; 3
+        c = 0
+        While c &lt; 4
+            If Rand(0, 1) = 0 Then
+                mat[f, c] = "X"
+                totalX = totalX + 1
+            Else
+                mat[f, c] = "O"
+                totalO = totalO + 1
+            Endif
+
+            Print mat[f, c]; "  ";
+            c = c + 1
+        Wend
+        Print ""
+        f = f + 1
+    Wend
+
+    ' 2. Revisar por columnas si las 3 casillas verticales son idénticas
+    c = 0
+    While c &lt; 4
+        If mat[0, c] = mat[1, c] And mat[1, c] = mat[2, c] Then
+            columnasIguales = columnasIguales + 1
+            Print "Columna ["; c; "] tiene triada completa de: "; mat[0, c]
+        Endif
+        c = c + 1
+    Wend
+
+    Print ""
+    Print "Total de X: "; totalX
+    Print "Total de O: "; totalO
+    Print "Columnas con 3 símbolos iguales: "; columnasIguales
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 4: Matriz Transpuesta (Filas se vuelven columnas)</h4>
+            <p>Transponer una matriz de tamaño <code>2 × 3</code> significa construir una nueva matriz de tamaño <code>3 × 2</code> donde cada elemento <code>original[f, c]</code> aterriza en <code>transpuesta[c, f]</code>:</p>
+
+<pre><code>Public Sub TransponerMatriz()
+
+    Dim orig As New Integer[2, 3]
+    Dim trans As New Integer[3, 2]
+    Dim f As Integer
+    Dim c As Integer
+    Dim num As Integer = 1
+
+    ' Llenamos la matriz original 2x3 con números del 1 al 6
+    Print "Original (2x3):"
+    For f = 0 To 1
+        For c = 0 To 2
+            orig[f, c] = num
+            num = num + 1
+            ' Al mismo tiempo llenamos su posición transpuesta [c, f]
+            trans[c, f] = orig[f, c]
+            Print orig[f, c]; "\t";
+        Next
+        Print ""
+    Next
+
+    ' Imprimimos la transpuesta 3x2
+    Print ""
+    Print "Transpuesta (3x2):"
+    For f = 0 To 2
+        For c = 0 To 1
+            Print trans[f, c]; "\t";
+        Next
+        Print ""
+    Next
+
+End</code></pre>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Batería de ejercicios propuestos de Matrices</h4>
+            <p>Resuelve estos seis ejercicios en proyectos de consola en Gambas 3. Para entrenar de verdad, intenta resolver al menos los ejercicios 4 y 5 usando únicamente <code>While...Wend</code> o <code>Repeat...Until</code>.</p>
+            <br>
+            <p>
+                <span class="keyword">Ejercicio 1: Suma de dos matrices (A + B = C)</span>
+                <br>Declara tres matrices de enteros de <code>3 × 3</code>: <code>matA</code>, <code>matB</code> y <code>matC</code>. Pide al usuario (o llena con <code>Rand(1, 20)</code>) los valores de <code>matA</code> y <code>matB</code>. Guarda en cada casilla <code>matC[f, c] = matA[f, c] + matB[f, c]</code> e imprime las tres matrices en formato de tabla.
+                <br><br>
+                <span class="keyword">Ejercicio 2: Matriz Identidad y comprobación de simetría</span>
+                <br>Pide al usuario un tamaño <code>n</code> (entre 2 y 6) y genera una <span class="keyword">Matriz Identidad</span> de <code>n × n</code> (unos en la diagonal principal y ceros en el resto). Luego escribe una segunda función que reciba una matriz cuadrada cualquiera y devuelva <code>True</code> si es <span class="keyword">simétrica</span> (es decir, si <code>m[f, c] = m[c, f]</code> en todas sus casillas).
+                <br><br>
+                <span class="keyword">Ejercicio 3: Suma del marco exterior (Bordes)</span>
+                <br>Crea una matriz de <code>5 × 5</code> llena con números aleatorios del 1 al 9. Calcula e imprime:
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> La suma únicamente de los elementos del <span class="keyword">perímetro exterior</span> (borde).
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> La suma únicamente de los elementos <span class="keyword">interiores</span> (el cuadro central de 3×3).
+                <br><br>
+                <span class="keyword">Ejercicio 4: Control escolar (Alumnos × Parciales)</span>
+                <br>Crea una matriz <code>calif As New Float[4, 3]</code> (4 alumnos y 3 exámenes parciales) junto con un vector paralelo <code>alumnos As String[] = ["Ana", "Beto", "Carla", "Diego"]</code>. Captura las calificaciones (validando que estén entre <code>0</code> y <code>10</code>), calcula el promedio final de cada alumno, el promedio grupal de cada parcial e indica qué alumno obtuvo la nota más alta y en qué parcial.
+                <br><br>
+                <span class="keyword">Ejercicio 5 (Nivel Examen): Ordenar cada fila de una matriz con Bubble-Sort</span>
+                <br>Llena una matriz de <code>3 × 5</code> con números aleatorios entre <code>1</code> y <code>99</code>. Imprime la matriz desordenada. Luego aplica el algoritmo <span class="keyword">Bubble-Sort</span> (o Selection Sort) de forma independiente sobre <span class="keyword">cada una de las 3 filas</span> para que queden ordenadas de menor a mayor de izquierda a derecha, e imprime el resultado final.
+                <br><br>
+                <span class="keyword">Ejercicio 6 (Jefe Final): Verificador de Gato (Tic-Tac-Toe 3×3)</span>
+                <br>Crea una matriz <code>tablero As New String[3, 3]</code> inicializada con guiones <code>"-"</code>. Permite que dos jugadores (<code>"X"</code> y <code>"O"</code>) ingresen por turnos una coordenada <code>(fila, columna)</code> validando que esté entre <code>0</code> y <code>2</code> y que la casilla no esté ocupada. Después de cada jugada, imprime el tablero y verifica automáticamente si alguien ganó en cualquiera de las 3 filas, las 3 columnas o las 2 diagonales.
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Cuando entiendes que una matriz es simplemente una cuadrícula direccionada por <code>[fila, columna]</code> y controlada por dos bucles anidados, el salto desde los arreglos lineales resulta mucho más natural. Recordar la sintaxis dinámica <code>New Tipo[f, c]</code> en Gambas 3, reiniciar correctamente tus acumuladores y saber cuándo invertir el orden de los bucles para barrer por columnas resuelve la gran mayoría de los problemas prácticos y de examen.
+            </p>
+            <p>
+                Además, dominar matrices es el puente directo hacia proyectos más ambiciosos: mapas de videojuegos 2D, tableros interactivos en interfaces gráficas, procesamiento de imágenes y cálculo matricial en ingeniería. Completa los seis ejercicios de la batería y tendrás los bucles anidados bajo control.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./GrimorioProgramacionParaGentePractica.html">← Volver al Menú del Curso</a>
+        </div>
+
+    </main>
+</body>
+</html>

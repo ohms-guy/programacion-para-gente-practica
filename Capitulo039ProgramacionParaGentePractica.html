@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Capítulo 039: ¿Cómo una computadora puede renderizar una imagen?.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap039 / Noviembre-27-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Antes de saltar a programar ventanas e interfaces gráficas en el siguiente capítulo, tenemos que destapar la caja negra: ¿cómo hace una máquina que solo entiende ceros y unos para dibujar una foto, un botón o un videojuego en tu monitor? Aquí veremos la teoría desde el píxel y la memoria de video hasta crear una imagen real desde cero usando puro código en Gambas 3.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: La ilusión óptica de la pantalla
+                <br><span class="keyword">2.- </span> Teoría: De números en RAM a luz en el monitor
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> ¿Qué es un píxel y el modelo de color RGB / RGBA?
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Sistema de coordenadas de pantalla y resolución
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> El Framebuffer (Búfer de cuadro) y la memoria lineal
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Rasterización (Mapas de bits) vs Gráficos Vectoriales
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> CPU vs GPU: ¿Por qué necesitamos tarjetas gráficas?
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Tasa de refresco (Hz), FPS y Doble Búfer (Double Buffering)
+                <br><span class="keyword">3.- </span> Ejemplos prácticos: Renderizando sin magia
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: Una imagen hecha a mano en texto plano (Formato PPM)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: Generando un degradado píxel por píxel en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: ¿Cuánta memoria pesa realmente tu pantalla?
+                <br><span class="keyword">4.- </span> Ejercicios propuestos
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: La ilusión óptica de la pantalla</h4>
+            <p>A estas alturas del curso ya sabes que, en el fondo, una computadora es una calculadora que solo mueve voltajes interpretados como <span class="keyword">ceros y unos</span>. Entonces surge una pregunta obvia antes de pasar a construir interfaces gráficas: si el procesador solo suma, compara y mueve bytes en memoria, ¿cómo aparecen fotografías, letras nítidas, ventanas o mundos en 3D frente a tus ojos?</p>
+            <p>La respuesta corta es que <span class="keyword">renderizar</span> (del inglés <em>to render</em>: generar o representar) consiste en traducir datos matemáticos o estructuras en memoria a una gigantesca cuadrícula de puntos luminosos de colores. Tu monitor no sabe qué es un botón, ni qué es un gato, ni qué es una letra "A"; tu monitor solo enciende millones de diminutos focos de luz roja, verde y azul a distintas intensidades para formar una imagen continua ante el ojo humano.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. ¿Qué es un píxel y el modelo de color RGB?</h4>
+            <p>Si acercas una lupa a la pantalla de tu computadora verás que toda imagen continua es en realidad un mosaico compuesto por millones de cuadritos mínimos llamados <span class="keyword">píxeles</span> (contracción de <em>Picture Element</em>).</p>
+            <p>A su vez, cada píxel físico está dividido en tres subpíxeles diminutos que emiten luz en los colores primarios aditivos: <span class="keyword">R</span>ed (Rojo), <span class="keyword">G</span>reen (Verde) y <span class="keyword">B</span>lue (Azul). Mezclando la intensidad de esas tres luces obtenemos cualquier color visible:</p>
+            <p>
+                <span class="keyword">Profundidad de color (24 bits / True Color):</span> En el estándar actual, cada canal (R, G y B) ocupa exactamente <span class="keyword">1 byte (8 bits)</span>. Como 8 bits permiten representar valores del <code>0</code> (apagado total) al <code>255</code> (brillo máximo), cada píxel necesita 3 bytes en memoria:
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <code>(0, 0, 0)</code> → Negro puro (los tres subpíxeles apagados).
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <code>(255, 255, 255)</code> → Blanco puro (los tres al máximo).
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <code>(255, 0, 0)</code> → Rojo puro.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <code>(255, 255, 0)</code> → Amarillo (Rojo + Verde).
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Total de combinaciones: <code>256 × 256 × 256 = 16,777,216</code> colores distintos.
+                <br><br>
+                <span class="keyword">El cuarto canal (RGBA - 32 bits):</span> En programación de interfaces, imágenes PNG y videojuegos se añade un cuarto byte llamado canal <span class="keyword">Alfa (Alpha)</span> que controla la transparencia (<code>0</code> = invisible, <code>255</code> = sólido). Así cada píxel ocupa <span class="keyword">4 bytes</span>, lo cual además se alinea de forma natural con arquitecturas de 32 y 64 bits.
+            </p>
+            <p><em>Conexión con web y CSS:</em> Cuando en HTML escribes un color hexadecimal como <code>#ffeb3b</code>, solo estás escribiendo esos mismos tres bytes en base 16: <code>ff</code> (255 de Rojo), <code>eb</code> (235 de Verde) y <code>3b</code> (59 de Azul).</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. El sistema de coordenadas de pantalla</h4>
+            <p>En tus clases de matemáticas y geometría analítica, el origen <code>(0, 0)</code> está en el centro y el eje <code>Y</code> crece hacia arriba. <span class="keyword">En gráficos por computadora esto cambia por completo:</span></p>
+            <p>
+                <span class="keyword">Origen (0, 0):</span> Se ubica en la <span class="keyword">esquina superior izquierda</span> de la pantalla o de una ventana.
+                <br><br>
+                <span class="keyword">Eje X (Columnas):</span> Crece de izquierda a derecha (de <code>0</code> hasta <code>Ancho - 1</code>).
+                <br><br>
+                <span class="keyword">Eje Y (Filas):</span> Crece de <span class="keyword">arriba hacia abajo</span> (de <code>0</code> hasta <code>Alto - 1</code>).
+            </p>
+            <p>Esto viene heredado de los antiguos monitores de tubo de rayos catódicos (CRT), cuyo haz de electrones barría la pantalla línea por línea empezando arriba a la izquierda, igual que cuando lees un libro. Por eso, cuando en el Capítulo 040 coloques un botón en Gambas con <code>Y = 200</code>, estará más abajo que uno con <code>Y = 50</code>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. El Framebuffer: Tu pantalla es solo un arreglo en memoria</h4>
+            <p>Aquí es donde desaparece toda la magia. Dentro de la memoria de video (<span class="keyword">VRAM</span>) existe una zona reservada llamada <span class="keyword">Framebuffer</span> (búfer de cuadro). No es más que un bloque gigante y continuo de bytes donde cada grupo de 3 o 4 bytes representa un píxel específico de tu monitor.</p>
+            <p>Un controlador de video en el hardware lee continuamente el Framebuffer desde el primer byte hasta el último y envía esas señales por el cable HDMI o DisplayPort hacia tu pantalla. Si un programa escribe el valor <code>(255, 0, 0)</code> en la posición de memoria correspondiente al píxel <code>(10, 5)</code>, en la siguiente fracción de segundo ese puntito físico del monitor se vuelve rojo.</p>
+            <p>Como la memoria RAM y VRAM es unidimensional (una sola fila larga de direcciones), la computadora convierte cualquier coordenada 2D <code>(x, y)</code> a una posición lineal usando una fórmula aritmética muy simple:</p>
+<pre><code>Posicion_Pixel = (y * Ancho_Pantalla) + x
+Direccion_Byte = Direccion_Base + (Posicion_Pixel * Bytes_Por_Pixel)</code></pre>
+            <br>
+            <p><em>Dato de bajo nivel:</em> En programación bare-metal o en el clásico modo gráfico VGA 13h (320×200), dibujar en pantalla consistía literalmente en escribir bytes directamente dentro de esa dirección de memoria usando esta misma fórmula.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Rasterización vs Gráficos Vectoriales</h4>
+            <p>Existen dos grandes formas de almacenar y procesar imágenes antes de que lleguen al Framebuffer:</p>
+            <p>
+                <span class="keyword">Imágenes Raster (Mapas de bits / Bitmaps):</span> Guardan explícitamente el color de cada píxel individual (formatos BMP, PNG, JPG, PPM). Son ideales para fotografías, pero si haces demasiado zoom verás los "cuadritos" (pixelación), porque no existe información entre un píxel y otro.
+                <br><br>
+                <span class="keyword">Gráficos Vectoriales:</span> En lugar de guardar píxeles, guardan <span class="keyword">fórmulas matemáticas</span> (por ejemplo: "dibuja un círculo con centro en (100, 100) y radio 50" o curvas de Bézier). Formatos como SVG, planos CAD o las fuentes tipográficas (TTF) son vectoriales: puedes ampliarlos sin que pierdan nitidez.
+            </p>
+            <p><span class="keyword">¿Qué es la rasterización?</span> Como tu monitor físico está compuesto de píxeles discretos, cualquier gráfico vectorial, letra o triángulo 3D tiene que pasar por un algoritmo que calcula qué píxeles exactos de la cuadrícula caen dentro de esa figura matemática y de qué color pintarlos. Ese proceso de convertir geometría matemática en píxeles dentro del Framebuffer se llama <span class="keyword">rasterización</span>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>5. CPU vs GPU: ¿Por qué existe una tarjeta gráfica?</h4>
+            <p>Imagina que tienes una pantalla Full HD (1920 × 1080 = más de <span class="keyword">2 millones de píxeles</span>) y quieres actualizarla 60 veces por segundo. Eso significa calcular el color de aproximadamente <span class="keyword">124.4 millones de píxeles cada segundo</span>.</p>
+            <p>
+                <span class="keyword">CPU (Procesador central):</span> Tiene pocos núcleos (por ejemplo, 4, 8 o 16), pero son muy potentes y versátiles tomando decisiones complejas paso a paso (<code>If</code>, lógica del sistema operativo, lectura de discos). Poner al CPU a calcular millones de píxeles uno por uno sería como contratar a 8 cirujanos expertos para pintar una barda enorme con pinceles diminutos.
+                <br><br>
+                <span class="keyword">GPU (Unidad de Procesamiento Gráfico):</span> Sacrifica complejidad individual para integrar <span class="keyword">cientos o miles de núcleos pequeños</span> especializados en operaciones matemáticas trabajando en <span class="keyword">paralelo</span>. Como el color de un píxel casi siempre se puede calcular de forma independiente al píxel de al lado, la GPU reparte los 2 millones de píxeles entre miles de núcleos y pinta el cuadro entero en milisegundos.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>6. Refresco (Hz), FPS y el truco del Doble Búfer</h4>
+            <p>Para crear la ilusión de movimiento (arrastrar una ventana, ver un video o jugar), la computadora no "mueve" objetos reales: borra todo y dibuja una foto nueva decenas de veces por segundo, igual que un cuaderno animado (<em>flipbook</em>).</p>
+            <p>
+                <span class="keyword">FPS (Frames Per Second):</span> Cuántas imágenes completas logra calcular y dibujar tu computadora en un segundo.
+                <br><br>
+                <span class="keyword">Tasa de refresco (Hz):</span> Cuántas veces por segundo el monitor físico barre el Framebuffer para actualizar la luz de la pantalla (comúnmente 60 Hz, 120 Hz o 144 Hz).
+                <br><br>
+                <span class="keyword">Double Buffering (Doble Búfer):</span> Si el programa dibuja directamente sobre la misma memoria que el monitor está leyendo en ese instante, verás parpadeos o imágenes partidas a la mitad (<em>screen tearing</em>). La solución es usar <span class="keyword">dos Framebuffers</span>:
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <span class="keyword">Front Buffer (Frontal):</span> El que el monitor está mostrando ahora mismo al usuario.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <span class="keyword">Back Buffer (Trasero):</span> Un lienzo oculto donde la computadora dibuja con calma el siguiente fotograma completo.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Cuando el dibujo trasero está listo, el sistema simplemente <span class="keyword">intercambia los punteros</span> (<em>Buffer Swap</em>) al instante.
+            </p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: Anatomía de una imagen pura en texto (Formato PPM)</h4>
+            <p>Formatos como JPG o PNG son complejos porque usan algoritmos de compresión matemática para ahorrar espacio en disco. Sin embargo, existe un formato estándar en Linux llamado <span class="keyword">PPM (Portable Pixmap)</span> que guarda los valores RGB en texto plano sin compresión alguna.</p>
+            <p>Si abres un editor de texto simple, pegas exactamente estas líneas y lo guardas como <code>mini.ppm</code>, cualquier visor de imágenes de tu computadora lo abrirá como una imagen real de 3×2 píxeles:</p>
+
+<pre><code>P3
+3 2
+255
+255 0 0     0 255 0     0 0 255
+255 255 0   255 255 255 0 0 0</code></pre>
+            <br>
+            <p><span class="keyword">¿Qué significa cada línea?</span></p>
+            <p>
+                <span class="keyword">Línea 1 (P3):</span> Número mágico que avisa al visor que viene una imagen RGB en texto ASCII.
+                <br><span class="keyword">Línea 2 (3 2):</span> Resolución de la imagen: 3 píxeles de ancho por 2 píxeles de alto.
+                <br><span class="keyword">Línea 3 (255):</span> Valor máximo de intensidad para cada canal de color.
+                <br><span class="keyword">Fila 1 de píxeles:</span> Rojo puro, Verde puro, Azul puro.
+                <br><span class="keyword">Fila 2 de píxeles:</span> Amarillo, Blanco y Negro.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: Renderizando una imagen píxel por píxel con Gambas 3</h4>
+            <p>Para demostrar que renderizar es pura lógica y matemáticas, vamos a escribir un programa de consola en Gambas 3 que no usa ninguna librería gráfica: solo dos bucles <code>For</code> anidados (uno para <code>Y</code> y otro para <code>X</code>) calculando el color de 65,536 píxeles y volcándolos a un archivo <code>.ppm</code>.</p>
+
+<pre><code>' Gambas module file (Aplicación de consola)
+
+Public Sub Main()
+
+    Dim hArchivo As File
+    Dim x As Integer
+    Dim y As Integer
+    Dim r As Integer
+    Dim g As Integer
+    Dim b As Integer
+    Dim ancho As Integer = 256
+    Dim alto As Integer = 256
+    Dim ruta As String
+
+    ruta = User.Home &amp;/ "mi_render.ppm"
+    hArchivo = Open ruta For Create
+
+    ' 1. Escribimos el encabezado del formato PPM
+    Print #hArchivo, "P3"
+    Print #hArchivo, ancho &amp; " " &amp; alto
+    Print #hArchivo, "255"
+
+    ' 2. Barrido del lienzo: fila por fila (Y), columna por columna (X)
+    For y = 0 To alto - 1
+        For x = 0 To ancho - 1
+            ' Calculamos matemáticamente el color según la coordenada
+            r = x       ' Rojo aumenta de izquierda (0) a derecha (255)
+            g = y       ' Verde aumenta de arriba (0) a abajo (255)
+            b = 128     ' Azul constante a mitad de intensidad
+
+            Print #hArchivo, r &amp; " " &amp; g &amp; " " &amp; b
+        Next
+    Next
+
+    Close #hArchivo
+    Print "Renderizado completo. Abre el archivo en: " &amp; ruta
+
+End</code></pre>
+            <br>
+            <p>Al ejecutar este programa en Gambas 3 y abrir <code>mi_render.ppm</code> en tu carpeta personal, verás un degradado suave de 256×256 píxeles. Acabas de construir un renderizador por software (<em>software renderer</em>) desde cero con apenas 25 líneas de código.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: ¿Cuánta memoria pesa realmente tu pantalla en VRAM?</h4>
+            <p>Ahora que sabemos que cada píxel RGBA ocupa <span class="keyword">4 bytes</span> en memoria, podemos calcular con una multiplicación elemental cuánta memoria de video consume un solo fotograma (<em>frame</em>) sin comprimir según la resolución del monitor:</p>
+
+            <table>
+                <tr>
+                    <th>Estándar</th>
+                    <th>Resolución (Ancho × Alto)</th>
+                    <th>Píxeles totales</th>
+                    <th>Peso por Frame (RGBA 32-bit)</th>
+                    <th>Ancho de banda a 60 FPS</th>
+                </tr>
+                <tr>
+                    <td><span class="keyword">VGA Clásico</span></td>
+                    <td>640 × 480</td>
+                    <td>307,200</td>
+                    <td>~1.17 MB</td>
+                    <td>~70.3 MB/s</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">HD (720p)</span></td>
+                    <td>1280 × 720</td>
+                    <td>921,600</td>
+                    <td>~3.52 MB</td>
+                    <td>~210.9 MB/s</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Full HD (1080p)</span></td>
+                    <td>1920 × 1080</td>
+                    <td>2,073,600</td>
+                    <td>~7.91 MB</td>
+                    <td>~474.6 MB/s</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">4K UHD (2160p)</span></td>
+                    <td>3840 × 2160</td>
+                    <td>8,294,400</td>
+                    <td>~31.64 MB</td>
+                    <td>~1.85 GB/s</td>
+                </tr>
+            </table>
+            <br>
+            <p>Por eso las tarjetas gráficas modernas necesitan memorias dedicadas ultrarrápidas (GDDR6 / HBM): mover decenas de megabytes por cada cuadro a 60 o 144 Hz satura rápidamente el bus de datos de una memoria RAM convencional.</p>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Ejercicios propuestos de renderizado por software</h4>
+            <p>
+                <span class="keyword">Ejercicio 1: Bandera tricolor en PPM</span>
+                <br>Modifica el Ejemplo 2 para generar una imagen de <code>300 × 200</code> píxeles dividida en tres franjas verticales del mismo ancho: verde a la izquierda (<code>0, 140, 69</code>), blanco al centro (<code>255, 255, 255</code>) y rojo a la derecha (<code>206, 17, 38</code>), usando condicionales <code>If...Else If</code> sobre la coordenada <code>x</code>.
+                <br><br>
+                <span class="keyword">Ejercicio 2: Tablero de ajedrez procedural</span>
+                <br>Genera una imagen PPM de <code>400 × 400</code> píxeles dividida en una cuadrícula de <code>8 × 8</code> cuadros (cada cuadro de <code>50 × 50</code> píxeles). Usa división entera (<code>(x \ 50) + (y \ 50)</code>) junto con el operador <code>Mod 2</code> para alternar casillas negras y blancas sin escribir 64 condicionales.
+                <br><br>
+                <span class="keyword">Ejercicio 3: Rasterizador de círculo (Ecuación de distancia)</span>
+                <br>Crea un lienzo de <code>300 × 300</code> con fondo azul oscuro. Define un centro <code>(cx = 150, cy = 150)</code> y un radio <code>r = 90</code>. En cada píxel <code>(x, y)</code>, evalúa la ecuación del círculo <code>(x - cx)^2 + (y - cy)^2 &lt;= r^2</code>: si se cumple, pinta el píxel de amarillo brillante; de lo contrario, déjalo con el color de fondo.
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Detrás de cada ventana, botón o gráfico 3D que ves en pantalla hay exactamente la misma mecánica fundamental: una cuadrícula bidimensional de <span class="keyword">píxeles RGB</span> almacenada en un <span class="keyword">Framebuffer</span> lineal y barrida fila por fila mediante coordenadas <code>(x, y)</code> con origen en la esquina superior izquierda.
+            </p>
+            <p>
+                Haber escrito tu propio renderizador por software en Gambas 3 demuestra que las interfaces gráficas no son magia oculta, sino arreglos y bucles trabajando sobre memoria. Con esta base clara, ya estás listo para dar el salto al siguiente capítulo y empezar a construir ventanas y controles visuales reales en Gambas 3.
+            </p>
+        </section>
+
+        <br><br>
+
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo040ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

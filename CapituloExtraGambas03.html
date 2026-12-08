@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Definición y Alcance de Variables</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.virtual{
+    width: 200px;  
+    height: auto; 
+    float: right;
+}
+
+.titulo{
+    width: 950px;  
+    height: auto; 
+    padding: 15px;
+}
+
+.decora{
+    width: 250px;  
+    height: auto; 
+    float: right;
+}
+
+.GNU{
+    width: 950px;  
+    height: auto; 
+}
+</style>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+        
+        <center>
+            <img class="titulo" src="./CapituloExtra03/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-CapExtra03 / Septiembre-25-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>Este módulo explica la correcta declaración de variables en Gambas3, abordando sus reglas de sintaxis y la crucial diferencia entre el alcance local y global.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> ¿Cómo se definen las variables en Gambas?
+                <br><span style="color: yellow;">2.- </span> Variables Locales y sus reglas
+                <br><span style="color: yellow;">3.- </span> Variables Globales (Públicas y Privadas)
+                <br><span style="color: yellow;">4.- </span> Alcance (Scope) y ocultación de variables
+                <br><span style="color: yellow;">5.- </span> Ejemplos prácticos en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Uso de Private y subrutinas internas
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Uso de Public entre módulos
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Locales vs Globales (Ocultación / Shadowing)
+                <br><span style="color: yellow;">6.- </span> Ejercicios propuestos
+                <br><span style="color: yellow;">7.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Definición de variables: Locales</h4>
+            <p>Dependiendo de dónde tenga que ser accesible la variable (es decir, desde dónde el programador vaya a tener la necesidad de leerlas y usarlas), se definen de manera diferente.</p>
+            
+            <p>Si solo necesitamos que una variable sea accesible <span style="color: yellow;">dentro de una función, subrutina o método</span>, se define así:</p>
+            <pre><code>DIM Identificador AS TipoDato [ = Expresión ]</code></pre>
+            
+            <p><span style="color: yellow;">Regla de oro:</span> Todas las variables locales que usemos en una función, subrutina o método, <strong>se tendrán que definir antes de usarlas</strong>, y estrictamente antes de cualquier instrucción operativa del bloque.</p>
+            
+            <p>Ejemplo de un <span style="color: yellow;">mal uso</span> (declarar después de una instrucción):</p>
+<pre><code>Public Sub Saludar()
+    Print "Iniciando proceso..." ' Instrucción ejecutada antes del DIM
+    Dim edad As Integer ' ¡ERROR! La declaración debe ir al principio
+End</code></pre>
+
+            <p>Ejemplo de <span style="color: yellow;">uso correcto</span>:</p>
+<pre><code>Public Sub Saludar()
+    Dim edad As Integer ' Declaración al inicio del bloque
+    Print "Iniciando proceso..."
+End</code></pre>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+            
+        <section>
+            <h4 style="color: yellow;">Variables Globales: Privadas y Públicas</h4>
+            <p>Cuando la información debe viajar fuera de una sola subrutina, utilizamos variables globales. La sintaxis general es:</p>
+<pre><code>[ STATIC ] { PUBLIC | PRIVATE } Identificador AS TipoDato [ = Expresión ]</code></pre>
+            
+            <br>
+            <h4 style="color: yellow;">1) Variables Privadas (PRIVATE)</h4>
+            <p>Si necesitamos que una variable sea accesible para <strong>varias subrutinas</strong> pero que estén obligatoriamente dentro del <span style="color: yellow;">mismo formulario, módulo o clase</span>:</p>
+<pre><code>PRIVATE Identificador AS TipoDato [ = Expresión ]</code></pre>
+
+            <br>
+            <h4 style="color: yellow;">2) Variables Públicas (PUBLIC)</h4>
+            <p>Si necesitamos que una variable sea accesible desde <strong>otros formularios, módulos o clases externas</strong> (por ejemplo, acceder a la variable desde otro archivo .class o .module de nuestro proyecto):</p>
+<pre><code>PUBLIC Identificador AS TipoDato [ = Expresión ]</code></pre>
+        </section>
+
+        <br>
+
+        <section>
+            <h4 style="color: yellow;">Errores comunes de alcance (Scope)</h4>
+            <p>Un error clásico es intentar acceder a una variable que está fuera de nuestro alcance. Por ejemplo, si definimos una variable local dentro de una subrutina e intentamos leerla desde otra:</p>
+<pre><code>Public Sub Escribe()
+    Dim direccion As String = "Av. Principal 123"
+End
+
+Public Sub EscribeNombre()
+    Print direccion ' ¡ERROR! 'direccion' no está definida aquí (era local de Escribe)
+End</code></pre>
+
+            <br>
+            <h4 style="color: yellow;">Ocultación de variables (Shadowing)</h4>
+            <p>Una cosa muy importante a tener en cuenta es que una variable local (<code>DIM</code>) puede ocultar a una variable Pública o Privada que comparta el mismo identificador dentro de esa función:</p>
+<pre><code>Private edad As Integer = 45 ' Variable a nivel de clase/módulo
+
+Public Sub EscribeVariante()
+    Dim edad As Integer = 18 ' Esta variable local oculta a la Private edad
+    Print edad ' Imprimirá 18, ignorando el valor global 45
+End</code></pre>
+        </section>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br>
+
+        <section>
+            <p>Como siempre al final de ver un tema nuevo, debemos de aplicar lo aprendido a un ejemplo practico, ademas debemos de resolver ejercicios constantemente para asegurarnos de seguir aprendiendo.</p>
+            <br>
+
+            <h4 style="color: yellow;">Ejemplo 1: Script usando Private en el módulo principal</h4>
+            <p>En Gambas3, el punto de entrada <code>Main()</code> siempre debe ser <span style="color: yellow;">Public</span> para que el sistema pueda arrancarlo, pero las variables y subrutinas auxiliares del mismo archivo pueden mantenerse como <span style="color: yellow;">Private</span> para proteger los datos de otros módulos:</p>
+<pre><code>' Gambas module file (MMain.module)
+
+Private contadorVisitas As Integer = 0
+Private usuarioActual As String = "Invitado"
+
+Public Sub Main()
+
+    Print "=== SISTEMA CON VARIABLES PRIVATE ==="
+    RegistrarAcceso("Andres")
+    MostrarResumen()
+
+End
+
+Private Sub RegistrarAcceso(nombre As String)
+    usuarioActual = nombre
+    contadorVisitas = contadorVisitas + 1
+End
+
+Private Sub MostrarResumen()
+    Print "Usuario conectado: " & usuarioActual
+    Print "Total de accesos en esta sesion: " & contadorVisitas
+End</code></pre>
+            <p>Tanto <code>RegistrarAcceso</code> como <code>MostrarResumen</code> pueden leer y modificar <span style="color: yellow;">contadorVisitas</span> y <span style="color: yellow;">usuarioActual</span> porque viven dentro del mismo módulo, pero ningún archivo externo podrá alterarlas.</p>
+
+            <br><br>
+            <h4 style="color: yellow;">Ejemplo 2: Script usando Public entre módulos</h4>
+            <p>Cuando un proyecto tiene más de un módulo y necesitamos compartir datos globales (como configuraciones del sistema), declaramos las variables con <span style="color: yellow;">Public</span> en un módulo y las leemos desde el <code>Public Sub Main()</code> de otro anteponiendo el nombre del módulo:</p>
+<pre><code>' Archivo 1: MConfig.module
+Public NombreApp As String = "Sistema Taller v1.0"
+Public MaxIntentos As Byte = 3</code></pre>
+
+<pre><code>' Archivo 2: MMain.module
+Public Sub Main()
+
+    Dim intento As Byte
+
+    Print "Iniciando: " & MConfig.NombreApp
+    Print "Intentos permitidos: " & MConfig.MaxIntentos
+
+    For intento = 1 To MConfig.MaxIntentos
+        Print "Intento numero: " & intento
+    Next
+
+End</code></pre>
+            <p>Al ser <span style="color: yellow;">Public</span>, cualquier otro módulo o formulario puede consultar <code>MConfig.NombreApp</code> sin necesidad de volver a declararla.</p>
+
+            <br><br>
+            <h4 style="color: yellow;">Ejemplo 3: Locales vs Globales (Ocultación / Shadowing en práctica)</h4>
+            <p>Este script demuestra qué ocurre en memoria cuando una variable local (<span style="color: yellow;">Dim</span>) lleva exactamente el mismo nombre que una variable global (<span style="color: yellow;">Private</span>), y comprueba que la variable global nunca pierde su valor original:</p>
+<pre><code>' Gambas module file
+
+Private puntaje As Integer = 100
+
+Public Sub Main()
+
+    Print "1. Puntaje global al inicio: " & puntaje
+    ProbarOcultacion()
+    Print "3. Puntaje global al regresar a Main: " & puntaje
+
+End
+
+Private Sub ProbarOcultacion()
+    Dim puntaje As Integer = 25 ' Variable local: oculta a la global solo aqui
+
+    Print "2. Puntaje LOCAL dentro de ProbarOcultacion: " & puntaje
+    puntaje = puntaje + 10 ' Solo modifica la local (pasa a 35 y luego se destruye)
+End</code></pre>
+            <p><span style="color: yellow;">Salida esperada en consola:</span> Primero imprime <code>100</code>, dentro de la subrutina imprime <code>25</code> (por el shadowing) y al volver a <code>Main()</code> vuelve a imprimir <code>100</code>, demostrando que la variable local murió al terminar la subrutina sin tocar la global.</p>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Diagnóstico de errores de alcance (Scope)</h4>
+            <p>Analiza los siguientes fragmentos de código en Gambas 3 e identifica por qué fallan al compilar o ejecutarse, y cómo los corregirías:</p>
+            <p>
+                <span style="color: yellow;">a)</span> Se imprime un mensaje con <code>Print "Hola"</code> y en la línea siguiente se escribe <code>Dim numero As Integer</code> dentro de <code>Main()</code>.<br>
+                <span style="color: yellow;">b)</span> Se declara <code>Dim total As Float = 50.5</code> dentro de <code>Sub Calcular()</code> y luego se intenta imprimir <code>total</code> desde <code>Sub ImprimirTicket()</code>.<br>
+                <span style="color: yellow;">c)</span> Se declara <code>Private version As String = "2.0"</code> en <code>MDatos.module</code> y se intenta leer desde <code>MMain.module</code> usando <code>MDatos.version</code>.
+            </p>
+
+            <br>
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Prueba de escritorio: Predice la salida (Shadowing)</h4>
+            <p>Sin ejecutar el programa todavía, realiza una prueba de escritorio mental y anota exactamente qué imprimirá en pantalla el siguiente código. Después compílalo en Gambas 3 para comprobar tu respuesta:</p>
+<pre><code>Private x As Integer = 10
+
+Public Sub Main()
+    Print x
+    CambiarLocal()
+    Print x
+    CambiarGlobal()
+    Print x
+End
+
+Private Sub CambiarLocal()
+    Dim x As Integer = 99
+    Print x
+End
+
+Private Sub CambiarGlobal()
+    x = 50
+    Print x
+End</code></pre>
+
+            <br>
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Práctica en Gambas 3: Simulador de cuenta bancaria</h4>
+            <p>Crea un módulo en Gambas 3 que declare una variable <span style="color: yellow;">Private saldo As Float = 1000.0</span>. Programa tres subrutinas privadas: <span style="color: yellow;">Depositar(monto As Float)</span>, <span style="color: yellow;">Retirar(monto As Float)</span> (validando con un <code>If</code> que haya saldo suficiente) y <span style="color: yellow;">ConsultarSaldo()</span>. Usa variables locales <span style="color: yellow;">Dim</span> dentro de <code>Public Sub Main()</code> para pedirle las cantidades al usuario con <code>Input</code> y probar los movimientos.</p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>Definir el alcance correcto de una variable es tan importante como asignarle el tipo de dato correcto. Utilizar <code>DIM</code> asegura que nuestra memoria se limpie una vez finalizada la subrutina, aislando los datos. Por el contrario, abusar de <code>PUBLIC</code> puede crear un código desordenado donde cualquier parte del programa modifique datos que no le corresponden, causando fallos difíciles de rastrear. Estructurar bien el alcance es la clave del desarrollo modular en Gambas.</p>
+        </section>
+
+        <br>
+        <div class="next-chapter">
+            <a href="./CapituloExtraGambas04.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

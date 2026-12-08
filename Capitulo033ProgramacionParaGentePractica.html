@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Arreglos en Gambas.</title>
+    
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+
+        .titulo {
+            width: 750px;  
+        }
+    </style>
+</head>
+<body>
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+        
+        <center>
+            <img class="titulo" src="./Capitulo033/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap033 / Septiembre-26-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+        
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>En este capítulo aprenderemos sobre los arreglos (o matrices) en Gambas, estructuras fundamentales para almacenar listas o colecciones de datos del mismo tipo bajo un solo nombre. En Gambas, los arreglos son dinámicos por defecto.</p>
+            <p>
+                <span class="keyword">1.- </span> Declaración e Inicialización
+                <br><span class="keyword">2.- </span> Acceso y Operaciones Dinámicas
+                <br><span class="keyword">3.- </span> Recorrer un Arreglo (For y For Each)
+                <br><span class="keyword">4.- </span> Arreglos Multidimensionales
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Declaración e Inicialización</h4>
+            <p>Para usar un arreglo, primero debes declararlo indicando qué tipo de datos contendrá, seguido de corchetes <code>[]</code>. Al ser objetos, se crean en memoria con la palabra clave <span class="keyword">New</span>.</p>
+            
+<pre><code>' Arreglo vacío de enteros
+Dim numeros As New Integer[]
+
+' Arreglo con valores iniciales
+Dim frutas As String[] = ["Manzana", "Pera", "Plátano"]
+
+' Arreglo con tamaño predefinido (5 elementos)
+Dim calificaciones As New Float[5]</code></pre>
+        </section>
+        
+        <br><br>
+
+        <section>
+            <h4>2. Acceso y Operaciones Dinámicas</h4>
+            <p>Los arreglos en Gambas comienzan a contar desde el índice <strong>0</strong>. Un arreglo de 5 elementos utiliza las posiciones del 0 al 4. Acceder a un índice fuera de este rango genera un error <em>"Out of bounds"</em>.</p>
+            
+<pre><code>Dim colores As String[] = ["Rojo", "Verde", "Azul"]
+colores[1] = "Amarillo" ' Cambia "Verde" por "Amarillo"</code></pre>
+
+            <br>
+            <p><span style="color: yellow;">Métodos y propiedades dinámicas más útiles:</span></p>
+            <p>
+                <span class="keyword">- .Add(valor):</span> Añade un elemento al final.<br>
+                <span class="keyword">- .Insert([valor], índice):</span> Inserta elementos en una posición específica.<br>
+                <span class="keyword">- .Count:</span> Devuelve la cantidad total de elementos.<br>
+                <span class="keyword">- .Max:</span> Devuelve el índice más alto (<code>.Count - 1</code>).<br>
+                <span class="keyword">- .Remove(índice, cantidad):</span> Elimina elementos a partir de una posición.<br>
+                <span class="keyword">- .Clear():</span> Vacía el arreglo por completo.
+            </p>
+        </section>
+        
+        <br><br>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>3. Recorrer un Arreglo (For y For Each)</h4>
+            <p>Para leer o procesar todos los datos de un arreglo, lo más común es utilizar bucles. Aquí tienes las dos formas principales de hacerlo:</p>
+            
+            <p><strong>Con Bucle For Each (Recomendado):</strong></p>
+<pre><code>Public Sub Main()
+  Dim frutas As String[] = ["Manzana", "Pera", "Uva"]
+  Dim frutaActual As String
+  
+  For Each frutaActual In frutas
+    Print frutaActual
+  Next
+End</code></pre>
+
+            <br>
+            <p><strong>Con Bucle For tradicional (Usando .Max):</strong></p>
+<pre><code>Public Sub Main()
+  Dim frutas As String[] = ["Manzana", "Pera", "Uva"]
+  Dim i As Integer
+  
+  For i = 0 To frutas.Max
+    Print "Posición " &amp; i &amp; ": " &amp; frutas[i]
+  Next
+End</code></pre>
+        </section>
+        
+        <br><br>
+
+        <section>
+            <h4>4. Arreglos Multidimensionales</h4>
+            <p>Si necesitas crear matrices más complejas, como una tabla de filas y columnas, puedes usar arreglos multidimensionales separando las dimensiones por comas.</p>
+            
+<pre><code>Public Sub Main()
+  ' Crea una matriz de 3 filas y 4 columnas
+  Dim tabla As New Integer[3, 4]
+  
+  ' Asignar un valor a la fila 0, columna 2
+  tabla[0, 2] = 15
+  
+  Print "El valor es: "; tabla[0, 2]
+End</code></pre>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>Los <span class="keyword">Arreglos</span> son indispensables cuando necesitas manejar grandes cantidades de información relacionada sin tener que declarar cientos de variables individuales. Al ser dinámicos en Gambas, te otorgan una enorme flexibilidad para adaptar tu programa al volumen de datos en tiempo real, facilitando operaciones como búsquedas, ordenamientos y filtrados.</p>
+            
+            <p><em>Para más información, consulta la documentación oficial de Gambas sobre Arrays y colecciones de datos.</em></p>
+        </section>
+        
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo034ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Consejos para diseñar un algoritmo..</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+    .titulo{
+        width: 800px;
+        height: auto;
+        padding: 15px;
+    }
+
+    .llevarregistro{
+        width: 230px;  
+        height: auto; 
+        float: right;
+        padding: 15px;
+    }
+
+    .cocadepiña{
+        width: 200px;  
+        height: auto; 
+        float: right;
+        padding: 15px;
+    }
+
+    .receta{
+        width: 300px;  
+        height: auto; 
+        float: right;
+    }
+
+    .Lenguaje{
+        width: 250px;  
+        height: auto; 
+        float: right;
+        padding: 5px;
+    }
+
+    .sandwich{
+        width: 250px;  
+        height: auto; 
+        float: right;
+        padding: 5px;
+    }
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo003/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap003 / Agosto-18-26</h5>
+        </center>
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>    
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>Este capítulo aborda la metodología para resolver problemas antes de escribir código, detallando las etapas indispensables desde el análisis y diseño del algoritmo hasta la depuración, mantenimiento y documentación del software.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> Análisis del problema
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Comprensión del problema y delimitación de daños
+                <br><span style="color: yellow;">2.- </span> Diseño del algoritmo
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Pseudocódigo (Entradas, Procesos y Salidas)
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Diagrama de Flujo
+                <br><span style="color: yellow;">3.- </span> Codificación e Implementación
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Sintaxis y codificación en GAMBAS
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ejecución (Compilación vs Interpretación)
+                <br><span style="color: yellow;">4.- </span> Pruebas y Ciclo de Vida
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Verificación y depuración (Debugging)
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Mantenimiento y optimización
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Documentación interna y comentarios
+                <br><span style="color: yellow;">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>    
+
+        <section>
+            <img class="llevarregistro" src="./Capitulo003/llevarregistro.png" alt="">
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>Ya csonocimos que es un algoritmo, ahora lo que seguiria seria poder diseñarlo y
+            poder solucionar problemas con esto. Como todo en la vida si 
+            <span style="color: yellow;">llevas un registro</span> eres mas ordenado y evitas errores. 
+            Ya sea en forma de <span style="color: yellow;">checklist</span> o en <span style="color: yellow;">bitacoras de obra</span>.  
+            Lo que queremos lograr, es pensar de forma mas metodica, ya que esto nos petmite acercarnos mas al pensamiento de una computadora.</p>
+        </section>
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>   
+
+        <section>
+            <h4 style="color: yellow;">Resolución de un problema</h4>
+            <p><span style="color: yellow;">Proceso de análisis de un problema:</span> Antes de contruir una maquina ya sea mecanica o electrica, o en este caso un simple codigo, lo primero que debes saber es que problema esta trata de solucionar. 
+            No podemos hablar de como escribir un algoritmos sin antes saber solucionar un problema. El proceso que debes de seguir es el siguiente:
+            <br><br>
+            <span style="color: yellow;">El problema</span> es examinado y se trata de entender lo mejor posible, para identificar cuales son los "daños".
+            <br><span style="color: yellow;">Diseño del algoritmo (método de solución):</span> Como lo vas a imaginar en borrador..  
+            <br><strong>Pseudocódigo:</strong> Representación en nuestras propias palabras de los pasos lógicos de la solución (Entradas, Procesos, Salidas).
+            <br><strong>Diagrama de Flujo:</strong> Representación gráfica de los pasos de la solución.
+            <br><span style="color: yellow;">Codificación (implementación):</span> Escribir el codigo, siguiendo las pautas de la sitaxis del Lenguaje que vayas a usar, en este caso por el curso GAMBAS.
+            <br><span style="color: yellow;">Ejecución:</span> Como dice el porpio nombre del punto, ejecutarlo. Compilar/Interpreta.
+            <br><span style="color: yellow;">Verificación y depuración:</span> Debugging (Depuración), solucionar las fallas (o pedirle ayuda a una IA si eres flojo)
+            <br><span style="color: yellow;">Mantenimiento:</span> Ya funciona, ¿puede mejorar?, ¿asi lo dejo?.
+            <br><span style="color: yellow;">Documentación:</span> Documentación interna "Comentarios" en el codigo.
+            </p>
+        </section>
+
+        <br>
+
+        <section>
+            <h4 style="color: yellow;">La forma correcta de diseñar un algoritmo</h4>
+            <p> La forma incorrecta de escribir un algoritmo es lanzar algunas ideas al papel y luego intentar arreglarlas más tarde, como hacen muchos programadores novatos que se lanzan a codificar sin un plan. 
+            <br>Esto lleva a innumerables horas tratando de arreglar un <em style="color: yellow;">"código enmarañado".</em> </p>
+            <center><img src="./Capitulo003/5c8C-gXDEeek3w6ssG7oNg_14c30e5d4001b16dc1ff80de428ba04d_01_steps_new.png" alt=""></center>
+            <p> En su lugar, debe idear un algoritmo de forma disciplinada, como se muestra en la figura. 
+             <em style="color: yellow;"> "Traducir a código"</em> solo llega después de tener un algoritmo que haya probado a mano, lo que le da la seguridad de que su plan es sólido.
+              Si planifica lo suficientemente bien y lo traduce correctamente, su código funcionará a la primera. Si no, tendrá un plan sólido para guiar la depuración. </p>
+        </section>
+
+        <br>
+        
+        <section>
+            <h4 style="color: yellow;">Caracteristicas de un buen algoritmo:</h4>
+            <p>Aunque parezcan cosas simplonas, es improtante tenerlas bien encuenta.
+            <br><span style="color: yellow;"><strong>1.-</strong> <em>Bloques definidos:</em></span> 
+            Para evitar problemas en el flujo, debes tener los puntos de partida y finales, bien definidos. 
+            <br>Que sin necesidad de indagar mucho en el codigo, puedas saber cuando inicia y termina cada proceso.
+            <br>
+            <br><span style="color: yellow;"><strong>2.-</strong> <em>Debe ser general:</em></span>
+            Es decir, soportar la mayoría de las variantes que se puedan presentar en la definición del problema.
+            <br>
+            <br><span style="color: yellow;"><strong>3.-</strong> <em>Minimalismo:</em></span>
+            Sin querer sonar dramatico, la regla de oro de la programacion es la administracion de recursos. 
+            Aunque suene como un cliche menos es mas, si puedes hacer el mismo programa en menos lineas de codigo, es mejor.
+            </p>
+        </section>
+        
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">EXTRA:</h4>  
+            <p><span style="color: yellow;">La importancia de la practica:</span> Algo muy comun en la programacion es memorizar terminos pero no entenderlos realmenete, 
+            es decir si le preguntas a alguien que es un algortimo probablemente concoera el termino,
+             y hasta te dira que es como una receta. Pero si le pides que haga uno es probable que le cueste trabajo, y esto nos pasa a todos. </p>
+            <p>A lo que quiero llegar con esto es que un tema puede ser facil de aprender, pero dificil de aplicar.
+            <br> Para evitar esto, es importante hacer ejercicios y proyectos, al final la unica forma de aprender a programar es programando. </p>
+            <p>Busco en internet ejercicios y construye proyectos, no te limites solo a los cursos y los libros. La programacion es tanto teorica y practica, no descuides ninguna de estas dos.</p>
+        </section>
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>
+                Construir software de calidad no empieza frente al editor de código, sino entendiendo con total claridad el problema que se busca resolver. Lanzarse a teclear sin un plan previo solo produce código enmarañado, parches innecesarios y horas perdidas de depuración. La verdadera disciplina del programador radica en plasmar primero la lógica en papel mediante pseudocódigo o diagramas de flujo, validando a mano que cada bloque, entrada y salida funcione de forma coherente y minimalista antes de traducirla a cualquier lenguaje como Gambas.
+            </p>
+            <p>
+                La sintaxis y los conceptos teóricos se olvidan fácilmente si no se ponen a prueba en proyectos reales. Llevar un registro metódico de tus algoritmos y practicar constantemente con problemas prácticos es lo que transforma la teoría en intuición lógica, garantizando soluciones robustas, fáciles de mantener y eficientes desde la primera línea.
+            </p>
+        </section>
+
+        <br>
+        <div class="next-chapter">
+            <a href="./Capitulo004ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

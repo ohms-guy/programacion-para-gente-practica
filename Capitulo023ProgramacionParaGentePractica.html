@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Bucle For... Next en Gambas.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img src="./Capitulo023/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap023 / Septiembre-09-26</h5>
+        </center>
+
+        <br><br><br>
+        <p><em>
+            <span style="color: yellow;">¿Que es y como funciona el ciclo FOR-NEXT?</span>
+            Si tienes PSeInt en español veras este bucle llamado como <span style="color: yellow;">"Para"</span>, o tambien es muy comun llamarlo <span style="color: yellow;">Hasta.... Siguiente.</span>
+            Nos sirve para repetir un segmento del codigo (es un bucle) de forma exacta: si sabes que necesitas imprimir 10 facturas, enviar 5 correos o registrar 100 usuarios, le dices al programa que empiece en 1 y termine en el número que necesitas.
+        </em></p>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Como sabemos, las herramientas del control de flujo son súper útiles: nos permiten automatizar tareas repetitivas en forma de bucles. Dentro del entorno de Gambas, una de las estructuras más usadas es <span class="keyword">For... Next</span>, la cual es especialmente útil para recorrer rangos numéricos y ejecutar código un número exacto de veces.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción al Control de Flujo Iterativo
+                <br><span class="keyword">2.- </span> Estructura Básica: Iteración Simple
+                <br><span class="keyword">3.- </span> Controlando el Salto: Uso de "Step"
+                <br><span class="keyword">4.- </span> Variables Acumuladoras
+                <br><span class="keyword">5.- </span> Generación Dinámica y Ciclos Anidados
+                <br><span class="keyword">6.- </span> Ejercicios propuestos
+                <br><span class="keyword">7.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Introducción al Control de Flujo Iterativo</h4>
+            <p>En el desarrollo de aplicaciones por línea de comandos y en la transición de la lógica de pseudocódigo a la programación estructurada, las herramientas de control de flujo son el motor que permite automatizar tareas repetitivas. Cuando se diseñan módulos para una aplicación de escritorio o scripts que procesan datos, es muy común encontrarse con la necesidad de ejecutar un mismo bloque de instrucciones múltiples veces.</p>
+            
+            <p>En lugar de escribir la misma línea de código repetidamente, los lenguajes de programación implementan bucles o ciclos. Dentro del entorno de Gambas, la estructura <span class="keyword">For...Next</span> es una de las más utilizadas y precisas. A diferencia de otros bucles, el ciclo <span class="keyword">For</span> está diseñado específicamente para situaciones donde se conoce de antemano el número exacto de iteraciones que se deben realizar. Este control se logra mediante una variable contador, un valor de inicio, un límite (condición de parada) y un incremento o decremento (paso).</p>
+            <p>Comprender a fondo cómo opera el ciclo <span class="keyword">For...Next</span> es esencial para optimizar algoritmos, procesar secuencias numéricas y gestionar estructuras de datos. A continuación, analizaremos el funcionamiento progresivo de esta estructura utilizando módulos en Gambas.</p>
+            
+            <br>
+
+            <p><span style="color: yellow;">Comparandolo con otros bucles:</span> Esta introduccion es muy teorica, veamos de forma visual como funciona for-next y que lo diferencia de los otros bucles. Como sabras, este tipo de bucle es una estructura de control que repite un bloque de código un número exacto y predeterminado de veces que nosotros escribimos previamente.</p>
+            <center><img src="./Capitulo023/Comparacion.png" alt=""></center>
+       
+            <p>Normalmente los bucles se ejecutan hasta que una condicion externa se cumpla (por ejemplo, si el salmon esta crudo que siga el bucle, hasta que ya sea comestible y se apague el bucle). Aqui el bucle da exactamente las vueltas limitadas que escribimos con un numero.</p>
+
+            <table>
+                <tr>
+                    <th>Tipo de Bucle</th>
+                    <th>¿Cuándo se usa?</th>
+                    <th>Condición de parada</th>
+                    <th>Analogía física</th>
+                </tr>
+                <tr>
+                    <td><strong>For...Next</strong></td>
+                    <td>Cuando sabes <strong>exactamente cuántas veces</strong> se va a ejecutar antes de empezar.</td>
+                    <td>Un contador numérico alcanza su límite fijado (<code>1 To 10</code>).</td>
+                    <td>Un reloj temporizador de cuerda fijado a 10 minutos.</td>
+                </tr>
+                <tr>
+                    <td><strong>While...Wend</strong></td>
+                    <td>Cuando <strong>no sabes</strong> cuántas veces se repetirá; depende de una condición externa.</td>
+                    <td>Una expresión booleana deja de ser verdadera. Evalúa <strong>antes</strong> de entrar.</td>
+                    <td>"Mientras la temperatura sea menor a 200 °C, mantén encendida la resistencia".</td>
+                </tr>
+                <tr>
+                    <td><strong>Repeat...Until / Do...Loop</strong></td>
+                    <td>Cuando necesitas que el código se ejecute <strong>al menos una vez</strong> antes de verificar.</td>
+                    <td>Evalúa la condición <strong>al final</strong> del bloque de instrucciones.</td>
+                    <td>"Lee el sensor; si el valor es erróneo, repite la lectura".</td>
+                </tr>
+            </table>
+        </section>
+
+        <br><br>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>2. Estructura Básica: Iteración Simple</h4>
+            <p>El uso más elemental del ciclo <span class="keyword">For</span> consiste en incrementar una variable de uno en uno hasta alcanzar un límite definido. En un módulo de Gambas (como <em>MMain.module</em>), esta sintaxis se implementa definiendo la variable y estableciendo el rango con la palabra clave <span class="keyword">To</span>:</p>
+            
+<pre><code>Public Sub Main()
+  ' 1. Un simple For
+  Dim iteracion As Byte
+  
+  For iteracion = 1 To 10
+    Print "iteracion vale: " &amp; iteracion
+  Next
+  
+  Print "El valor final de iteracion es: " &amp; iteracion
+End</code></pre>
+
+            <p>Al ejecutar y compilar este código, el programa iterará mostrando en la consola de salida los números del 1 al 10 de forma estrictamente secuencial. Es fundamental analizar el comportamiento de la variable contador en la memoria al finalizar el ciclo: el valor final de la variable <em>iteracion</em> fuera del bucle será 11. Esto ocurre porque el bucle incrementa la variable una vez más después de imprimir el 10, evalúa que 11 supera el límite (<span class="keyword">To 10</span>) y, por lo tanto, rompe el ciclo y continúa con el resto del programa.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Controlando la Magnitud del Salto: Uso de "Step"</h4>
+            <p>Por defecto, si no se especifica lo contrario, el ciclo <span class="keyword">For</span> avanza sumando uno a la variable contador. Sin embargo, la flexibilidad de esta estructura permite modificar la magnitud del salto utilizando la instrucción <span class="keyword">Step</span>.</p>
+            
+            <p><strong>Incrementos personalizados:</strong> Si la lógica del algoritmo requiere evaluar solo ciertos valores, podemos definir un paso positivo mayor a uno:</p>
+            
+<pre><code>' 2. Un simple For con Steps
+Dim iteracion As Byte
+
+For iteracion = 1 To 10 Step 3
+  Print "iteracion vale: " &amp; iteracion
+Next
+
+Print "El valor final de iteracion es: " &amp; iteracion</code></pre>
+
+            <p>En este escenario, el contador no evalúa todos los números. La consola mostrará únicamente los valores 1, 4, 7 y 10. Al sumar 3 al último valor, el ciclo se rompe, dejando la variable con un valor final de 13 una vez concluido el bloque.</p>
+
+            <p><strong>Decrementos (Steps negativos):</strong> En áreas como el diseño de sistemas de control o conteos regresivos, es necesario iterar hacia atrás. Para lograrlo, el <span class="keyword">Step</span> debe ser un número negativo y el valor inicial debe ser lógicamente mayor al límite:</p>
+
+<pre><code>' 3. Un simple For con Steps negativos
+Dim iteracion As Byte
+
+For iteracion = 10 To 1 Step -2
+  Print "iteracion vale: " &amp; iteracion
+Next
+
+Print "El valor final de iteracion es: " &amp; iteracion</code></pre>
+
+            <p>La terminal mostrará un descenso con los valores 10, 8, 6, 4 y 2. El bucle se detiene cuando la variable alcanza el 0, siendo este su valor final.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Uso Práctico: Variables Acumuladoras</h4>
+            <p>Más allá de imprimir conteos, el ciclo <span class="keyword">For</span> es el mecanismo estándar para alimentar variables acumuladoras, algo vital al calcular sumatorias o integrar datos numéricos en un programa. En el siguiente ejemplo, una variable auxiliar llamada <em>adivina</em> acumula progresivamente la suma de las iteraciones (usamos <code>Integer</code> porque un <code>Byte</code> solo almacena hasta 255):</p>
+
+<pre><code>' 4. ¿Cuanto vale adivina?
+Dim iteracion As Byte
+Dim adivina As Integer
+
+For iteracion = 1 To 100 Step 10
+  adivina = adivina + iteracion
+Next
+
+Print "El valor final de adivina es: " &amp; adivina</code></pre>
+
+            <p>Al avanzar la <em>iteracion</em> de 10 en 10 comenzando desde el 1 (1, 11, 21, 31, 41, 51, 61, 71, 81 y 91), los valores generados se van sumando continuamente a la variable <em>adivina</em>. Este proceso lógico da como resultado un valor final acumulado de <span class="keyword">460</span> al concluir la ejecución.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>5. Interacción Dinámica: Generación de Tablas</h4>
+            <p>Para que un programa por línea de comandos sea verdaderamente útil, debe interactuar con el usuario. Podemos integrar el ciclo <span class="keyword">For</span> con peticiones de entrada mediante la instrucción <span class="keyword">Input</span>. Un ejemplo clásico para practicar esta integración es la construcción de un generador de tablas de multiplicar:</p>
+
+<pre><code>' 5. Tabla de multiplicar
+Dim iteracion As Byte
+Dim tabla As Integer
+
+Print "¿Qué tabla desea imprimir?"
+Input tabla
+
+For iteracion = 1 To 10 Step 1
+  Print tabla &amp; "x" &amp; iteracion &amp; "=" &amp; (tabla * iteracion)
+Next</code></pre>
+
+            <p>El bucle captura el número deseado por el usuario. Si se ingresa el número 6 en la terminal, el bucle procesará matemáticamente las multiplicaciones secuenciales desde 6x1=6 hasta 6x10=60, imprimiendo el resultado exacto en cada vuelta del ciclo.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>6. Ciclos Anidados: Iteración Multidimensional</h4>
+            <p>A medida que los requerimientos de la aplicación crecen, la lógica se vuelve multidimensional. La anidación de ciclos (colocar un bloque <span class="keyword">For...Next</span> completo dentro de otro) permite recorrer matrices y generar combinaciones complejas. El siguiente bloque demuestra cómo imprimir todas las tablas de multiplicar del 1 al 10 secuencialmente combinando dos variables independientes:</p>
+
+<pre><code>' 6. Tablas de multiplicar del 1 al 10
+Dim iteracion1, iteracion2 As Byte
+
+For iteracion1 = 1 To 10 Step 1
+  For iteracion2 = 1 To 10 Step 1
+    Print iteracion1 &amp; "x" &amp; iteracion2 &amp; "=" &amp; (iteracion1 * iteracion2)
+  Next
+  Print "\n"
+Next</code></pre>
+
+            <p>En esta estructura, el bucle exterior (<em>iteracion1</em>) define la tabla principal actual. Por cada número que avanza el bucle exterior, el bucle interior (<em>iteracion2</em>) debe completarse en su totalidad (calculando del 1 al 10 para esa tabla en específico) antes de ejecutar el salto de línea (\n) y permitir que el ciclo exterior pase al siguiente valor. Así, la consola registrará de forma exhaustiva todas las operaciones posibles, finalizando con la impresión de 10x10=100.</p>
+        </section>
+
+        <!-- ================= MARCADOR EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br>
+
+        <section>
+            <p>En el mejor de los casos para este punto ya podrias resolver el siguiente ejercicio a la primera.</p>
+            <br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicio: Secuencias numericas.</h4>
+            <p>Tomando como referencia la salida que se muestra (referente a secuencias numéricas de 5 términos),
+            <br> realice el programa correspondiente:</p>
+            <p><em><span style="color: yellow;">Pista:</span> le sumas +b en cada iteracion.</em></p>
+
+<pre><code>Ingrese el valor de a positivo
+3
+Ingrese el valor de b positivo
+5
+3
+8
+13
+18
+23</code></pre>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>Dominar la estructura <span class="keyword">For... Next</span> marca un antes y un después en la forma en que resolvemos problemas estructurados. Ya sea para aplicar un filtro matemático a un arreglo de datos de sensores, procesar matrices bidimensionales con ciclos anidados, o simplemente repetir una alerta en un panel de control, el ciclo <span class="keyword">For</span> te garantiza precisión absoluta sobre el número de iteraciones y los pasos ejecutados.</p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo024ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>PSeInt: ¿Como escribir codigo?</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.decora{
+    width: 250px;  
+    height: auto; 
+    float: right;
+    padding: 15px;
+}
+
+.titulo{
+    width: 600px;
+    height: auto;
+    padding: 15px;
+}
+
+.miyagi{
+    width: 650px;
+    height: auto;
+}
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo006/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap006 / Septiembre-04-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>En este tercer capítulo cerramos la mini-serie de PSeInt aprendiendo a ensamblar instrucciones directamente en pseudocódigo y estructurar nuestro primer programa ejecutable.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> Introducción
+                <br><span style="color: yellow;">2.- </span> Pseudocódigo
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> La estructura base
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Instrucciones y Comandos básicos (Escribir, Leer, Asignar)
+                <br><span style="color: yellow;">3.- </span> Programa sencillo escrito en Pseudocódigo
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Calcular el área de un cuadrado / rectángulo
+                <br><span style="color: yellow;">4.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <br>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>Este es el tercer capitulo de esta "mini serie" para aprender PSeInt, ya vimos las nociones basicas, como hacer diagramas de flujo y en este ultimo veremos como "escribir codigo" en este programa.
+            Tecnicamente aun no estamos programando como tal por que no estamos usando ningun lenguaje, vamos a utilizar este programa ya que no nos pide saber una sintaxis complicada, asi podemos enfocarnos en poner en practica lo que hemos aprendido.
+            </p>
+
+            <br>
+            <center><img class="marco-morado miyagi" src="./Capitulo006/miyagi.jpg" alt=""></center>
+
+            <br>
+
+            <p>
+                Existe una diferencia real entre cuando programamos para resolver ejercicios (ya sea de un examen o plataformas como Codeforces) y cuando escribimos un programa real. En un examen solo te importa sacar la calificación o que pase los casos de prueba rápido, aunque el código quede hecho un desastre; en cambio, cuando construyes software de verdad necesitas que tu algoritmo sea limpio, claro, fácil de mantener y bien estructurado desde el principio. Así como en <em>Karate Kid</em> tocaba encerar y pulir antes de pelear, escribir en PSeInt es el entrenamiento que moldea tu disciplina lógica antes de tocar un lenguaje profesional.
+            </p>
+        </section>
+ 
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Pseudocódigo:</h4>
+            <p>En el capitulo 004 titulado "Estiramientos antes de programar", vimos cada comando basico de pseint pero de forma superficial, 
+            como sabemos el pseudocodigo es literalmente un puente entre el lenguaje humano y el "lenguaje computacional", asi que antes de escribir estructuras en un lenguaje de programacion, podemos escribirlas en lenguaje humano para que sea mas facil.</p>
+            <br>
+
+            <p>
+                <span style="color: yellow;">La estructura base:</span>
+                <br>Todo algoritmo necesita un punto de partida y una línea de meta. En PSeInt, la estructura más básica (el cascarón de tu programa) se ve así:
+            </p>
+            <pre><code>
+                Algoritmo MiPrimerCodigo
+                    // Aquí va ir todo tu codigo.
+                FinAlgoritmo
+            </code></pre>
+            <br>
+            <p style="color: black;"><strong>NOTA:</strong> <em>(Todo lo que pongas después de // es un comentario.
+            <br> El programa lo ignorará, pero a ti te sirve para dejar notas.)</em></p>
+
+            <br>
+
+            <p>
+                <span style="color: yellow;">Instrucciones/Comandos basicos:</span>
+                <br>En el capitulo anterior de diagramas de flujo vimos las Instrucciones basicas, es decir <em style="color: yellow;">Entrada, Proceso y Salida.</em>
+                <br>En pseudocodigo o mejor dicho en PSeInt, esto se traduce a tres comandos principales:
+                <br><br>
+                <span style="color: yellow;"><strong>1.-</strong> Escribir <em>(Salida):</em></span>
+                <br>Sirve para que el programa te hable. Todo lo que vaya entre comillas aparecerá en la pantalla.
+            </p>
+
+            <pre><code>
+            Escribir "Hola, mundo. Este es mi primer código."
+            </code></pre>
+                
+            <br>
+
+            <p>
+                <span style="color: yellow;"><strong>2.-</strong> Leer <em>(Entrada):</em></span>
+                <br>Sirve para escuchar al usuario. Lo que el usuario teclee se guardará en una variable (una cajita en la memoria).
+            </p>
+
+            <pre><code>
+             Leer edad
+            </code></pre>
+
+            <br>
+
+            <p>
+                <span style="color: yellow;"><strong>3.-</strong> Asignar <em>(Proceso):</em> </span>
+                En matemáticas usamos el signo de igual =, pero en PSeInt (y en el pseudocódigo en general) solemos usar una flechita <span style="color: yellow;">(&lt;-)</span>, pero esto solo es en PSeInt, cuando empezemos a programar con GAMBAS te daras cuenta que usamos <span style="color: yellow;">(=)</span>
+            </p>
+            <pre><code>
+            resultado &lt;- 5 + 5
+            </code></pre>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Programa sencillo escrito en Pseudocódigo:</h4>
+            <p>Para este punto ya entendemos perfectamente el pseudocodigo, y ademas en el capitulo 003 aprendimos como diseñar algoritmos. Con esta informacion ya estamos listos para lanzarnos a escribir un programa sencillo en PSeInt.
+            <br><br>
+            <span style="color: yellow;">Programa para calcular el area de un rectangulo:</span>
+            <br>Si nos imaginamos un diagrama de flujo, pediríamos la base, luego la altura, multiplicaríamos y mostraríamos el resultado. En código de PSeInt, se ve exactamente igual de lógico:
+            </p>
+            
+            <pre><code>
+        Algoritmo CalcularArea
+            // 1. Declaramos qué variables vamos a usar (como vimos en conceptos fundamentales)
+            Definir base, altura, area Como Real
+            
+            // 2. Entradas
+            Escribir "Ingresa la medida de la base:"
+            Leer base
+            
+            Escribir "Ingresa la medida de la altura:"
+            Leer altura
+            
+            // 3. Proceso
+            area &lt;- base * altura
+            
+            // 4. Salida
+            Escribir "El área del rectángulo es: ", area
+            
+        FinAlgoritmo
+            </code></pre>
+
+            <p>Te invito a abrir PSeInt y pegar este programa; dependiendo de qué perfil de sintaxis tengas configurado (flexible o estricto, como los puntos y coma al final de cada línea), ajústalo para que compile y corra sin errores en tu computadora.</p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>PSeInt es solo el andamio, es solo un huesito del cuerpo, tambien debes dominar: Escribir, Leer y asignar variables te da la lógica para no empezar de cero. El siguiente paso es llevar esta estructura a código real en Gambas, donde las flechas se vuelven = y la sintaxis ya no perdona. Haz que el programa corra y nos vemos en el siguiente nivel.</p>
+        </section>
+        <br>
+ 
+        <div class="next-chapter">
+            <a href="./Capitulo007ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Capítulo 042: Ejemplo sencillo de programa gráfico en Gambas</title>
+
+<link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+        <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        .titulo{
+
+                width: 750px;  
+                height: auto; 
+                padding: 15px;
+            
+        }
+
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo042/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap042 / Noviembre-26-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>En este capítulo dejamos atrás la pantalla negra de la consola para construir nuestra primera aplicación con interfaz gráfica de usuario (GUI) en Gambas3. Veremos cómo cambia la lógica del programa al pasar a eventos, cómo conectar controles visuales con código y armaremos un mini sumador funcional con validación de errores.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: De la consola a las ventanas
+                <br><span class="keyword">2.- </span> Teoría: Programación Orientada a Eventos
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Formularios (.form) vs Código (.class)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Controles básicos (Label, TextBox, Button)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Propiedades, Nombres y Eventos
+                <br><span class="keyword">3.- </span> Ejemplo práctico: Mini Sumador Gráfico
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Paso 1: Crear el proyecto gráfico
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Paso 2: Diseñar la ventana y nombrar controles
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Paso 3: Escribir el código en FMain.class
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Paso 4: Ejecutar y probar la validación
+                <br><span class="keyword">4.- </span> Ejercicios propuestos
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción</h4>
+            <p>Hasta ahora todos nuestros programas en Gambas vivían dentro de la terminal usando <span class="keyword">Print</span> e <span class="keyword">Input</span>. Eso sirve muchísimo para entrenar la lógica pura, pero ningún usuario normal quiere usar un programa escribiendo comandos en una pantalla negra. Para eso existe la gran fortaleza de Gambas3: crear <span class="keyword">aplicaciones gráficas (GUI)</span> en minutos.</p>
+            <p>Dar el salto a ventanas, botones y cajas de texto no significa tirar a la basura lo que ya sabes. Las variables, los <span class="keyword">If</span>, los bucles y las conversiones de datos funcionan exactamente igual. Lo único que cambia es <em>cuándo</em> se ejecuta tu código y <em>de dónde</em> entran y salen los datos.</p>
+       
+            <br><br>
+
+            <h4 style="color: yellow;">Ejemplo</h4>
+            <center><img class="marco-morado" src="./Capitulo042/Ejemplo1.png" alt=""></center>
+       
+       
+        </section>
+
+
+
+
+
+
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Programación Orientada a Eventos</h4>
+            <p>En un programa de consola, tú controlas el orden exacto: línea 1, línea 2, línea 3 y fin. En un programa gráfico, el control lo tiene el usuario. El programa abre una ventana y se queda "dormido" esperando a que ocurra un <span class="keyword">evento</span> (un clic de ratón, una tecla presionada o el cierre de la ventana).</p>
+            <p>Tu trabajo ya no es escribir un bloque gigante dentro de <code>Main()</code>, sino escribir pequeñas subrutinas que reaccionen a cada acción del usuario.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Formularios (.form) vs Código (.class)</h4>
+            <p>Cuando creas una aplicación gráfica, Gambas genera automáticamente dos archivos acoplados que trabajan como siameses:</p>
+            <p>
+                <span class="keyword">FMain.form:</span> Es la parte visual. Aquí arrastras botones, etiquetas y cuadros de texto como si estuvieras armando un rompecabezas.
+                <br><br>
+                <span class="keyword">FMain.class:</span> Es el cerebro detrás de esa ventana. Aquí escribes el código Gambas que decide qué pasa cuando el usuario interactúa con los controles del formulario.
+            </p>
+            <p><em>Tip rápido del IDE:</em> Presiona la tecla <span class="keyword">F12</span> en cualquier momento dentro de Gambas3 para alternar al instante entre el diseño visual (<code>.form</code>) y el código fuente (<code>.class</code>).</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Controles básicos, Propiedades y Eventos</h4>
+            <p>Cada elemento que colocas en la ventana se llama <span class="keyword">Control</span>. Para este primer proyecto solo necesitamos dominar tres:</p>
+            <p>
+                <span class="keyword">Label (Etiqueta):</span> Muestra texto fijo o resultados en pantalla. El usuario no puede escribir en ella. Es el reemplazo visual de <code>Print</code>.
+                <br><br>
+                <span class="keyword">TextBox (Caja de texto):</span> Permite que el usuario escriba datos. Es el reemplazo visual de <code>Input</code>. Ojo: todo lo que contiene un TextBox siempre es texto (<code>String</code>), aunque el usuario teclee números.
+                <br><br>
+                <span class="keyword">Button (Botón):</span> Dispara una acción cuando el usuario hace clic sobre él.
+            </p>
+            <br>
+            <p>Cada control tiene dos aspectos clave que debes distinguir:</p>
+            <p>
+                <span class="keyword">Propiedades:</span> Son las características del control (tamaño, color, posición, texto). Las dos más importantes son <span class="keyword">Name</span> (el nombre interno para llamarlo desde el código) y <span class="keyword">Text</span> (lo que ve el usuario en pantalla).
+                <br><br>
+                <span class="keyword">Eventos:</span> Son las acciones que el control puede detectar. Por ejemplo, si tienes un botón llamado <code>btnSumar</code>, el evento que se dispara al presionarlo se llama <span class="keyword">btnSumar_Click()</span>.
+            </p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo Práctico: Mini Sumador Gráfico</h4>
+            <p>Vamos a construir una ventana limpia que pida dos números al usuario, los sume al presionar un botón, muestre el resultado en una etiqueta, permita limpiar los campos y no se cierre de golpe si alguien escribe letras por error.</p>
+            <br>
+
+            <p><span class="keyword">Paso 1: Crear el proyecto gráfico</span></p>
+            <p>
+                1.- Abre Gambas3 y selecciona <span class="keyword">Nuevo proyecto...</span>
+                <br>2.- Elige <span class="keyword">Aplicación gráfica</span> (usa el componente <code>gb.gui</code>, que se adapta automáticamente a tu escritorio de Linux, ya sea GTK o Qt).
+                <br>3.- Guarda el proyecto en tu carpeta de trabajo con el nombre <code>MiniSumador</code>.
+            </p>
+            <br>
+
+            <p><span class="keyword">Paso 2: Diseñar la ventana y nombrar los controles</span></p>
+            <p>Abre <code>FMain.form</code> en el panel izquierdo. Desde la caja de controles (pestaña <em>Form</em> a la derecha), arrastra los elementos al formulario y modifica sus propiedades <span class="keyword">Name</span> y <span class="keyword">Text</span> en el panel de Propiedades de la siguiente manera:</p>
+            <p>
+                <span class="keyword">Formulario (FMain):</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Text: <code>Mini Sumador en Gambas</code>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Resizable: <code>False</code> (evita que el usuario deforme la ventana)
+                <br><br>
+                <span class="keyword">Label 1:</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Name: <code>lblNum1</code> | Text: <code>Primer número:</code>
+                <br><br>
+                <span class="keyword">TextBox 1:</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Name: <code>txtNum1</code> | Text: <em>(déjalo vacío)</em>
+                <br><br>
+                <span class="keyword">Label 2:</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Name: <code>lblNum2</code> | Text: <code>Segundo número:</code>
+                <br><br>
+                <span class="keyword">TextBox 2:</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Name: <code>txtNum2</code> | Text: <em>(déjalo vacío)</em>
+                <br><br>
+                <span class="keyword">Button 1:</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Name: <code>btnSumar</code> | Text: <code>Sumar</code>
+                <br><br>
+                <span class="keyword">Button 2:</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Name: <code>btnLimpiar</code> | Text: <code>Limpiar</code>
+                <br><br>
+                <span class="keyword">Label 3 (donde saldrá el resultado):</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Name: <code>lblResultado</code> | Text: <code>Resultado: 0</code>
+            </p>
+            <br>
+            <p><em>Buena práctica:</em> Usar prefijos como <span class="keyword">lbl</span> (Label), <span class="keyword">txt</span> (TextBox) y <span class="keyword">btn</span> (Button) hace que tu código se lea solo. Nunca dejes los nombres genéricos <code>TextBox1</code> o <code>Button2</code> en un proyecto real.</p>
+            <br>
+
+            <p><span class="keyword">Paso 3: Escribir el código en FMain.class</span></p>
+            <p>Haz doble clic sobre el botón <code>btnSumar</code> en el formulario. Gambas abrirá automáticamente <code>FMain.class</code> y te creará la estructura del evento <code>btnSumar_Click()</code>. Completa el archivo para que quede así:</p>
+
+            <pre><code>
+' Gambas class file
+
+Public Sub Form_Open()
+
+    ' Centra la ventana automáticamente en la pantalla al abrirse
+    Me.Center
+
+End
+
+Public Sub btnSumar_Click()
+
+    Dim num1 As Float
+    Dim num2 As Float
+    Dim resultado As Float
+
+    ' Convertimos el texto de la primera caja a número decimal usando Try
+    Try num1 = CFloat(txtNum1.Text)
+    If Error Then
+        Message.Error("El primer campo no tiene un número válido.")
+        txtNum1.SetFocus
+        Return
+    Endif
+
+    ' Convertimos el texto de la segunda caja a número decimal
+    Try num2 = CFloat(txtNum2.Text)
+    If Error Then
+        Message.Error("El segundo campo no tiene un número válido.")
+        txtNum2.SetFocus
+        Return
+    Endif
+
+    ' Ejecutamos la operación y escribimos el resultado en la etiqueta
+    resultado = num1 + num2
+    lblResultado.Text = "Resultado: " &amp; CStr(resultado)
+
+End
+
+Public Sub btnLimpiar_Click()
+
+    ' Borramos el contenido de las cajas y reiniciamos la etiqueta
+    txtNum1.Clear
+    txtNum2.Clear
+    lblResultado.Text = "Resultado: 0"
+
+    ' Devolvemos el cursor al primer campo para capturar rápido
+    txtNum1.SetFocus
+
+End
+            </code></pre>
+
+            <br>
+            <p><span class="keyword">¿Qué está pasando exactamente en este código?</span></p>
+            <p>
+                <span class="keyword">1.- Me.Center:</span> La palabra <code>Me</code> hace referencia al propio formulario (<code>FMain</code>). Al ponerlo en <code>Form_Open()</code>, garantizamos que la ventana nazca centrada y no en una esquina aleatoria.
+                <br><br>
+                <span class="keyword">2.- Try + CFloat() + Message.Error():</span> Como <code>txtNum1.Text</code> devuelve un texto, tenemos que convertirlo a <code>Float</code>. Si el usuario escribe "hola" o deja la caja vacía, <code>Try</code> atrapa el error sin colgar el programa, <code>Message.Error()</code> lanza una ventana emergente de alerta y <code>Return</code> aborta la suma de inmediato.
+                <br><br>
+                <span class="keyword">3.- SetFocus y Clear:</span> Son detalles de calidad de vida. <code>Clear</code> vacía el TextBox y <code>SetFocus</code> coloca el cursor parpadeando en la caja indicada para que el usuario no tenga que volver a usar el ratón.
+            </p>
+            <br>
+
+            <p><span class="keyword">Paso 4: Ejecutar y probar</span></p>
+            <p>Presiona <span class="keyword">F5</span> (o el botón verde de Play en la barra superior). Prueba ingresando dos números enteros, luego decimales, y finalmente intenta escribir letras o dejar un espacio en blanco para comprobar que tu ventana emergente de error atrapa el fallo sin romper el programa.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Ejercicios propuestos para practicar GUI</h4>
+            <p>
+                <span class="keyword">Ejercicio 1: Mini Calculadora de 4 operaciones</span>
+                <br>Usando el mismo diseño del sumador, agrega tres botones extra: <code>btnRestar</code>, <code>btnMultiplicar</code> y <code>btnDividir</code>. En la división, agrega una validación con <code>If</code> para impedir que el usuario divida entre cero y muestra un <code>Message.Warning()</code>.
+                <br><br>
+                <span class="keyword">Ejercicio 2: Conversor de Temperaturas</span>
+                <br>Crea un formulario con un solo <code>TextBox</code> para recibir grados Celsius y dos botones: uno para convertir a Fahrenheit y otro para convertir a Kelvin, mostrando el resultado en un <code>Label</code>.
+                <br><br>
+                <span class="keyword">Ejercicio 3: Cambio dinámico de colores</span>
+                <br>Agrega una condición en tu sumador: si el resultado es negativo, cambia el color del texto de <code>lblResultado</code> a rojo usando <code>lblResultado.Foreground = Color.Red</code>; si es positivo o cero, cámbialo a verde o negro.
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Construir una interfaz gráfica en Gambas3 no tiene nada de misterioso cuando entiendes la regla fundamental: el formulario (<code>.form</code>) solo es la fachada de controles con propiedades, y la clase (<code>.class</code>) es el conjunto de reacciones a los eventos del usuario.
+            </p>
+            <p>
+                Al sustituir <code>Input</code> por cajas de texto, <code>Print</code> por etiquetas y proteger cada conversión con <code>Try</code> y ventanas de alerta, acabas de pasar de hacer ejercicios académicos de consola a programar aplicaciones de escritorio reales. Modifica este proyecto con los ejercicios propuestos y prepárate para controles más avanzados en el siguiente capítulo.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./Capitulo043ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

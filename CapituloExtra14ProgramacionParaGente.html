@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Capítulo EXTRA 14: ¿Qué es lo que vuelve un algoritmo complejo?.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Extra14 / Noviembre-27-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>En ciencias de la computación, un algoritmo "complejo" no significa que sea difícil de leer ni que tenga muchas líneas de código. En este capítulo extra estudiaremos qué es realmente la complejidad algorítmica, cómo se mide sin depender del hardware y cómo se clasifican los algoritmos mediante la notación Big O.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: "Funciona" no significa que sea bueno
+                <br><span class="keyword">2.- </span> Teoría: Fundamentos de la Complejidad Algorítmica
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> ¿Por qué no medimos en segundos? (El tamaño de entrada n)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Complejidad Temporal vs Complejidad Espacial
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Notación Big O (O), Peor Caso y simplificación asintótica
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Clasificación completa de complejidades (O(1) hasta O(n!))
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Tabla comparativa de explosión de operaciones
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Reglas rápidas para leer la complejidad de un código
+                <br><span class="keyword">3.- </span> Ejemplos prácticos en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: O(n) vs O(1) — Suma de los primeros n números
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: O(n) vs O(log n) — Búsqueda Lineal vs Búsqueda Binaria
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: O(n²) — El costo oculto de los bucles anidados
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 4: O(2ⁿ) — La trampa exponencial de Fibonacci recursivo
+                <br><span class="keyword">4.- </span> Ejercicios propuestos
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: "Funciona" no significa que sea bueno</h4>
+            <p>Cuando empiezas a programar, tu primer objetivo es que el código compile y entregue la respuesta correcta. Si haces un buscador para una lista de 10 alumnos y tarda menos de un abrir y cerrar de ojos, celebras y sigues adelante.</p>
+            <p>El problema aparece cuando ese mismo algoritmo pasa de 10 alumnos a 10 millones de registros en un servidor real. De pronto, un programa que antes tardaba 1 milisegundo puede tardar <span class="keyword">varias horas, días o incluso más tiempo que la edad del universo</span>. Y no es culpa de tu procesador: es culpa de la <span class="keyword">complejidad del algoritmo</span>.</p>
+            <p>Ojo con el vocabulario: en programación, que un algoritmo sea <span class="keyword">complejo</span> NO quiere decir que sea enredado de entender o que mida 500 líneas. Hay algoritmos de 4 líneas que son brutalmente complejos y algoritmos de 100 líneas que son muy rápidos. La complejidad mide <span class="keyword">cuánto crecen los recursos que consume tu algoritmo cuando aumentan los datos de entrada</span>.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. ¿Qué vuelve complejo a un algoritmo? (El tamaño de entrada n)</h4>
+            <p>Tu primer instinto para saber si un algoritmo es rápido podría ser sacar un cronómetro y medir cuántos milisegundos tarda. <span class="keyword">Eso es un error técnico</span>, porque el tiempo en segundos depende de demasiadas variables externas:</p>
+            <p>
+                <span class="keyword">-</span> El procesador que usas (un Ryzen moderno vs una laptop de hace 12 años).
+                <br><span class="keyword">-</span> El lenguaje o compilador (C nativo vs Gambas vs Python).
+                <br><span class="keyword">-</span> Qué otros programas están abiertos en segundo plano consumiendo CPU.
+            </p>
+            <p>Para medir la eficiencia de forma puramente matemática y universal, en lugar de contar segundos contamos <span class="keyword">operaciones elementales</span> (comparaciones, sumas, asignaciones, accesos a memoria) en función del <span class="keyword">tamaño de los datos de entrada</span>, al cual llamaremos <span class="keyword">n</span>.</p>
+            <p>Lo que realmente vuelve complejo a un algoritmo es su <span class="keyword">tasa de crecimiento</span>: qué tan violento es el aumento de pasos necesarios cuando duplicas, multiplicas por diez o multiplicas por mil el valor de <code>n</code>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Complejidad Temporal vs Complejidad Espacial</h4>
+            <p>Todo algoritmo consume dos recursos finitos de tu máquina, y por eso su complejidad se analiza en dos dimensiones:</p>
+            <p>
+                <span class="keyword">Complejidad Temporal (Tiempo):</span> Cuántas operaciones elementales ejecuta el algoritmo conforme crece <code>n</code>. Es la más estudiada porque define si un programa responde al instante o se congela.
+                <br><br>
+                <span class="keyword">Complejidad Espacial (Memoria RAM):</span> Cuánta memoria adicional necesita reservar el algoritmo (arreglos auxiliares, copias de datos, pila de llamadas recursivas) conforme crece <code>n</code>.
+            </p>
+            <p><em>El intercambio clásico (Time-Space Tradeoff):</em> En ingeniería de software casi siempre puedes hacer un algoritmo más rápido si estás dispuesto a gastar más memoria RAM (por ejemplo, guardando resultados ya calculados en una tabla para no recalcularlos), o ahorrar memoria a cambio de que el CPU trabaje más tiempo.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Notación Big O (O) y el análisis del Peor Caso</h4>
+            <p>Imagina que buscas un nombre específico en una lista desordenada de 1,000 personas:</p>
+            <p>
+                <span class="keyword">Mejor caso — Omega Ω(1):</span> Tienes suerte y el nombre está en la primera casilla. Solo hiciste 1 paso.
+                <br><br>
+                <span class="keyword">Caso promedio — Theta Θ(n):</span> En promedio lo encuentras a la mitad de la lista (500 pasos).
+                <br><br>
+                <span class="keyword">Peor caso — Big O O(n):</span> El nombre está en la última casilla o ni siquiera existe en la lista. Tuviste que revisar los 1,000 elementos.
+            </p>
+            <p>En ingeniería usamos principalmente la <span class="keyword">Notación Big O</span> (O grande) porque representa el <span class="keyword">límite superior (el peor escenario posible)</span>. Como programador te sirve como cota: si tu algoritmo es <code>O(n)</code>, sabes con certeza matemática que su crecimiento asintótico no superará una función lineal.</p>
+            <br>
+            <p><span class="keyword">Las dos reglas de simplificación de Big O:</span></p>
+            <p>Como Big O analiza qué pasa cuando <code>n</code> tiende a infinito (millones de datos), aplicamos dos reglas de limpieza:</p>
+            <p>
+                <span class="keyword">1.- Se ignoran las constantes multiplicativas:</span> Un algoritmo que hace <code>2n</code> pasos y otro que hace <code>5n</code> pasos crecen ambos de forma lineal. Los dos se escriben simplemente como <span class="keyword">O(n)</span>.
+                <br><br>
+                <span class="keyword">2.- Solo sobrevive el término dominante:</span> Si el conteo exacto de pasos de tu función es <code>3n² + 15n + 40</code>, cuando <code>n = 1,000,000</code>, el término <code>n²</code> vale un billón (<code>10¹²</code>), mientras que <code>15n + 40</code> es despreciable a su lado. Por eso se simplifica directamente a <span class="keyword">O(n²)</span>.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Clasificación de complejidades (De la más rápida a la catastrófica)</h4>
+            <p>Esta es la jerarquía fundamental de clases de complejidad que todo programador e ingeniero debe dominar:</p>
+            <br>
+            <p>
+                <span class="keyword">1.- O(1) — Complejidad Constante (Excelente):</span>
+                <br>El algoritmo tarda exactamente el mismo número de pasos sin importar si tienes 10 datos o 100 millones.
+                <br><em>Ejemplos:</em> Acceder a una posición exacta de un arreglo (<code>lista[5]</code>), comprobar si un número es par con <code>Mod</code>, aplicar una fórmula matemática directa.
+                <br><br>
+                <span class="keyword">2.- O(log n) — Complejidad Logarítmica (Excelente):</span>
+                <br>En cada paso el algoritmo descarta una fracción enorme del problema (normalmente lo parte a la mitad). Si duplicas los datos de entrada, el algoritmo solo necesita <span class="keyword">1 paso extra</span>.
+                <br><em>Ejemplos:</em> Búsqueda binaria en un arreglo ordenado, buscar una palabra abriendo un diccionario físico por la mitad, búsquedas en árboles binarios balanceados.
+                <br><br>
+                <span class="keyword">3.- O(n) — Complejidad Lineal (Buena):</span>
+                <br>El trabajo crece en proporción directa 1 a 1 con el tamaño de la entrada. Si duplicas los datos, duplicas el tiempo.
+                <br><em>Ejemplos:</em> Recorrer un arreglo con un solo bucle <code>For</code> para encontrar el número mayor, sumar todos los elementos de una lista o buscar en una lista desordenada.
+                <br><br>
+                <span class="keyword">4.- O(n log n) — Complejidad Linealítmica (Aceptable / Óptima para ordenar):</span>
+                <br>Es ligeramente más lenta que la lineal, pero muchísimo más rápida que la cuadrática. Aparece en algoritmos de "divide y vencerás" que dividen los datos en mitades (<code>log n</code>) y luego procesan todos los elementos en cada nivel (<code>n</code>).
+                <br><em>Ejemplos:</em> Los algoritmos de ordenamiento profesionales como <span class="keyword">Merge Sort</span>, <span class="keyword">Quick Sort</span> (promedio) y <span class="keyword">Heap Sort</span>.
+                <br><br>
+                <span class="keyword">5.- O(n²) — Complejidad Cuadrática (Peligrosa a gran escala):</span>
+                <br>El trabajo crece con el cuadrado de la entrada. Si multiplicas los datos por 10, el tiempo se multiplica por 100. Aparece casi siempre cuando comparas <span class="keyword">cada elemento contra todos los demás</span> usando dos bucles anidados.
+                <br><em>Ejemplos:</em> Ordenamiento burbuja (Bubble Sort), ordenamiento por selección, recorrer matrices cuadradas <code>n × n</code> o detectar duplicados a fuerza bruta.
+                <br><br>
+                <span class="keyword">6.- O(2ⁿ) — Complejidad Exponencial (Intratable):</span>
+                <br>Cada vez que agregas <span class="keyword">un solo dato extra</span> a la entrada, el tiempo de ejecución se <span class="keyword">duplica</span>. Crece tan salvajemente que con <code>n = 60</code> ya es impracticable de terminar en la vida real.
+                <br><em>Ejemplos:</em> Calcular la serie de Fibonacci por recursión ingenua, generar todos los subconjuntos posibles o romper contraseñas binarias por fuerza bruta.
+                <br><br>
+                <span class="keyword">7.- O(n!) — Complejidad Factorial (Catastrófica):</span>
+                <br>El peor caso de la lista. Evalúa todas las permutaciones posibles de los elementos. Con apenas <code>n = 15</code> supera el billón de operaciones.
+                <br><em>Ejemplos:</em> El problema del agente viajero (probar todas las rutas posibles entre <code>n</code> ciudades sin optimización) o el ordenamiento por permutación aleatoria (BogoSort).
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>5. Tabla comparativa: Cómo explotan las operaciones</h4>
+            <p>Observa cuántas operaciones aproximadas exige cada clase cuando <code>n</code> pasa de 10 a 1,000 elementos (usando logaritmo base 2):</p>
+            <table>
+                <tr>
+                    <th>Notación</th>
+                    <th>Nombre</th>
+                    <th>n = 10</th>
+                    <th>n = 100</th>
+                    <th>n = 1,000</th>
+                    <th>Veredicto</th>
+                </tr>
+                <tr>
+                    <td><span class="keyword">O(1)</span></td>
+                    <td>Constante</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td><span class="keyword">Instantáneo</span></td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">O(log n)</span></td>
+                    <td>Logarítmica</td>
+                    <td>~4</td>
+                    <td>~7</td>
+                    <td>~10</td>
+                    <td><span class="keyword">Ultra rápido</span></td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">O(n)</span></td>
+                    <td>Lineal</td>
+                    <td>10</td>
+                    <td>100</td>
+                    <td>1,000</td>
+                    <td><span class="keyword">Muy bueno</span></td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">O(n log n)</span></td>
+                    <td>Linealítmica</td>
+                    <td>~33</td>
+                    <td>~664</td>
+                    <td>~9,966</td>
+                    <td><span class="keyword">Eficiente</span></td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">O(n²)</span></td>
+                    <td>Cuadrática</td>
+                    <td>100</td>
+                    <td>10,000</td>
+                    <td>1,000,000</td>
+                    <td><span class="keyword">Lento con n grande</span></td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">O(2ⁿ)</span></td>
+                    <td>Exponencial</td>
+                    <td>1,024</td>
+                    <td>1.26 × 10³⁰</td>
+                    <td>1.07 × 10³⁰¹</td>
+                    <td><span class="keyword">Imposible</span></td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">O(n!)</span></td>
+                    <td>Factorial</td>
+                    <td>3,628,800</td>
+                    <td>9.33 × 10¹⁵⁷</td>
+                    <td>Más de 10²⁵⁶⁷</td>
+                    <td><span class="keyword">Muerte térmica</span></td>
+                </tr>
+            </table>
+            <br>
+            <p><em>Perspectiva física:</em> Se estima que existen alrededor de <code>10⁸⁰</code> átomos en todo el universo observable. Un algoritmo <code>O(2ⁿ)</code> con solo 300 datos ya supera esa cifra con creces.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>6. Reglas rápidas para detectar la complejidad en tu código</h4>
+            <p>Sin necesidad de hacer demostraciones largas, puedes diagnosticar la mayoría de tus programas revisando sus estructuras de control:</p>
+            <p>
+                <span class="keyword">- Sin bucles ni recursión:</span> Solo asignaciones, operaciones matemáticas e <code>If</code> simples → <span class="keyword">O(1)</span>.
+                <br><br>
+                <span class="keyword">- Un bucle que divide o multiplica el índice por 2 en cada vuelta:</span> (por ejemplo, cortar un rango a la mitad) → <span class="keyword">O(log n)</span>.
+                <br><br>
+                <span class="keyword">- Un solo bucle que avanza de 1 en 1 hasta n:</span> → <span class="keyword">O(n)</span>.
+                <br><br>
+                <span class="keyword">- Dos bucles seguidos (uno después del otro, NO adentro):</span> Se suman <code>O(n) + O(n) = O(2n)</code>, que simplificado sigue siendo → <span class="keyword">O(n)</span>.
+                <br><br>
+                <span class="keyword">- Un bucle dentro de otro bucle (anidados), ambos hasta n:</span> Se multiplican <code>n × n</code> → <span class="keyword">O(n²)</span>. Si anidas tres bucles, pasas a <span class="keyword">O(n³)</span>.
+                <br><br>
+                <span class="keyword">- Una función recursiva que se llama a sí misma 2 veces por cada nivel:</span> → <span class="keyword">O(2ⁿ)</span>.
+            </p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: O(n) vs O(1) — Sumar del 1 hasta n en Gambas 3</h4>
+            <p>Supongamos que queremos calcular la suma <code>1 + 2 + 3 + ... + n</code>. Veamos dos formas de resolver exactamente el mismo problema con complejidades completamente distintas:</p>
+
+<pre><code>' MÉTODO A: Fuerza bruta con bucle -> Complejidad O(n)
+' Si n = 1,000,000, el procesador da un millón de vueltas.
+Public Function SumaLineal(n As Long) As Long
+
+    Dim i As Long
+    Dim total As Long = 0
+
+    For i = 1 To n
+        total = total + i
+    Next
+
+    Return total
+
+End
+
+' MÉTODO B: Fórmula cerrada de Gauss -> Complejidad O(1)
+' Si n = 10 o n = 1,000,000,000, hace 3 operaciones exactas.
+Public Function SumaConstante(n As Long) As Long
+
+    Return (n * (n + 1)) \ 2
+
+End</code></pre>
+            <br>
+            <p>Ambas funciones entregan exactamente el mismo número. Pero cuando <code>n</code> es gigantesco, <code>SumaConstante</code> usa matemáticas para aplastar la complejidad de <code>O(n)</code> a <code>O(1)</code>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: O(n) vs O(log n) — Búsqueda Lineal vs Búsqueda Binaria</h4>
+            <p>Imagina que tienes un arreglo de <span class="keyword">1,000,000 de números ordenados</span> y quieres saber en qué posición está el número <code>objetivo</code>.</p>
+            <p>La <span class="keyword">Búsqueda Lineal</span> revisa casilla por casilla (hasta 1,000,000 de comparaciones). La <span class="keyword">Búsqueda Binaria</span> revisa justo el centro: si el número buscado es mayor, descarta toda la mitad izquierda de un golpe; si es menor, descarta la mitad derecha. Con 1,000,000 de datos, la búsqueda binaria lo encuentra en un máximo de <span class="keyword">20 pasos</span> (porque <code>2²⁰ = 1,048,576</code>).</p>
+
+<pre><code>' BÚSQUEDA LINEAL -> O(n)
+' Funciona en cualquier lista, pero en el peor caso recorre TODO el arreglo.
+Public Function BusquedaLineal(datos As Integer[], objetivo As Integer) As Integer
+
+    Dim i As Integer
+
+    For i = 0 To datos.Max
+        If datos[i] = objetivo Then Return i
+    Next
+
+    Return -1 ' No encontrado
+
+End
+
+' BÚSQUEDA BINARIA -> O(log n)
+' Requisito estricto: el arreglo DEBE estar ordenado de menor a mayor.
+Public Function BusquedaBinaria(datos As Integer[], objetivo As Integer) As Integer
+
+    Dim izq As Integer = 0
+    Dim der As Integer = datos.Max
+    Dim medio As Integer
+
+    While izq &lt;= der
+        ' División entera (\) para hallar el índice central
+        medio = (izq + der) \ 2
+
+        If datos[medio] = objetivo Then
+            Return medio
+        Else If datos[medio] &lt; objetivo Then
+            ' Descartamos toda la mitad izquierda
+            izq = medio + 1
+        Else
+            ' Descartamos toda la mitad derecha
+            der = medio - 1
+        Endif
+    Wend
+
+    Return -1 ' No encontrado
+
+End</code></pre>
+            <br>
+            <p><em>Lección clave:</em> Fíjate cómo la búsqueda binaria tiene más líneas de código que la búsqueda lineal, y aun así es <span class="keyword">50,000 veces más rápida</span> en el peor caso para un millón de elementos. Más líneas de código no significa mayor complejidad algorítmica.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: O(n²) — Bucles anidados (Detectar duplicados)</h4>
+            <p>Este es el patrón típico que hace lento un programa cuando los datos crecen. Para verificar si existe algún número repetido en un arreglo desordenado, comparamos cada posición <code>i</code> con todas las posiciones siguientes <code>j</code>:</p>
+
+<pre><code>' DETECTOR DE DUPLICADOS -> O(n²)
+Public Function TieneDuplicados(datos As Integer[]) As Boolean
+
+    Dim i As Integer
+    Dim j As Integer
+
+    ' Bucle externo: corre n veces
+    For i = 0 To datos.Max
+        ' Bucle interno: corre hasta n veces por cada vuelta de i
+        For j = i + 1 To datos.Max
+            If datos[i] = datos[j] Then
+                Return True
+            Endif
+        Next
+    Next
+
+    Return False
+
+End</code></pre>
+            <br>
+            <p>Aunque el bucle interno empieza en <code>i + 1</code> (lo cual hace aproximadamente <code>n(n - 1) / 2</code> comparaciones), al desarrollar queda <code>0.5n² - 0.5n</code>. Quitando constantes y términos menores, sigue siendo puramente <span class="keyword">O(n²)</span>. Con 50,000 datos, esa función haría más de <span class="keyword">1,249 millones de comparaciones</span>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 4: O(2ⁿ) — La trampa exponencial de Fibonacci recursivo</h4>
+            <p>Un ejemplo famoso de código muy corto pero letal para el CPU es calcular la serie de Fibonacci (<code>0, 1, 1, 2, 3, 5, 8...</code>) traduciendo literalmente su definición matemática a recursividad:</p>
+
+<pre><code>' FIBONACCI RECURSIVO INGENUO -> O(2ⁿ)
+' ¡ADVERTENCIA! Con n = 45 tu computadora se quedará pensando varios segundos o minutos.
+Public Function FibExponencial(n As Integer) As Long
+
+    If n &lt;= 1 Then Return n
+
+    ' Cada llamada dispara DOS llamadas nuevas -> Árbol binario que se duplica en cada nivel
+    Return FibExponencial(n - 1) + FibExponencial(n - 2)
+
+End</code></pre>
+            <br>
+            <p>El problema es que recalcula los mismos valores millones de veces. Para calcular <code>Fib(5)</code> calcula <code>Fib(2)</code> tres veces; para calcular <code>Fib(40)</code> ejecuta más de <span class="keyword">300 millones de llamadas</span>. Si en su lugar usas un simple bucle <code>For</code> guardando los dos valores previos, bajas la complejidad de <code>O(2ⁿ)</code> a <span class="keyword">O(n)</span> y <code>Fib(40)</code> se resuelve en 40 sumas instantáneas.</p>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Ejercicios propuestos de análisis de complejidad</h4>
+            <p>
+                <span class="keyword">Ejercicio 1: Clasifica la complejidad Big O</span>
+                <br>Determina la notación Big O simplificada de las siguientes expresiones de conteo de pasos:
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> a) <code>T(n) = 500</code>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> b) <code>T(n) = 4n + 120</code>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> c) <code>T(n) = 2n² + 50n log n + 1000</code>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> d) <code>T(n) = 3 · 2ⁿ + n⁵</code>
+                <br><br>
+                <span class="keyword">Ejercicio 2: Optimiza el Ejemplo 4</span>
+                <br>Escribe en Gambas 3 una función llamada <code>FibLineal(n As Integer) As Long</code> usando un solo bucle <code>For</code> y tres variables auxiliares (<code>a</code>, <code>b</code>, <code>temp</code>) para que su complejidad temporal sea <span class="keyword">O(n)</span> y su complejidad espacial sea <span class="keyword">O(1)</span>. Compara cuánto tarda en calcular <code>n = 42</code> contra la versión recursiva.
+                <br><br>
+                <span class="keyword">Ejercicio 3: Contador experimental de pasos</span>
+                <br>Copia la <code>BusquedaLineal</code> y la <code>BusquedaBinaria</code> en un proyecto de consola en Gambas 3. Llena un arreglo con los números del <code>1</code> al <code>100,000</code>, agrega una variable contadora de iteraciones dentro de cada bucle y busca el número <code>99,999</code> con ambos algoritmos. Imprime en consola cuántas vueltas dio cada uno para comprobar la teoría en vivo.
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Lo que vuelve complejo a un algoritmo no es su apariencia ni su longitud, sino <span class="keyword">la velocidad a la que se disparan sus operaciones y su consumo de memoria cuando crecen los datos (n)</span>. Un procesador más rápido puede acelerar un programa al doble o al triple, pero un cambio de algoritmo —pasar de <code>O(n²)</code> a <code>O(n log n)</code>, o de <code>O(n)</code> a <code>O(log n)</code>— puede acelerarlo millones de veces.
+            </p>
+            <p>
+                Ningún hardware actual puede rescatar un algoritmo exponencial <code>O(2ⁿ)</code> mal diseñado con entradas grandes, mientras que un algoritmo <code>O(log n)</code> o <code>O(1)</code> corre rápido incluso en una computadora modesta. Cada vez que escribas un bucle dentro de otro o una llamada recursiva, pregúntate: <em>"¿qué le pasará a este código si mañana le meto un millón de datos?"</em>. Esa pregunta marca la diferencia entre escribir código que solo funciona en clase y diseñar software de ingeniería real.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./GrimorioProgramacionParaGentePractica.html">← Volver al Menú del Curso</a>
+        </div>
+
+    </main>
+</body>
+</html>

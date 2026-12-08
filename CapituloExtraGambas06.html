@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Funciones Matemáticas en Gambas</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.virtual{
+    width: 200px;  
+    height: auto; 
+    float: right;
+}
+
+.titulo{
+    width: 650px;  
+    height: auto; 
+    padding: 15px;
+}
+
+.decora{
+    width: 250px;  
+    height: auto; 
+    float: right;
+}
+
+.GNU{
+    width: 950px;  
+    height: auto; 
+}
+</style>
+
+<body>
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./CapituloExtra06/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-CapExtra06 / Septiembre-25-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>Gambas3 tiene muchísimas funciones matemáticas predefinidas que nos evitan programar algoritmos complejos desde cero. En este módulo extenso abarcaremos las tres ramas principales de cálculo integradas en el lenguaje.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> Jerarquía de operaciones (PEMDAS)
+                <br><span style="color: yellow;">2.- </span> Funciones Aritméticas (Redondeos, absolutos, fracciones)
+                <br><span style="color: yellow;">3.- </span> Funciones Logarítmicas y Exponenciales (Raíces, potencias, logaritmos)
+                <br><span style="color: yellow;">4.- </span> Funciones Trigonométricas (Senos, cosenos, conversiones de radianes)
+                <br><span style="color: yellow;">5.- </span> Ejemplos y Ejercicios propuestos
+                <br><span style="color: yellow;">6.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>Para hacer operaciones matematicas en GAMBAS debemos de conocer bien la prioridades de cada operacion, es decir la jerarquia de operaciones (el famoso <span style="color: yellow;">PEMDAS</span>).
+            <br>La prioridad de las operaciones se realizan de acuerdo a lo siguiente:</p>
+            <p>
+                <span style="color: yellow;">1.-</span> Todas las expresiones son simplificadas con paréntesis de adentro hacia afuera.
+                <br><span style="color: yellow;">2.-</span> Todas las operaciones exponenciales son realizadas, de izquierda a derecha.
+                <br><span style="color: yellow;">3.-</span> Todos los productos y cocientes son realizados, de izquierda a derecha.
+                <br><span style="color: yellow;">4.-</span> Todas las sumas y restas son realizadas, de izquierda a derecha.
+            </p>
+
+            <pre><code>
+Prioridad, Operación
+
+   1.- ()
+   2.-  ^
+   3.-  Multiplicación (*), División(/) División entera(\), Módulo (MOD)
+   4.- Suma (+) y Resta(-)
+            </code></pre>
+
+            <br>
+            <p>Estas 4 funciones matematica basicas se ven faciles, pero cuando las combinamos en una sola linea se vuelven complicadas, antes de pasar a las funciones matematicas especializadas debemos de dominar estas.</p>
+
+            <br><br>
+
+            <h4 style="color: yellow;">Ejemplo simple: <em>División entera VS Division flotante... y residuo.</em></h4>
+            <p>Calcula el valor que imprimirá la consola para las variables res1 y res2:</p>
+            <br>
+            <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim x As Integer = 19
+    Dim y As Integer = 5
+    Dim res1 As Float
+    Dim res2 As Float
+
+    res1 = (x \ y) + ((x Mod y) * 2)
+    res2 = (x / y) + ((x Mod y) ^ 2)
+
+    Print "res1: "; res1
+    Print "res2: "; res2
+
+End Sub </code></pre>
+            <br>
+            <p style="color: black;"><strong>NOTA:</strong> <em>(para evitar que no salga el error por "ambiguedad" de la expresion,
+            <br> debemos de agregar parentesis en las operaciones.)</em></p>
+            <br>
+            <center><img class="marco-morado" src="./CapituloExtra06/error.png" alt=""></center>
+
+            <br>
+            <p><span style="color: yellow;">Reto:</span>
+            <br>Determina el valor exacto de res1 y res2.
+            <br>Identifica en qué pasos el resultado intermedio es de tipo Integer y en cuáles pasa a ser Float.</p>
+
+            <br>
+            <p>Aqui el misterio a resolver esta en saber por que nos sale lo que nos sale en la consola, esto mas que programacion es aritmetica. Personalmente creo que los opeadores matematicos son la parte mas complicada de aprender a escribir codigo.</p>
+
+            <center><img class="marco-morado" src="./CapituloExtra06/ejemplo.png" alt=""></center>
+
+            <section>
+                <br>
+                <h4 style="color: yellow;">Análisis de la linea <em>(res1 = (x \ y) + (x Mod y * 2))</em></h4>
+                <br>
+                <h4 style="color: yellow;">Paso 1: x \ y (División entera)</h4>
+                <pre><code>19 \ 5 = 3</code></pre>
+                <p>
+                (El operador <em>\</em> trunca el resultado y devuelve un <span style="color: yellow;">Integer</span> con el cociente entero).<br>
+                La expresión queda:
+                </p>
+                <pre><code>3 + x Mod y * 2</code></pre>
+
+                <h4 style="color: yellow;">Paso 2: x Mod y (Residuo entero)</h4>
+                <pre><code>19 Mod 5 = 4</code></pre>
+                <p>
+                (El residuo de dividir 19 entre 5 es 4; tipo de dato <span style="color: yellow;">Integer</span>).<br>
+                La expresión queda:
+                </p>
+                <pre><code>3 + 4 * 2</code></pre>
+
+                <h4 style="color: yellow;">Paso 3: 4 * 2 (Multiplicación)</h4>
+                <pre><code>4 * 2 = 8</code></pre>
+                <p>
+                La expresión queda:
+                </p>
+                <pre><code>3 + 8</code></pre>
+
+                <h4 style="color: yellow;">Paso 4: 3 + 8 (Suma)</h4>
+                <pre><code>3 + 8 = 11</code></pre>
+                <p>
+                <em>Asignación:</em><br>
+                res1 es de tipo <span style="color: yellow;">Float</span>, por lo que el entero 11 se almacena como <em>11</em> (o internamente <em>11.0</em>).<br>
+                <br>
+                </p>
+
+                <br>
+                <h4 style="color: yellow;">Análisis de la linea <em>(res2 = (x / y) + ((x Mod y) ^ 2)</em></h4>
+                <br>
+                <h4 style="color: yellow;">Paso 1: Resolver el paréntesis (x Mod y)</h4>
+                <pre><code>19 Mod 5 = 4</code></pre>
+                <p>
+                La expresión queda:
+                </p>
+                <pre><code>x / y + 4 ^ 2</code></pre>
+
+                <h4 style="color: yellow;">Paso 2: Exponenciación 4 ^ 2</h4>
+                <pre><code>4 ^ 2 = 16</code></pre>
+                <p>
+                (El operador <em>^</em> en Gambas devuelve un tipo numérico flotante/doble precisión).<br>
+                La expresión queda:
+                </p>
+                <pre><code>x / y + 16</code></pre>
+
+                <h4 style="color: yellow;">Paso 3: División estándar x / y</h4>
+                <pre><code>19 / 5 = 3.8</code></pre>
+                <p>
+                (A diferencia de <em>\</em>, el operador <em>/</em> realiza división real en <span style="color: yellow;">punto flotante</span>).<br>
+                La expresión queda:
+                </p>
+                <pre><code>3.8 + 16</code></pre>
+
+                <h4 style="color: yellow;">Paso 4: Suma 3.8 + 16</h4>
+                <pre><code>3.8 + 16 = 19.8</code></pre>
+            </section>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">1. Funciones Aritméticas</h4>
+            <table class="tabla-variables">
+                <thead>
+                    <tr>
+                        <th>Función</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><span style="color: yellow;">Abs</span></td><td>Devuelve el valor absoluto de un número.</td></tr>
+                    <tr><td><span style="color: yellow;">Ceil</span></td><td>Devuelve el menor valor entero que no sea menor que el numero (Redondeo hacia arriba).</td></tr>
+                    <tr><td><span style="color: yellow;">DEC</span></td><td>Decrementa una variable en una unidad.</td></tr>
+                    <tr><td><span style="color: yellow;">Fix</span></td><td>Devuelve la parte entera de un número (trunca los decimales sin redondear).</td></tr>
+                    <tr><td><span style="color: yellow;">Floor</span></td><td>Devuelve el mayor valor entero que no sea mayor que el numero (Redondeo hacia abajo).</td></tr>
+                    <tr><td><span style="color: yellow;">Frac</span></td><td>Devuelve la parte fraccional de un número.</td></tr>
+                    <tr><td><span style="color: yellow;">INC</span></td><td>Incrementa una variable en una unidad.</td></tr>
+                    <tr><td><span style="color: yellow;">Int</span></td><td>Devuelve la parte entera matemática de un número.</td></tr>
+                    <tr><td><span style="color: yellow;">Max</span></td><td>Devuelve el número mayor, dada una lista de 2 números.</td></tr>
+                    <tr><td><span style="color: yellow;">Min</span></td><td>Devuelve el número menor, dada una lista de 2 números.</td></tr>
+                    <tr><td><span style="color: yellow;">Round</span></td><td>Redondea un número indicando cuántos decimales queremos mantener.</td></tr>
+                    <tr><td><span style="color: yellow;">Sgn</span></td><td>Devuelve el signo de un número (-1, 0, o 1).</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">2. Funciones Logarítmicas y Exponenciales</h4>
+            <p>Utilizadas fuertemente en análisis estadístico y crecimiento, este conjunto de herramientas simplifica el trabajo con exponentes complejos y logaritmos de diferentes bases.</p>
+            
+            <table class="tabla-variables">
+                <thead>
+                    <tr>
+                        <th>Función</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><span style="color: yellow;">Cbr</span></td><td>Raíz cúbica.</td></tr>
+                    <tr><td><span style="color: yellow;">Exp</span></td><td>Exponente (Constante de Euler), e^x.</td></tr>
+                    <tr><td><span style="color: yellow;">Exp2</span></td><td>Base 2 a la potencia de x, 2^x.</td></tr>
+                    <tr><td><span style="color: yellow;">Exp10</span></td><td>Base 10 a la potencia de x, 10^x.</td></tr>
+                    <tr><td><span style="color: yellow;">Expm</span></td><td>Calcula Exp(x) - 1.</td></tr>
+                    <tr><td><span style="color: yellow;">Log</span></td><td>Logaritmo Neperiano (Natural), Logaritmo en base e.</td></tr>
+                    <tr><td><span style="color: yellow;">Log2</span></td><td>Logaritmo en base 2.</td></tr>
+                    <tr><td><span style="color: yellow;">Log10</span></td><td>Logaritmo decimal (base 10).</td></tr>
+                    <tr><td><span style="color: yellow;">Logp</span></td><td>Calcula Log(1+x).</td></tr>
+                    <tr><td><span style="color: yellow;">Sqr</span></td><td>Raíz cuadrada.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <br><br><br>
+            
+        <section>
+            <h4 style="color: yellow;">3. Funciones Trigonométricas</h4>
+            <p>Esenciales para la física y la mecatrónica, Gambas proporciona las herramientas necesarias para la geometría cartesiana y polar.</p>
+            
+            <table class="tabla-variables">
+                <thead>
+                    <tr>
+                        <th>Función</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><span style="color: yellow;">ACos</span></td><td>Calcula el arcocoseno de un número.</td></tr>
+                    <tr><td><span style="color: yellow;">ACosh</span></td><td>Calcula el arcocoseno hiperbólico de un número.</td></tr>
+                    <tr><td><span style="color: yellow;">Ang</span></td><td>Calcula la coordenada "ángulo polar" para dos coordenadas cartesianas.</td></tr>
+                    <tr><td><span style="color: yellow;">ASin</span></td><td>Calcula el arcoseno de un número.</td></tr>
+                    <tr><td><span style="color: yellow;">ASinh</span></td><td>Calcula el arcoseno hiperbólico de un número.</td></tr>
+                    <tr><td><span style="color: yellow;">ATan</span></td><td>Calcula la arcotangente de un número.</td></tr>
+                    <tr><td><span style="color: yellow;">ATan2</span></td><td>Calcula la arcotangente de dos números.</td></tr>
+                    <tr><td><span style="color: yellow;">ATanh</span></td><td>Calcula la arcotangente hiperbólica de un número.</td></tr>
+                    <tr><td><span style="color: yellow;">Cos / Cosh</span></td><td>Calcula el coseno / coseno hiperbólico de un ángulo.</td></tr>
+                    <tr><td><span style="color: yellow;">Deg</span></td><td>Convierte radianes a grados.</td></tr>
+                    <tr><td><span style="color: yellow;">Hyp</span></td><td>Calcula la hipotenusa de un triángulo.</td></tr>
+                    <tr><td><span style="color: yellow;">Mag</span></td><td>Calcula la coordenada "distancia polar" para dos coordenadas cartesianas.</td></tr>
+                    <tr><td><span style="color: yellow;">Pi</span></td><td>Devuelve π o un múltiplo de π.</td></tr>
+                    <tr><td><span style="color: yellow;">Sin / Sinh</span></td><td>Calcula el seno / seno hiperbólico de un ángulo.</td></tr>
+                    <tr><td><span style="color: yellow;">Tan / Tanh</span></td><td>Calcula la tangente / tangente hiperbólica de un ángulo.</td></tr>
+                    <tr><td><span style="color: yellow;">Rad</span></td><td>Convierte grados en radianes.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo de uso (Trigonometría):</h4>
+<pre><code>Print "Uso de funciones trigonometricas"
+
+Print "Convierte 180 grados en Radianes:"
+Print "180º son "; Rad(180); " radianes"
+
+Print "Coseno de 90º: "; Cos(Rad(90))
+' Nota: 
+' Como veis, el resultado puro del Coseno de 90 no es "0", sino casi "0" -> "6.1232339957368E-17" (Límite matemático del procesador)
+' Para estos cálculos trigonométricos computacionales, es bueno realizar redondeo de los resultados:
+
+Print "Coseno de 90º (redondeado a 5 decimales): "; Round(Cos(Rad(90)), -5)
+' Siendo este resultado mas real para nuestro uso.
+
+Print "Seno de 10º: "; Sin(Rad(10))
+Print "Seno de 10º (redondeado a 5 decimales): "; Round(Sin(Rad(10)), -5)</code></pre>
+            <p><strong>Salida esperada en la consola:</strong></p>
+<pre><code>Uso de funciones trigonometricas
+Convierte 180 grados en Radianes:
+180º son  3,14159265358979 radianes
+Coseno de 90º: 6,1232339957368E-17
+Coseno de 90º (redondeado a 5 decimales): 0
+Seno de 10º: 0,17364817766693
+Seno de 10º (redondea a 5 decimales): 0,17365</code></pre>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo de uso (Aritmética):</h4>
+<pre><code>Print "Numero que vamos a usar:"
+Print 23.4
+Print 23.9
+Print -23.4
+Print -23.9
+
+' con Abs (Valor Absoluto)
+Print "Usando Abs"
+Print Abs(23.4)
+Print Abs(23.9)
+Print Abs(-23.4)
+Print Abs(-23.9)
+
+' Con Ceil y floor
+Print "Usando Ceil"
+Print Ceil(23.4)
+Print Ceil(23.9)
+Print Ceil(-23.4)
+Print Ceil(-23.9)
+
+Print "Usando Floor"
+Print Floor(23.4)
+Print Floor(23.9)
+Print Floor(-23.4)
+Print Floor(-23.9)
+
+' Fix y Int
+Print "Usando Fix"
+Print Fix(23.4)
+Print Fix(23.9)
+Print Fix(-23.4)
+Print Fix(-23.9)
+
+Print "Usando Int"
+Print Int(23.4)
+Print Int(23.9)
+Print Int(-23.4)
+Print Int(-23.9)
+
+' con frac
+Print "Usando Frac"
+Print Frac(23.4)
+Print Frac(23.9)
+Print Frac(-23.4)
+Print Frac(-23.9)
+
+' con Sgn
+Print "Usando Sgn"
+Print Sgn(23.4)
+Print Sgn(23.9)
+Print Sgn(-23.4)
+Print Sgn(-23.9)
+
+' Usando Max y Min
+Print "Numeros maximo y minimo de 2 numeros:"
+Print "numero 1: ", 23
+Print "numero 2: ", 43
+Print "Maximo: ", Max(23, 43)
+Print "Minimo: ", Min(23, 43)
+
+' redondear un numero decimal
+Print "Numero a redondear: ", 23.345
+Print "Redondeo a 2 decimales: ", Round(23.346, -2)</code></pre>
+            <p><strong>Salida esperada en la consola:</strong></p>
+<pre><code>Numero que vamos a usar:
+23,4
+23,9
+-23,4
+-23,9
+Usando Abs
+23,4
+23,9
+23,4
+23,9
+Usando Ceil
+24
+24
+-23
+-23
+Usando Floor
+23
+23
+-24
+-24
+Usando Fix
+23
+23
+-23
+-23
+Usando Int
+23
+23
+-24
+-24
+Usando Frac
+0,4
+0,9
+-0,4
+-0,9
+Usando Sgn
+1
+1
+-1
+-1
+Numeros maximo y minimo de 2 numeros:
+numero 1:       23
+numero 2:       43
+Maximo:         43
+Minimo:         23
+Numero a redondear:     23,345
+Redondeo a 2 decimales: 23,35</code></pre>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo de uso (Logarítmicas y Exponentes):</h4>
+<pre><code>Print "Ejemplo de uso de funciones logaritmicas y exponentes"
+Print "Raiz cuadrada de 2: "; Sqr(2)
+Print "Raiz cubica de 8: "; Cbr(8)
+Print "Logaritmo neperiano de 2: "; Log(2)</code></pre>
+            <p><strong>Salida esperada en la consola:</strong></p>
+<pre><code>Ejemplo de uso de funciones logaritmicas y exponentes
+Raiz cuadrada de 2: 1,4142135623731
+Raiz cubica de 8: 2
+Logaritmo neperiano de 2: 0,69314718055995</code></pre>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Prueba de escritorio: Jerarquía de operaciones (PEMDAS)</h4>
+            <p>Sin ejecutar el código todavía, calcula a mano qué valores imprimirá la consola para <span style="color: yellow;">a</span>, <span style="color: yellow;">b</span> y <span style="color: yellow;">c</span>. Después compílalo en Gambas 3 para comprobar si acertaste:</p>
+            <pre><code>Public Sub Main()
+    Dim a, b, c As Float
+
+    a = (25 \ 4) + (25 Mod 4) * 3
+    b = (25 / 4) + ((25 Mod 4) ^ 3)
+    c = (10 + 20 \ 3) - (17 Mod 5) ^ 2
+
+    Print "a = "; a
+    Print "b = "; b
+    Print "c = "; c
+End</code></pre>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Anatomía de un número (Funciones Aritméticas)</h4>
+            <p>Escribe un programa en Gambas 3 que le pida al usuario un número decimal cualquiera (puede ser positivo o negativo, por ejemplo <code>-14.678</code>) y muestre en pantalla:</p>
+            <p>
+                <span style="color: yellow;">a)</span> Su valor absoluto usando <code>Abs()</code>.<br>
+                <span style="color: yellow;">b)</span> Su signo (<code>-1</code>, <code>0</code> o <code>1</code>) usando <code>Sgn()</code>.<br>
+                <span style="color: yellow;">c)</span> Su parte entera truncada con <code>Fix()</code> y su parte fraccional con <code>Frac()</code>.<br>
+                <span style="color: yellow;">d)</span> El redondeo hacia arriba con <code>Ceil()</code> y hacia abajo con <code>Floor()</code>.<br>
+                <span style="color: yellow;">e)</span> El número redondeado exactamente a 2 decimales usando <code>Round()</code>.
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Conversor de coordenadas Cartesianas a Polares (Trigonometría)</h4>
+            <p>En física e ingeniería es muy común convertir un vector expresado en coordenadas cartesianas <span style="color: yellow;">(x, y)</span> a coordenadas polares <span style="color: yellow;">(r, θ)</span>. Crea un script que pida los valores de <code>x</code> e <code>y</code> al usuario y calcule:</p>
+            <p>
+                <span style="color: yellow;">1.-</span> La magnitud o distancia polar <span style="color: yellow;">r</span> usando <code>Hyp(x, y)</code> o <code>Mag(x, y)</code>.<br>
+                <span style="color: yellow;">2.-</span> El ángulo polar <span style="color: yellow;">θ</span> en radianes usando <code>Ang(x, y)</code> y su conversión a grados usando <code>Deg()</code>.<br>
+                <span style="color: yellow;">3.-</span> Muestra ambos resultados redondeados a 2 decimales con <code>Round()</code>.
+            </p>
+
+            <br><br>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>Con este abanico de funciones integradas, evitamos crear complejos bucles y algoritmos para cálculos matemáticos básicos o avanzados. El uso de la trigonometría exigirá a menudo tener cuidado con los límites decimales del procesador (por ello la importancia de combinar <code>Round()</code> con <code>Cos()</code> o <code>Sin()</code>). Comprender estas tres categorías (Aritmética, Trigonometría, Exponentes) es tener las herramientas matemáticas completas para empezar a simular física computacional en Gambas.</p>
+        </section>
+
+        <div class="next-chapter">
+            <a href="./CapituloExtraGambas07.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

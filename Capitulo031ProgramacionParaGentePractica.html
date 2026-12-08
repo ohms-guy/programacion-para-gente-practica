@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ciclos Anidados en Gambas.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+
+        .titulo {
+            width: 600px;  
+            height: auto; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo031/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap031 / Septiembre-26-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Una vez que comprendemos cómo iterar secuencias lineales, el siguiente paso evolutivo en el diseño de algoritmos es la multidimensionalidad. Un <strong>bucle anidado</strong> es simplemente un bucle ejecutándose dentro de otro bucle. Esta técnica es el núcleo para procesar tablas matemáticas, gráficos, simulaciones físicas y matrices de datos complejas.</p>
+            <p>
+                <span class="keyword">1.- </span> La Lógica de la Anidación (Ejemplo: Tablas de Multiplicar)
+                <br><span class="keyword">2.- </span> Coordenadas y Matrices Bidimensionales (El Plano X, Y)
+                <br><span class="keyword">3.- </span> Sintaxis de Comentarios en Gambas
+                <br><span class="keyword">4.- </span> Implementación de Bucles Anidados (For, Do While, Repeat, For Each)
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. La Lógica de la Anidación (Tablas de Multiplicar)</h4>
+            <p>Podemos tener varios bucles anidados según lo que queramos hacer en nuestro programa. Tomemos como ejemplo el caso de que quisiéramos crear todas las tablas de multiplicar del 1 al 10. Tendríamos que procesar matemáticamente lo siguiente:</p>
+            
+            <pre><code>1 x 1, 1 x 2, 1 x 3 ... 1 x 10
+2 x 1, 2 x 2, 2 x 3 ... 2 x 10
+...
+10 x 1, 10 x 2, 10 x 3 ... 10 x 10</code></pre>
+
+            <p>El primer factor podría ser una variable que iría cambiando del 1 al 10, y el segundo sería otra variable interna que también iría cambiando del 1 al 10 por cada paso de la primera. Con eso sabemos que necesitamos dos variables: <code>factor1</code> y <code>factor2</code>. Podríamos tener una tercera para el resultado, pero no es estrictamente necesaria si hacemos el cálculo directamente en la impresión.</p>
+
+            <p><span style="color: yellow;">Estructura en Pseudocódigo:</span></p>
+<pre><code>Definir factor1, factor2 Como Entero
+
+Para factor1 = 1 Hasta 10
+    Para factor2 = 1 Hasta 10
+        Mostrar factor1, " * ", factor2, " = ", (factor1 * factor2)
+    Fin Para
+Fin Para</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Coordenadas y Matrices Bidimensionales</h4>
+            <p>Un ejemplo típico y crítico del uso de los bucles anidados es la lectura y escritura de <strong>arrays de varias dimensiones</strong> (matrices). Si tuviéramos una pizarra digital, una pantalla gráfica de terminal, o una matriz matemática donde vamos a dibujar un punto, necesitaríamos saber dos coordenadas: la <code>x</code> y la <code>y</code>.</p>
+            
+            <p>Si tuviéramos almacenadas estas coordenadas en un array como <code>coordenadas[x, y]</code>, para leer todos los datos del array lo más aconsejable es usar dos bucles anidados. Así iríamos barriendo la rejilla fila por fila, columna por columna:</p>
+
+<pre><code>coordenadas[0, 0], coordenadas[0, 1], coordenadas[0, 2]...
+coordenadas[1, 0], coordenadas[1, 1], coordenadas[1, 2]...
+...
+coordenadas[x, y]</code></pre>
+            
+            <p>Hasta llegar al último valor almacenado en el array. Esto nos permite crear una rejilla; para el uso de gráficas y videojuegos, este barrido matricial es fundamental.</p>
+        </section>
+
+        <br><br>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>3. Comentarios en Gambas</h4>
+            <p>Antes de pasar al código final, es vital saber documentarlo. Cuando queremos comentar algo en un programa Gambas, para que el compilador lo ignore y sirva solo como nota para el programador, usamos el símbolo de comilla simple <code>'</code>.</p>
+            
+<pre><code>' Esto es un ejemplo de comentario. El motor de Gambas ignorará esta línea.</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Implementación Práctica: 4 Formas de Anidar</h4>
+            <p>En el siguiente código fuente agrupamos el comportamiento de bucles anidados utilizando las cuatro estructuras vistas en el curso. En la rutina de inicio <code>Form_Open()</code> (o en <code>Main()</code> si trabajas en consola) existen líneas comentadas. Cada línea llama a un procedimiento que ejecuta un tipo distinto de bucle anidado. Como nos interesa ver el resultado de solo uno de ellos a la vez en la consola, comentamos el resto.</p>
+            
+<pre><code>' Ejemplos de bucles anidados
+Public Sub _new()
+End
+ 
+Public Sub Form_Open()
+  'bucle_repeat
+  'bucle_dowhile
+  bucle_for ' Este es el que se ejecuta en este momento
+  'bucle_for_each
+End
+ 
+Public Sub bucle_for()
+  Dim a As Integer
+  Dim b As Integer
+ 
+  For a = 1 To 10 ' Repetir de una a diez veces (Bucle externo)
+    For b = 1 To 10 ' Repetir de una a diez veces (Bucle interno)
+      Print a &amp; " * " &amp; b &amp; " = " &amp; (a * b)
+    Next
+    Print ' Imprime una línea vacía para separar cada tabla
+  Next
+End
+ 
+Public Sub bucle_dowhile()
+  Dim a As Integer
+  Dim b As Integer
+  a = 1
+  b = 1
+ 
+  Do While a &lt;= 10 ' Hacer mientras a sea menor o igual a 10
+    Do While b &lt;= 10 ' Hacer mientras b sea menor o igual a 10
+      Print a &amp; " * " &amp; b &amp; " = " &amp; (a * b)
+      b = b + 1
+    Loop
+    Print
+    b = 1 ' Resetear el contador interno para la siguiente vuelta del bucle externo
+    a = a + 1
+  Loop
+End
+ 
+Public Sub bucle_repeat()
+  Dim a As Integer
+  Dim b As Integer
+  a = 1
+  b = 1
+ 
+  Repeat ' Repetir externo
+    Repeat ' Repetir interno
+      Print a &amp; " * " &amp; b &amp; " = " &amp; (a * b)
+      b = b + 1
+    Until (b &gt; 10) ' Hasta que b sea mayor a 10
+    
+    Print ' Espacio en blanco
+    b = 1 ' Resetear variable interna
+    a = a + 1
+  Until (a &gt; 10) ' Hasta que a sea mayor a 10
+End
+ 
+Public Sub bucle_for_each()
+  Dim tabla As Integer[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  Dim a, b As Integer
+ 
+  For Each a In tabla ' Por cada número entero en el arreglo principal
+    For Each b In tabla ' Recorre el arreglo completo nuevamente
+      Print a &amp; " * " &amp; b &amp; " = " &amp; (a * b)
+    Next
+    Print
+  Next
+End</code></pre>
+            
+            <p>Observa críticamente las rutinas con <code>Do While</code> y <code>Repeat</code>: a diferencia del ciclo <code>For</code> que se reinicia automáticamente en cada vuelta, en los ciclos condicionales manuales tenemos que "resetear" obligatoriamente la variable interna (<code>b = 1</code>) justo antes de que el bucle externo termine su iteración. Si olvidamos este paso, el ciclo interno solo correría la primera vez y luego quedaría inoperable.</p>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>Los ciclos anidados nos otorgan la capacidad de transformar procesamiento lineal en barridos de área. Ya sea usando la comodidad automatizada del <code>For... Next</code>, la robustez de los iteradores <code>For Each</code> en arreglos dinámicos, o el control condicional estricto de <code>While</code> y <code>Repeat</code>, la clave de la anidación reside siempre en dominar la jerarquía de las variables internas y externas. Dominar esta dimensionalidad es el paso definitivo hacia el desarrollo de aplicaciones gráficas e interfaces complejas en Gambas.</p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo032ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

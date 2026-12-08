@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Conexión Remota a Servidores y Jerarquía de Operadores</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap009 / Septiembre-25-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>En esta sesión abordaremos dos herramientas fundamentales para trabajar en entornos de desarrollo remotos: cómo establecer una conexión segura hacia un servidor mediante la terminal, y un repaso sobre la jerarquía de operadores matemáticos al programar.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> Conexión al servidor vía SSH
+                <br><span style="color: yellow;">2.- </span> Acceso gráfico con VNC Viewer
+                <br><span style="color: yellow;">3.- </span> Operadores aritméticos y su prioridad
+                <br><span style="color: yellow;">4.- </span> Ejercicios de evaluación matemática
+                <br><span style="color: yellow;">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">1. Conexión al servidor (SSH)</h4>
+            <p>Para trabajar de forma remota sobre un servidor Linux (por ejemplo, para compilar o ejecutar proyectos en un entorno centralizado sin instalar todo localmente), utilizaremos la consola de comandos. Ya sea usando <strong>PowerShell</strong> o <strong>CMD</strong> en Windows, o la <strong>Terminal</strong> en Linux, el comando para abrir un túnel seguro es el mismo.</p>
+            
+            <p>La sintaxis general para establecer la conexión con redirección de puerto es la siguiente:</p>
+            <pre><code>ssh -p [PUERTO] -L 5901:localhost:5901 usuario@direccion_del_servidor</code></pre>
+            
+            <p><span style="color: yellow;">Desglose de cada parámetro:</span></p>
+            <p>
+                <span style="color: yellow;">-p [PUERTO]:</span> Indica el puerto personalizado por el que escuchará el servicio SSH en el servidor remoto (por defecto suele ser el 22, pero muchos servidores usan puertos altos como <code>23456</code> por seguridad).<br><br>
+                <span style="color: yellow;">-L 5901:localhost:5901:</span> Crea un túnel cifrado (<em>Port Forwarding</em>) que redirige tu puerto local <code>5901</code> hacia el puerto <code>5901</code> del servidor remoto, permitiéndote transportar la señal de escritorio gráfico de manera segura.<br><br>
+                <span style="color: yellow;">usuario@direccion_del_servidor:</span> Credencial de acceso compuesta por tu nombre de usuario asignado y la dirección IP o dominio del host remoto (por ejemplo: <code>dev01@servidor.ejemplo.org</code>).
+            </p>
+
+            <p><span style="color: yellow;">Autenticación:</span><br>
+            Al ejecutar el comando por primera vez, la terminal preguntará si confías en la huella digital del servidor (<em>fingerprint</em>); escribe <code>yes</code> y presiona <strong>Enter</strong>. Después te pedirá tu contraseña (por seguridad, al escribirla no aparecerán asteriscos ni caracteres en pantalla). Una vez validada, quedarás dentro de la terminal remota.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+            
+        <section>
+            <h4 style="color: yellow;">2. Acceso Gráfico: VNC Viewer</h4>
+            <p>Mientras mantengas abierta la ventana de la terminal con el túnel SSH activo, puedes conectarte al entorno de escritorio gráfico del servidor utilizando un cliente VNC como <strong>TigerVNC Viewer</strong>.</p>
+            
+            <p>
+                <span style="color: yellow;">1.-</span> Abre el cliente <strong>VNC Viewer</strong> en tu computadora.<br>
+                <span style="color: yellow;">2.-</span> En el campo del servidor, escribe <code>localhost:5901</code> (o <code>127.0.0.1:5901</code>), ya que el túnel SSH está redirigiendo ese puerto local directamente hacia el servidor remoto.<br>
+                <span style="color: yellow;">3.-</span> Haz clic en conectar e introduce la contraseña de sesión gráfica cuando se solicite.
+            </p>
+
+            <p>Puedes descargar una versión estable de TigerVNC Viewer desde su repositorio oficial:<br>
+            <a href="https://sourceforge.net/projects/tigervnc/files/stable/1.16.2/vncviewer-1.16.2.exe/download" style="color: yellow;" target="_blank"><em>Descargar TigerVNC Viewer 1.16.2</em></a></p>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">3. Operadores aritméticos y Prioridad de operaciones</h4>
+            <p>Una vez dentro del entorno de programación, recuerda que la computadora no "adivina" qué operación resolver primero; sigue reglas estrictas de precedencia matemática. Si no usamos paréntesis, el compilador procesará cualquier fórmula en el siguiente orden:</p>
+
+            <p>
+                <span style="color: yellow;">1.- Paréntesis ():</span> Todas las expresiones se simplifican de adentro hacia afuera.<br>
+                <span style="color: yellow;">2.- Exponentes ^:</span> Se calculan de izquierda a derecha.<br>
+                <span style="color: yellow;">3.- Multiplicación y División (*, /, \, MOD):</span> Productos, cocientes reales, división entera y módulos, de izquierda a derecha.<br>
+                <span style="color: yellow;">4.- Suma y Resta (+, -):</span> Al final, se procesan de izquierda a derecha.
+            </p>
+        </section>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo: Evaluación de expresiones en Gambas 3</h4>
+            <p>Observa cómo los paréntesis y el tipo de operador cambian el resultado de una expresión aritmética:</p>
+
+<pre><code>' Gambas module file
+
+Public Sub Main()
+
+    Dim a As Integer = 17
+    Dim b As Integer = 4
+    Dim resultado1 As Float
+    Dim resultado2 As Float
+
+    resultado1 = (a \ b) + (a Mod b) * 2
+    resultado2 = (a / b) + ((a Mod b) ^ 2)
+
+    Print "Resultado 1 (division entera): "; resultado1
+    Print "Resultado 2 (division real):   "; resultado2
+
+End</code></pre>
+            <p><span style="color: yellow;">Salida esperada:</span> <code>resultado1</code> vale <code>6</code> (porque <code>17 \ 4 = 4</code> y <code>1 * 2 = 2</code>), mientras que <code>resultado2</code> vale <code>5.25</code> (porque <code>17 / 4 = 4.25</code> y <code>1 ^ 2 = 1</code>).</p>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Evaluación manual de jerarquía</h4>
+            <p>Calcula a mano el resultado de las siguientes expresiones respetando la precedencia de operadores y comprueba tus respuestas en Gambas 3:</p>
+            <p>
+                <span style="color: yellow;">a)</span> <code>10 + 3 * 4 ^ 2</code><br>
+                <span style="color: yellow;">b)</span> <code>(10 + 3) * 4 ^ 2</code><br>
+                <span style="color: yellow;">c)</span> <code>29 \ 5 + 29 Mod 5</code>
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Fórmula general en una sola línea</h4>
+            <p>Escribe un programa en Gambas 3 que solicite tres coeficientes reales (<code>a</code>, <code>b</code> y <code>c</code>) y calcule las dos raíces de una ecuación cuadrática usando paréntesis adecuados para evitar errores de prioridad en el numerador y denominador.</p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>Dominar el acceso remoto mediante túneles SSH y clientes VNC te permite trabajar en cualquier servidor de desarrollo sin depender del hardware local. Por otro lado, respetar la jerarquía aritmética y agrupar tus expresiones con paréntesis evita errores silenciosos de cálculo en cualquier lenguaje de programación.</p>
+        </section>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Funciones de Conversión de Tipos de Datos</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.compilador{
+    width: 800px;  
+    height: auto; 
+}
+
+.titulo{
+    width: 850px;  
+    height: auto; 
+    padding: 15px;
+}
+
+.decora{
+    width: 250px;  
+    height: auto; 
+    float: right;
+}
+
+.GNU{
+    width: 950px;  
+    height: auto; 
+}
+</style>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./CapituloExtra04/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-CapExtra04 / Septiembre-25-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>En muchos programas necesitaremos convertir un tipo de dato a otro tipo para poder operar con ellos. Este módulo abarca las herramientas nativas de Gambas3 para la conversión y el manejo seguro de errores de usuario.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> Funciones de Conversión disponibles
+                <br><span style="color: yellow;">2.- </span> Ejemplo básico: Cadena a Número
+                <br><span style="color: yellow;">3.- </span> Control de Excepciones con Try y Error
+                <br><span style="color: yellow;">4.- </span> Ejercicios propuestos
+                <br><span style="color: yellow;">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introducción:</h4>
+            <p>En capítulos anteriores vimos que Gambas3 es un lenguaje estrictamente tipado: cada variable ocupa un espacio específico en memoria y solo acepta el tipo de dato para el cual fue declarada. Sin embargo, en el mundo real los datos casi nunca llegan en el formato exacto que necesitamos.</p>
+            <center><img class="compilador" src="./CapituloExtra04/Compilador.png" alt=""></center>
+            <p>Por ejemplo, cuando un usuario escribe <code>"25"</code> por teclado, para nosotros es un número, pero para la computadora puede llegar como una cadena de texto (<span style="color: yellow;">String</span>) con la que no se pueden hacer operaciones matemáticas directamente. Intentar sumar texto con números sin convertirlos antes provocará errores inmediatos en el programa.</p>
+            <p>En este capítulo veremos cómo transformar datos de un tipo a otro (proceso conocido como <span style="color: yellow;">conversión de tipos</span> o <em>casting</em>) usando las funciones nativas de Gambas3, y aprenderemos a proteger nuestro código con <span style="color: yellow;">Try</span> y <span style="color: yellow;">Error</span> para evitar que el programa se cierre abruptamente cuando el usuario introduzca un dato inválido.</p>
+        </section>
+        
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Funciones de Conversión</h4>
+            <p>Gambas nos proporciona una serie de funciones que realizan distintos tipos de conversión dependiendo de nuestras necesidades:</p>
+            <br>
+            
+            <table class="tabla-variables">
+                <thead>
+                    <tr>
+                        <th>Función</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><span style="color: yellow;">CBool</span></td><td>Convierte un valor en Boolean.</td></tr>
+                    <tr><td><span style="color: yellow;">CByte</span></td><td>Convierte un valor en Byte.</td></tr>
+                    <tr><td><span style="color: yellow;">CDate</span></td><td>Convierte un valor en Date.</td></tr>
+                    <tr><td><span style="color: yellow;">CFloat</span></td><td>Convierte un valor en Float.</td></tr>
+                    <tr><td><span style="color: yellow;">CInt</span></td><td>Convierte un valor en Integer.</td></tr>
+                    <tr><td><span style="color: yellow;">CLong</span></td><td>Convierte un valor en Long.</td></tr>
+                    <tr><td><span style="color: yellow;">Conv$</span></td><td>Convierte una cadena de un juego de caracteres a otro.</td></tr>
+                    <tr><td><span style="color: yellow;">CShort</span></td><td>Convierte un valor en Short.</td></tr>
+                    <tr><td><span style="color: yellow;">CSng</span></td><td>Convierte un valor en Single.</td></tr>
+                    <tr><td><span style="color: yellow;">CStr</span></td><td>Convierte un valor en String.</td></tr>
+                    <tr><td><span style="color: yellow;">CVariant</span></td><td>Convierte un valor en Variant. (Solo en versión 3.0)</td></tr>
+                    <tr><td><span style="color: yellow;">DConv$</span></td><td>Convierte una cadena del juego de caracteres del sistema a UTF-8.</td></tr>
+                    <tr><td><span style="color: yellow;">SConv$</span></td><td>Convierte una cadena desde UTF-8 al juego de caracteres del sistema.</td></tr>
+                    <tr><td><span style="color: yellow;">Str$</span></td><td>Convierte un número o fecha en una cadena.</td></tr>
+                    <tr><td><span style="color: yellow;">Val</span></td><td>Convierte una cadena en un número o fecha.</td></tr>
+                </tbody>
+            </table>
+            
+            <br>
+            <p>
+                Para más información visite la documentación oficial de Gambas:<br>
+                <a href="http://gambasdoc.org/help/cat/conv?es&v3" style="color: yellow;"><em>http://gambasdoc.org/help/cat/conv?es&v3</em></a>
+            </p>
+        </section>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+            
+        <section>
+            <h4 style="color: yellow;">Ejemplo de conversión de tipos: Cadena a Número</h4>
+            <p>Este programa recibe una cadena mediante <code>Input</code>, lo convierte en un número usando la función <code>Val()</code>, y le suma 23, mostrando el resultado en pantalla:</p>
+<pre><code>Dim cadena As String
+Dim numero As Float
+
+Print "Ejemplo de conversion de tipos:"
+Print "Convertir una cadena en un numero"
+Input cadena
+
+Print "Esto seria cadena: ", cadena
+numero = Val(cadena) ' aqui hago uso de la función de conversión
+Print "Esto seria como un numero: ", numero
+
+numero += 23 ' le sumo al numero 23 unidades
+Print "Y puedo realizar operaciones con el numero: ", numero</code></pre>
+            
+            <br><br>
+            
+            <h4 style="color: yellow;">Gestión de errores con la orden "Try"</h4>
+            <p>El código anterior funciona, pero ¿qué pasa si el usuario escribe texto en lugar de un número? El programa fallaría y arrojaría un error del tipo: <em>"No coinciden los tipos: Requerido Float, obtenido Null"</em>.</p>
+            <p>El siguiente código "comprueba" que el usuario ha escrito un número y no un texto. En caso de que haya un error en la conversión, el programa captura la excepción con <code>Try</code> y <code>If Error Then</code>, y vuelve a pedir que se introduzca un número mediante un bucle <code>While...Wend</code>:</p>
+<pre><code>' Gambas module file
+Public Sub Main()
+    Dim cadena As String
+    Dim numero As Float
+    Dim Nosalir As Boolean = True
+    
+    Print "Ejemplo de conversion de tipos:"
+    Print "Convertir una cadena en un numero"
+    
+    While Nosalir ' bucle que se repite hasta que se haya introducido un numero 
+        Print "introduce numero:"
+        Input cadena
+        Print "Esto seria cadena: ", cadena
+        
+        Try numero = Val(cadena) ' funcion de conversión protegida por la instrucción Try
+        
+        If Error Then
+            Print "El usuario no ha introducido un numero, vuelve a intentarlo"
+            Nosalir = True 
+        Else
+            Nosalir = False ' esto rompe la condicion del bucle While
+        Endif
+    Wend
+    
+    Print "Esto seria como un numero: ", numero
+    numero += 23 ' le sumo al numero 23 unidades
+    Print "Y puedo realizar operaciones con el numero: ", numero
+End</code></pre>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Laboratorio de conversiones directas</h4>
+            <p>Escribe un pequeño script en Gambas 3 para observar cómo se comportan las funciones de conversión con distintos valores. Declara las variables necesarias e imprime el resultado de:</p>
+            <p>
+                <span style="color: yellow;">a)</span> Convertir el decimal <code>19.85</code> a entero con <code>CInt()</code> (observa si trunca o redondea).<br>
+                <span style="color: yellow;">b)</span> Convertir los enteros <code>0</code>, <code>1</code> y <code>-5</code> a booleano usando <code>CBool()</code>.<br>
+                <span style="color: yellow;">c)</span> Convertir el entero <code>2026</code> a cadena usando <code>CStr()</code> y concatenarlo con el texto <code>"Año actual: "</code>.<br>
+                <span style="color: yellow;">d)</span> Intentar convertir <code>300</code> a <code>CByte()</code> (recuerda que el límite de un Byte es 255) y observar qué sucede en consola.
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Suma segura "a prueba de tontos"</h4>
+            <p>Basándote en el ejemplo de <code>Try</code> y <code>While...Wend</code>, crea un programa que le pida al usuario <span style="color: yellow;">dos números</span> en variables de tipo <code>String</code>.</p>
+            <p>
+                <span style="color: yellow;">1.-</span> Valida el primer dato con <code>Try</code> y <code>Val()</code> hasta que el usuario introduzca un número válido.<br>
+                <span style="color: yellow;">2.-</span> Repite el mismo proceso de validación para el segundo dato.<br>
+                <span style="color: yellow;">3.-</span> Cuando ambos números sean válidos, muestra en pantalla su <span style="color: yellow;">suma</span>, <span style="color: yellow;">resta</span> y <span style="color: yellow;">multiplicación</span>.
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Validador de edad con CByte y Try</h4>
+            <p>Escribe un programa que solicite la edad de una persona como cadena (<code>String</code>) e intente convertirla a <span style="color: yellow;">Byte</span> usando <code>Try edad = CByte(Val(entrada))</code> (o <code>CByte(entrada)</code>). Si el usuario escribe letras, un número negativo o un número mayor a 255, el programa debe capturar el error con <code>If Error Then</code>, mostrar un aviso claro y volver a pedir el dato hasta recibir una edad válida.</p>
+
+            <br><br>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>La conversión de datos es una operación diaria en la programación, especialmente cuando tomamos entradas del usuario (que casi siempre llegan como cadenas de texto). Utilizar funciones como <code>Val()</code> nos permite traducir esa información para realizar cálculos matemáticos. Además, la combinación de <code>Try</code> y el control de <code>Error</code> resulta indispensable para crear programas robustos ("a prueba de tontos") que no colapsen abruptamente si un usuario teclea letras donde iba un número.</p>
+        </section>
+
+        <div class="next-chapter">
+            <a href="./CapituloExtraGambas05.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

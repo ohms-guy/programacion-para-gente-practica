@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>PSeInt: Los estiramientos antes de programar.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+    .Decoracion {
+        width: 300px;
+        height: auto;
+        float: right;
+    }
+    .titulo {
+        width: 800px;
+        height: auto;
+        padding: 15px;
+    }
+    .SegundoMarcador {
+        width: 1100px;
+        height: auto;
+        padding: 15px;
+    }
+    .Tabla {
+        width: 1100px;
+        height: auto;
+        padding: 15px;
+    }
+    .Marcador {
+        width: 1130px;
+        height: auto;
+        padding: 15px;
+    }
+    .Hola {
+        width: 300px;
+        height: auto;
+        float: right;
+        padding: 15px;
+    }
+    .Hola2 {
+        width: 200px;
+        height: auto;
+        float: right;
+        padding: 15px;
+    }
+    .MiniMarcadores {
+        width: 200px;
+        height: auto;
+    }
+    .MiniMarcadores2 {
+        width: 300px;
+        height: auto;
+    }
+    .Menu {
+        width: 830px;
+        height: auto;
+    }
+    .TablaComparativa {
+        width: 730px;
+        height: auto;
+    }
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+
+        <center>
+            <img class="titulo" src="./Capitulo004/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap004 / Agosto-21-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>En este capítulo nos adentramos en el uso de PSeInt y comparamos las operaciones fundamentales de la programación desde el pseudocódigo hasta el código real. Piensa en esto como el índice de nuestro grimoire de comandos básicos.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> Introducción
+                <br><span style="color: yellow;">2.- </span> Comparando conceptos
+                <br><span style="color: yellow;">3.- </span> Primero pseudocódigo, luego Diagrama de flujo y después código!!
+                <br><span style="color: yellow;">4.- </span> Práctica
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Escribir
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Leer
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Asignar "&lt;-"
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Si-Entonces
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Según
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Mientras
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Repetir
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Para
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Subproceso
+                <br><span style="color: yellow;">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <img class="marco-morado Decoracion" src="./Capitulo004/Decoracion.jpg" alt="">
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>Antes de correr un maratón necesitas estirarte, antes de programar en GAMBAS o C necesitas estructurar tu lógica. En este artículo me enfocaré en darte toda la información "de golpe", como un manual de supervivencia, y en los siguientes dos capítulos profundizaremos en temas muy importantes donde no nos podemos permitir dudas.</p>
+            <p>Para hacer estos estiramientos mentales usaremos <span style="color: yellow;">PSeInt</span>. ¿Por qué? Porque PSeInt es una herramienta diseñada específicamente para aprender a programar usando pseudocódigo en español. Nos quita de encima el estrés de olvidar un punto y coma, o de no saber una palabra en inglés, permitiéndonos enfocarnos 100% en la lógica y en cómo fluyen los datos.</p>
+            <p>Veamos cómo es utilizar PSeInt en la práctica. Además, para cada comando, escribiremos el código equivalente en <span style="color: yellow;">Gambas</span> como un apartado extra. Así, mientras dominas la lógica en tu idioma nativo, tu cerebro ya se va imaginando cómo se utilizará en un entorno de desarrollo real.</p>
+            <center><img class="TablaComparativa marco-morado" src="./Capitulo004/TablaComparativa.png" alt=""></center>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">¿Como usamos PSeInt?</h4>
+            <p>En la pantalla de inicio de este programa, veras que a la derecha puedes selecionar diferentes representaciones de comandos en diagrama de flujo. si los selecionas se escibe la estructura en pseudocodigo, 
+            aunque este programa es muy sencillo nos sirve para tener un primer acercamiento a la programacion..</p>
+            
+            <br>
+            <center><img class="Menu" src="./Capitulo004/Pseint.png" alt=""></center>
+
+            <p><span style="color: yellow;">Los programas son como tuberias de agua:</span> Al final estamos programando un flujo de datos con entradas y saldias, piensa que los comandos que se ven a la derecha controlan hacia donde y que hace el flujo. Es como una tuberia donde hay llaves de salida o de entrada, valvulas para evitar el sobreflujo, 
+            y si el sistema tiene errores tambien hay fugas de agua.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Comparando conceptos</h4>
+            <p>Como sabemos, el flujo de un algoritmo lo podemos representar de varias formas. Es como construir una casa: puedes describirla con palabras, hacer un plano arquitectónico, o empezar a poner los ladrillos.</p>
+            <p>
+                <span style="color: yellow;">Pseudocódigo:</span> Representación en texto de los pasos de un programa usando palabras comunes. Es el puente entre el lenguaje humano y el lenguaje de las máquinas.
+                <br>
+                <span style="color: yellow;">Diagrama de flujo:</span> Representación gráfica del pseudocódigo, en formato NS (Nassi-Shneiderman) o tradicional. Te permite ver visualmente hacia dónde "viaja" la información.
+                <br>
+                <span style="color: yellow;">Prueba de escritorio (opcional):</span> Herramienta manual (literalmente papel y lápiz) para seguir paso a paso tu programa y conocer el valor de las variables en cierto punto de ejecución. ¡Ideal para cazar errores de lógica!
+            </p>
+            <p>Pero yo quiero que visualmente veas cómo funciona cada una de estas herramientas en la siguiente tablita comparativa.</p>
+        </section>
+
+        <br><br><br>
+
+        <h4 style="color: yellow;">Primero pseudocodigo, luego Diagrama de flujo y depues codigo!!</h4>
+        <p>Vamos a analizar cada concepto. Los podemos traducir en las operaciones fundamentales de la programación, viendo su evolución desde el pseudocódigo amigable, pasando por su representación visual en diagramas de flujo, hasta llegar al rigor del código real:</p>
+
+        <center>
+            <img class="Tabla" src="./Capitulo004/Tabla.jpg" alt="">
+        </center>
+
+        <p>Ojo, estos no son todos los comandos que podemos utilizar en el mundo del desarrollo. Solo son los más básicos (escribir algo en pantalla y guardar un dato en la memoria). Vimos estos pocos únicamente para asentar las bases y entender visualmente la gran diferencia entre: <em style="color: yellow;">Código estricto y pseudocódigo flexible.</em></p>
+
+        <br><br>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Practica:</h4>
+            <p>En el siguiente capítulo ya vamos a hacer ejercicios completos, pero por ahora nuestra misión es entender cada comando básico de forma aislada. Es decir, vamos a interiorizar el concepto, lo pasaremos a PSeInt para poder verlo en pseudocódigo y diagrama de flujo, y por último, cuando ya estemos listos, veremos su equivalente en GAMBAS.</p>
+            <br>
+            <p>Para indicarle al compilador o intérprete dónde empieza y dónde acaba nuestro bloque principal de código, usamos delimitadores...
+                <br>
+                En PSeInt usamos: <span style="color: yellow;">Proceso (Aqui va el nombre del proceso)</span>, y cerramos con <span style="color: yellow;">Fin Algoritmo</span> o <span style="color: yellow;">FinProceso</span>.
+                <br>
+                Normalmente nombramos al archivo principal como Main, Principal o Proceso. ¡Es la puerta de entrada a tu programa!
+            </p>
+        </section>
+
+        <br>
+
+        <center>
+            <img class="MiniMarcadores" src="./Capitulo004/escribir.png" alt="">
+        </center>
+
+        <section>
+            <img class="Hola" src="./Capitulo004/Hola.png" alt="">
+            <h4 style="color: yellow;">Escribir:</h4>
+            <p>Escribir es básicamente imprimir algo en pantalla, ya sea una serie de caracteres, un mensaje de bienvenida o el resultado de un cálculo numérico que le queremos mostrar al usuario. Esto es tan fundamental que el ejercicio más básico de la programación en cualquier idioma, el famoso "Hola Mundo", consiste en dominar este comando. Es la forma en que la máquina se comunica con nosotros.</p>
+            <br>
+            <p>
+                <span style="color: yellow;">Pseudocódigo en pseint:</span>
+                <br>
+                Si abrimos PSeInt y escribimos lo siguiente, tendrás oficialmente tu primer programa comunicándose contigo.
+                <br>
+            </p>
+
+            <pre><code>
+Proceso EjemploSencillo
+
+    Escribir "Holaaaa"           *<* -- Aqui esta el comando de "escribir".
+
+Fin Algoritmo
+            </code></pre>
+
+            <br>
+            <p>
+                <span style="color: yellow;">Salida en consola del pseudocodigo:</span>
+                <br>
+                Así se ve el código cuando lo compilamos y ejecutamos. La consola negra cobra vida y solo nos muestra el texto que le ordenamos escribir.
+                <br>
+            </p>
+
+            <center>
+                <img class="marco-morado" src="./Capitulo004/EscribirSalida.png" alt="">
+            </center>
+            <br>
+            <p><span style="color: yellow;">Codigo en GAMBAS</span></p>
+            <p>Cuando pasamos a un código real, el entorno cambia. Suele ser un poco más estricto que el pseudocódigo.
+                <br>
+                Además, debido a que esto ya no es PSeInt, la instrucción cambia a su equivalente en inglés.
+            </p>
+
+            <pre><code>
+Public Sub Main()
+
+    Print "Holaaa"              *<* -- Aqui esta el comando de escribir.
+
+End
+            </code></pre>
+        </section>
+
+        <br><br><br>
+
+        <center>
+            <img class="MiniMarcadores" src="./Capitulo004/leer.png" alt="">
+        </center>
+
+        <section>
+            <center>
+                <img class="Hola" src="./Capitulo004/Dato.png" alt="">
+            </center>
+            <h4 style="color: yellow;">Leer:</h4>
+            <p>Un programa que solo "escribe" es como ver una película: no puedes interactuar con él. El comando Leer sirve para ingresar datos del exterior. Le pediremos al usuario, mediante una pregunta, información importante. El programa se "pausa" esperando que el usuario teclee algo, y luego nosotros almacenaremos esa respuesta en la memoria para usarla más adelante.</p>
+            <br>
+            <p>
+                <span style="color: yellow;">Pseudocódigo en pseint:</span>
+                <br>
+                Primero escribimos en pantalla una pregunta. Luego, usamos el comando leer, lo que abrirá un canal para que el usuario teclee su respuesta en la consola.
+                <br>
+            </p>
+
+            <pre><code>
+Proceso EjemploSencillo
+
+    Escribir "Holaaaa"           *<* -- Aqui esta el comando de "escribir".
+
+    Escribir "¿Cuál es tu color favorito?";     *<* -- Aqui esta el comando de escribir.
+
+    Leer respuesta;                             *<* -- Aqui esta el comando para leer.
+
+    Escribir respuesta;
+
+FinAlgoritmo
+            </code></pre>
+
+            <br>
+            <p>
+                <span style="color: yellow;">Salida en consola del pseudocodigo:</span>
+                <br>
+                Al ejecutarlo, la consola mostrará la pregunta y se quedará parpadeando, esperando. Una vez que el usuario escribe su color y presiona Enter, el programa continúa y repite la respuesta.
+            </p>
+
+            <center>
+                <img class="marco-morado" src="./Capitulo004/LeerSalida.png" alt="">
+            </center>
+            <br>
+            <p><span style="color: yellow;">Codigo en GAMBAS</span></p>
+            <p>¡Aquí la cosa se pone seria y todo se vuelve más técnico! Empezamos a ver palabras reservadas nuevas, y seguro te preguntas: <em style="color: yellow;">¿Qué es un String? ¿Qué es eso de DIM?</em>
+                <br>
+                Vamos de una vez a contestar estas dudas conceptuales, para no acumularlas y que queden claras desde el principio.
+            </p>
+
+            <pre><code>
+Public Sub Main()
+
+    Dim respuesta As String
+
+    Print "¿Cuál es tu color favorito?"
+
+    Input respuesta
+
+    Print respuesta
+
+End Sub
+            </code></pre>
+            <br>
+            <p>
+                <span style="color: yellow;">¿Que es un DIM?</span>
+                Este término viene históricamente de "dimensionar". Es decir, le estamos dando una orden directa al sistema operativo: "dimensiona qué tan grande es este dato y resérvame un espacio físico en la memoria RAM".
+                <br>
+                En este código en concreto, le estamos diciendo a la computadora:
+            </p>
+            <br>
+            <center>
+                <em style="color: yellow;">"Oye máquina, voy a usar una cadena de texto (String) que se llamará 'respuesta', así que dimensiona un cajón en tu memoria y ponle esa etiqueta."</em>
+            </center>
+            <br>
+            <p>
+                Ojo, no en todos los lenguajes modernos se utiliza <span style="color: yellow;">"DIM"</span>. Esto es una palabra clave clásica que se utiliza principalmente en la familia de lenguajes <span style="color: yellow;">BASIC</span> (Beginner's All-purpose Symbolic Instruction Code), y como GAMBAS es un descendiente directo de esta familia (Gambas Almost Means Basic), hereda esta elegante forma de declarar variables.
+            </p>
+            <br>
+        </section>
+
+        <br><br><br>
+
+        <center>
+            <img class="MiniMarcadores" src="./Capitulo004/Asignar.png" alt="">
+        </center>
+        <center>
+            <img class="Hola2" src="./Capitulo004/Asignar2.png" alt="">
+        </center>
+
+        <section>
+            <h4 style="color: yellow;">Asignar "&lt; -":</h4>
+            <p>En la vida real y en las matemáticas usamos el signo igual (=) para decir que dos cosas valen lo mismo. Pero en programación, asignar significa "tomar lo que está a la derecha y meterlo dentro de la variable que está a la izquierda".
+                <br>
+                Para dejar esto clarísimo, en PSeInt no usamos el clásico <span style="color: yellow;">(=)</span>, en su lugar usamos una flecha literal <span style="color: yellow;">(*<*-)</span>, apuntando hacia dónde viaja la información.
+                <br>
+                No hay mucho misterio: es la acción de rellenar esa "caja de memoria" que reservamos antes con un valor específico.
+            </p>
+            <br>
+            <p>
+                <span style="color: yellow;">Pseudocódigo en pseint:</span>
+                <br>
+                En este ejemplo, primero leemos un nombre, y luego demostramos cómo la variable "nombre" puede ser sobreescrita. Usamos la flechita para meterle el valor "Apodo" a la fuerza.
+                <br>
+            </p>
+
+            <pre><code>
+Proceso SoyProcesoPrincipal
+
+    Escribir "Introduzca su nombre"
+
+    Leer nombre
+
+    Escribir nombre
+
+    nombre *<*- "Apodo"
+
+    Escribir nombre
+
+FinProceso
+            </code></pre>
+
+            <br>
+            <center>
+                <img src="./Capitulo004/AsignarSalida.png" alt="">
+            </center>
+            <p><span style="color: yellow;">Codigo en GAMBAS</span></p>
+            <p>A diferencia de PSeInt, Gambas (y el 99% de los lenguajes reales) usa simplemente el símbolo de igual para la asignación, asumiendo que entiendes que el valor viaja de derecha a izquierda.</p>
+            <center><em style="color: yellow;">Variable = ValorAAsignar</em></center>
+
+            <pre><code>
+Public Sub Main()
+
+    Dim x As Integer
+
+    x = 10
+
+    Print x
+
+End
+            </code></pre>
+            <br>
+        </section>
+
+        <br><br><br>
+
+        <center>
+            <img class="MiniMarcadores" src="./Capitulo004/SiEntonces.png" alt="">
+        </center>
+        <img class="Hola" src="./Capitulo004/SiEntonces2.png" alt="">
+
+        <section>
+            <h4 style="color: yellow;">Si-Entonces:</h4>
+            <p>Aquí es donde el código cobra inteligencia. Esto es una bifurcación en el flujo del programa: <em style="color: yellow;">si esta condición se cumple, entonces haz esto; si no, haz esto otro</em>. Es como cuando sales de casa: "Si llueve, entonces llevo paraguas". Esta estructura, conocida en inglés universalmente como <em style="color: yellow;">If-Then</em>, es la herramienta de control más básica y poderosa que permite a tu programa tomar decisiones basándose en el estado de sus variables.</p>
+            <br>
+            <p>
+                <span style="color: yellow;">Pseudocódigo en pseint:</span>
+                <br>
+                Evaluaremos una variable llamada edad. Si el número almacenado en esa variable es mayor o igual a 18, el programa decidirá entrar a ese bloque de código y ejecutar el mensaje. Si fuera 14, simplemente ignoraría ese bloque.
+                <br>
+            </p>
+
+            <pre><code>
+Proceso SoyProcesoPrincipal
+
+    edad  *<*- 14
+
+    Si edad >= 18 Entonces
+
+        Escribir "Mayor de edad"
+
+    FinSi
+
+FinProceso
+            </code></pre>
+
+            <br>
+            <p><span style="color: yellow;">Codigo en GAMBAS</span></p>
+            <p>La estructura lógica es idéntica, solo que traducimos los comandos al inglés. "If" para el condicional, "Then" para abrir la puerta de acción, y "Endif" para delimitar dónde termina esa consecuencia.</p>
+            <center><em style="color: yellow;">If (Condición) Then ... Endif</em></center>
+
+            <pre><code>
+Public Sub Main()
+
+    Dim edad As Integer = 14
+
+    If edad >= 18 Then
+
+        Print "Mayor de edad"
+
+    Endif
+
+End
+            </code></pre>
+            <br>
+        </section>
+
+        <br><br><br>
+
+        <center>
+            <img class="MiniMarcadores" src="./Capitulo004/Segun.png" alt="">
+        </center>
+        <img class="Hola" src="./Capitulo004/Segun2.png" alt="">
+
+        <section>
+            <h4 style="color: yellow;">Según:</h4>
+            <p>Imagina que estás en un restaurante y tienes un menú numerado. No vas a hacer 20 preguntas de "Si-Entonces" seguidas (¿Quieres el plato 1? ¿Quieres el plato 2?). El comando "Según" (conocido en inglés como <em style="color: yellow;">Switch o Select Case</em>) evalúa una sola variable y, dependiendo de su valor, "salta" directamente al bloque de código correspondiente. Es la forma más limpia y eficiente de programar menús u opciones múltiples.</p>
+            <br>
+            <p>
+                <span style="color: yellow;">Pseudocódigo en pseint:</span>
+                <br>
+                Evaluamos la variable 'grado_obesidad'. Según el número exacto que contenga, el programa ejecutará el caso 1, 2, o 3. También tenemos una red de seguridad llamada "De Otro Modo" por si el usuario introduce un número que no estaba en las opciones.
+                <br>
+            </p>
+
+            <pre><code>
+Proceso SoyProcesoPrincipal
+
+    grado_obesidad  *<*- -3
+
+    Segun grado_obesidad Hacer
+
+        1:
+            Escribir "Obesidad leve"
+
+        2:
+            Escribir "Obesidad severa"
+
+        3:
+            Escribir "Obesidad mórbida"
+
+        De Otro Modo:
+            Escribir "Fuera de rango"
+
+    Fin Segun
+
+FinProceso
+            </code></pre>
+
+            <br>
+            <center>
+                <img class="marco-morado" src="./Capitulo004/SegunSalida.png" alt="">
+            </center>
+            <p><span style="color: yellow;">Codigo en GAMBAS</span></p>
+            <p>En Gambas, esta estructura se invoca con la sintaxis clásica de BASIC: `Select Case`. Es increíblemente legible y mantiene nuestro código libre del desastre visual que sería anidar decenas de 'Ifs'.</p>
+            <center><em style="color: yellow;">Select Case (variable) ... Case X ... End Select</em></center>
+
+            <pre><code>
+Public Sub Main()
+
+    Dim grado_obesidad As Integer = -3
+
+    Select Case grado_obesidad
+
+        Case 1
+            Print "Obesidad leve"
+
+        Case 2
+            Print "Obesidad severa"
+
+        Case 3
+            Print "Obesidad mórbida"
+
+        Default
+            Print "Fuera de rango"
+
+    End Select
+
+End
+            </code></pre>
+            <br>
+        </section>
+
+        <br><br><br>
+
+        <center>
+            <img class="MiniMarcadores" src="./Capitulo004/Mientras.png" alt="">
+        </center>
+
+        <section>
+            <h4 style="color: yellow;">Mientras:</h4>
+            <p>Entramos al territorio de los bucles. El comando "Mientras" (conocido como bucle <em style="color: yellow;">While</em> en casi todos los lenguajes de programación) es una estructura de control que repite un bloque de código sin descanso, *mientras* una condición específica se siga evaluando como verdadera. Es como decir: "Mientras siga lloviendo, mantén el paraguas abierto". Si la condición es falsa desde el principio, el código interno jamás se ejecutará.</p>
+            <br>
+            <p>
+                <span style="color: yellow;">Pseudocódigo en pseint:</span>
+                <br>
+                Aquí le decimos al programa que entre en un bucle repetitivo. Mientras el usuario teclee números diferentes de cero, le seguiremos pidiendo valores. El bucle solo se rompe cuando la variable se convierte en 0.
+                <br>
+            </p>
+
+            <pre><code>
+Proceso SoyProcesoPrincipal
+
+    variable  *<*- 1
+
+    Mientras variable *<*> 0 Hacer
+
+        Escribir "Escriba el valor de la variable, escriba 0 para terminar"
+
+        Leer variable
+
+        Escribir "El valor introducido fue " variable
+
+    Fin Mientras
+
+FinProceso
+            </code></pre>
+
+            <br>
+            <p><span style="color: yellow;">Codigo en GAMBAS</span></p>
+
+            <pre><code>
+Public Sub Main()
+
+    Dim variable As Integer = 1
+
+    While variable *<*> 0
+
+        Print "Escriba el valor de la variable, escriba 0 para terminar"
+
+        Input variable
+
+        Print "El valor introducido fue "; variable
+
+    Wend
+
+End
+            </code></pre>
+        </section>
+
+        <br><br><br>
+
+        <center>
+            <img class="MiniMarcadores" src="./Capitulo004/Repetir.png" alt="">
+        </center>
+
+        <section>
+            <h4 style="color: yellow;">Repetir:</h4>
+            <p>Es el hermano gemelo del bucle "Mientras", pero con una diferencia vital. El comando Repetir (conocido como <em style="color: yellow;">Do-While</em> o <em style="color: yellow;">Repeat-Until</em>) ejecuta el bloque de instrucciones *al menos una vez* antes de evaluar la condición al final. Es decir, primero dispara y luego pregunta. Es ideal para menús donde quieres mostrar las opciones al usuario al menos una vez antes de decidir si sales del programa.</p>
+            <br>
+            <p>
+                <span style="color: yellow;">Pseudocódigo en pseint:</span>
+                <br>
+                Fíjate cómo no evaluamos la condición al inicio. Entramos directo a la acción: pedimos la variable, la leemos, y hasta el fondo del bloque revisamos la condición de salida ("Hasta Que variable == 0").
+                <br>
+            </p>
+
+            <pre><code>
+Proceso SoyProcesoPrincipal
+
+    variable  *<*- 1
+
+    Repetir
+
+        Escribir "Escriba el valor de la variable, escriba 0 para terminar"
+
+        Leer variable
+
+        Escribir "El valor introducido fue " variable
+
+    Hasta Que variable == 0
+
+FinProceso
+            </code></pre>
+
+            <br>
+            <p><span style="color: yellow;">Codigo en GAMBAS</span></p>
+
+            <pre><code>
+Public Sub Main()
+
+    Dim variable As Integer = 1
+
+    Repeat
+
+        Print "Escriba el valor de la variable, escriba 0 para terminar"
+
+        Input variable
+
+        Print "El valor introducido fue "; variable
+
+    Until variable = 0
+
+End
+            </code></pre>
+        </section>
+
+        <br><br><br>
+
+        <center>
+            <img class="MiniMarcadores" src="./Capitulo004/Para2.png" alt="">
+        </center>
+        <img class="Hola" src="./Capitulo004/.png" alt="">
+
+        <section>
+            <h4 style="color: yellow;">Para:</h4>
+            <p>El bucle de los ordenados. A diferencia de Mientras o Repetir (donde no sabes exactamente cuántas veces girará el bucle hasta que pase algo), el comando "Para" (el omnipresente bucle <em style="color: yellow;">For</em>) sirve para repetir un bloque de código un número exacto y predeterminado de veces. Usa una variable interna que funciona como un contador automático, sumando o restando paso a paso hasta llegar a su meta.</p>
+            <br>
+            <p>
+                <span style="color: yellow;">Pseudocódigo en pseint:</span>
+                <br>
+                Configuramos nuestra variable para que empiece valiendo 1, y en cada vuelta le sumamos 1 (Con Paso 1), hasta que alcance exactamente el valor 5. Cuando lo haga, el bucle termina de forma automática.
+                <br>
+            </p>
+
+            <pre><code>
+Proceso SoyProcesoPrincipal
+
+    Para variable *<*- 1 Hasta 5 Con Paso 1 Hacer
+
+        Escribir "Variable vale " variable
+
+    Fin Para
+
+FinProceso
+            </code></pre>
+
+            <br>
+            <p><span style="color: yellow;">Codigo en GAMBAS</span></p>
+            <p>En Gambas y otros lenguajes, el For es una de las estructuras más usadas para recorrer arreglos o listas de datos. El comando `Next` es la instrucción que cierra el bloque y le dice al contador que avance al siguiente número.</p>
+            <center><em style="color: yellow;">For contador = inicio To fin Step avance</em></center>
+
+            <pre><code>
+Public Sub Main()
+
+    Dim variable As Integer
+
+    For variable = 1 To 5 Step 1
+
+        Print "Variable vale "; variable
+
+    Next
+
+End
+            </code></pre>
+            <br>
+        </section>
+
+        <br><br><br>
+
+        <center>
+            <img class="MiniMarcadores2" src="./Capitulo004/Subrproceso.png" alt="">
+        </center>
+        <img class="Hola" src="./Capitulo004/.png" alt="">
+
+        <section>
+            <h4 style="color: yellow;">Subproceso:</h4>
+            <p>Llegamos al jefe final de los conceptos básicos. A medida que tu código crece, escribir todo en un solo archivo kilométrico se vuelve imposible de leer. Un Subproceso (también llamado Función, Subrutina o Método) te permite encapsular un bloque de código que hace una tarea muy específica, ponerle un nombre, y "llamarlo" desde tu código principal cada vez que lo necesites sin tener que reescribirlo. ¡Es la clave de la programación modular y ordenada!</p>
+            <br>
+            <p>
+                <span style="color: yellow;">Pseudocódigo en pseint:</span>
+                <br>
+                Creamos un mini-programa externo llamado "Saludar" que recibe un dato (un argumento). En nuestro "Proceso SoyProcesoPrincipal", simplemente invocamos esa herramienta dándole el nombre "Carlos".
+                <br>
+            </p>
+
+            <pre><code>
+SubProceso Saludar(nombre)
+
+    Escribir "Hola, ", nombre
+
+FinSubProceso
+
+Proceso SoyProcesoPrincipal
+
+    Saludar("Carlos")
+
+FinProceso
+            </code></pre>
+
+            <br>
+            <p><span style="color: yellow;">Codigo en GAMBAS</span></p>
+
+            <pre><code>
+Public Sub Main()
+
+    Saludar("Carlos")
+
+End
+
+Public Sub Saludar(nombre As String)
+
+    Print "Hola, "; nombre
+
+End
+            </code></pre>
+            <br>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>Dominar la programación no se trata de memorizar palabras clave extrañas en inglés, sino de estructurar correctamente la lógica del flujo de la información. Esa es tu verdadera tarea como desarrollador. Una vez que entiendes la idea, el concepto y la estructura utilizando PSeInt, traducirla a la sintaxis real de Gambas (o de cualquier otro lenguaje moderno) es solo cuestión de trámite.</p>
+            <p>¡Felicidades por sobrevivir a la teoría pesada! En los próximos grimorios aplicaremos todos estos hechizos lógicos en verdaderos retos prácticos. Respira hondo, guarda tus progresos y prepárate.</p>
+        </section>
+
+        <div class="next-chapter">
+            <a href="./Capitulo005ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+
+</body>
+</html>

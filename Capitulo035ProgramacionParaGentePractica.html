@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Capítulo 035: Arreglos tipo matriz.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap035 / Noviembre-27-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>En este capítulo damos el salto formal de los vectores unidimensionales a los <span class="keyword">arreglos bidimensionales (matrices)</span>. Aprenderemos qué son, cómo se direccionan sus celdas mediante dos índices, cómo se declaran correctamente en Gambas 3 sin caer en errores de compilación y cómo recorrerlas con precisión usando bucles anidados.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: Cuando una sola fila no alcanza
+                <br><span class="keyword">2.- </span> Teoría: Fundamentos de los arreglos tipo matriz
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> ¿Qué es una matriz? Filas, columnas y coordenadas [f, c]
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Matrices rectangulares vs Matrices cuadradas
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Declaración en Gambas 3 (Dinámicas vs Incrustadas)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Propiedades clave (.Bounds, .Count) y límites base cero
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Cómo se recorre una matriz: Por filas vs Por columnas
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Bajo el capó: Cómo guarda una matriz la memoria RAM
+                <br><span class="keyword">3.- </span> Ejemplos prácticos en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: Declaración, escritura manual y lectura de una matriz 2×3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: Llenado automático e impresión en formato de tabla (3×4)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: Captura interactiva por teclado con validación
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 4: Comparación directa entre barrido por filas y por columnas
+                <br><span class="keyword">4.- </span> Ejercicios propuestos de arranque
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: Cuando una sola fila no alcanza</h4>
+            <p>Con los <span class="keyword">vectores</span> aprendiste a guardar una lista completa de datos bajo un solo nombre, accediendo a cada elemento mediante un único índice <code>v[i]</code>. Eso resuelve muchísimos problemas: las notas de un estudiante, los precios de una semana o una lista de puntajes.</p>
+            <p>El muro aparece en cuanto necesitas trabajar con una <span class="keyword">colección</span>: las 30 calificaciones de un grupo, las lecturas de un sensor cada segundo durante un minuto o los nombres de 100 usuarios. Declarar <code>dato1</code>, <code>dato2</code>, <code>dato3</code>... hasta <code>dato100</code> haría imposible usar bucles, buscar valores o calcular promedios sin escribir cientos de líneas repetidas.</p>
+            <p>La solución limpia es un <span class="keyword">arreglo tipo matriz</span> (o arreglo bidimensional): una sola estructura de datos en forma de cuadrícula que organiza la información en <span class="keyword">filas horizontales</span> y <span class="keyword">columnas verticales</span>.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. ¿Qué es una matriz? Filas, columnas y coordenadas [f, c]</h4>
+            <p>Un <span class="keyword">arreglo tipo matriz</span> es una colección finita, ordenada y <span class="keyword">homogénea</span> (todos sus elementos deben ser del mismo tipo de dato: todos <code>Integer</code>, todos <code>Float</code> o todos <code>String</code>) dispuesta en dos dimensiones.</p>
+            <p>Para ubicar cualquier celda exacta dentro de la tabla, necesitamos un par de coordenadas enteras escritas entre corchetes y separadas por coma: <span class="keyword">matriz[fila, columna]</span>.</p>
+
+<pre><code>Matriz de 3 filas × 4 columnas (Total = 3 × 4 = 12 celdas)
+
+                 Col 0      Col 1      Col 2      Col 3
+               +----------+----------+----------+----------+
+     Fila 0 -&gt; |  [0, 0]  |  [0, 1]  |  [0, 2]  |  [0, 3]  |
+               +----------+----------+----------+----------+
+     Fila 1 -&gt; |  [1, 0]  |  [1, 1]  |  [1, 2]  |  [1, 3]  |
+               +----------+----------+----------+----------+
+     Fila 2 -&gt; |  [2, 0]  |  [2, 1]  |  [2, 2]  |  [2, 3]  |
+               +----------+----------+----------+----------+</code></pre>
+            <br>
+            <p><span class="keyword">Regla inquebrantable del orden:</span> En programación (y en álgebra lineal), <span class="keyword">el primer número SIEMPRE es la fila</span> (eje vertical: de arriba hacia abajo) y <span class="keyword">el segundo número SIEMPRE es la columna</span> (eje horizontal: de izquierda a derecha). Confundir <code>[1, 2]</code> con <code>[2, 1]</code> apunta a dos celdas completamente distintas.</p>
+            <p>Además, en Gambas 3 ambos índices comienzan en <span class="keyword">0</span> (indexado base cero). En una matriz de <code>M × N</code>:</p>
+            <p>
+                <span class="keyword">- Filas válidas:</span> desde <code>0</code> hasta <code>M - 1</code>.
+                <br><span class="keyword">- Columnas válidas:</span> desde <code>0</code> hasta <code>N - 1</code>.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Matrices rectangulares vs Matrices cuadradas</h4>
+            <p>Según la relación entre su número de filas (<code>M</code>) y su número de columnas (<code>N</code>), distinguirás dos casos principales:</p>
+            <p>
+                <span class="keyword">Matriz Rectangular (M ≠ N):</span> Tiene distinta cantidad de filas y columnas. Por ejemplo, una matriz de <code>3 × 5</code> (3 vendedores y 5 días laborales) o un tablero de <code>4 × 6</code>.
+                <br><br>
+                <span class="keyword">Matriz Cuadrada (M = N):</span> Tiene exactamente el mismo número de filas y columnas (<code>3 × 3</code>, <code>4 × 4</code>, <code>8 × 8</code> como un tablero de ajedrez). Solo las matrices cuadradas poseen <span class="keyword">diagonal principal</span> (donde <code>f = c</code>) y <span class="keyword">diagonal secundaria</span> (donde <code>f + c = N - 1</code>).
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Cómo declarar una matriz en Gambas 3 (El error de "matrices incrustadas")</h4>
+            <p>Gambas 3 soporta dos maneras distintas de declarar arreglos bidimensionales, y mezclarlas en el lugar equivocado produce uno de los errores más comunes para principiantes:</p>
+            <table>
+                <tr>
+                    <th>Tipo de declaración</th>
+                    <th>Sintaxis en Gambas 3</th>
+                    <th>Dónde funciona</th>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Arreglo Dinámico 2D</span><br>(Recomendado siempre)</td>
+                    <td><code>Dim mat As New Integer[3, 4]</code></td>
+                    <td>Funciona <span class="keyword">en todas partes</span> (adentro de <code>Main()</code>, dentro de cualquier <code>Sub</code>/<code>Function</code> o como variable de módulo).</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Matriz Incrustada</span><br>(Tamaño fijo de clase)</td>
+                    <td><code>Private mat[3, 4] As Integer</code></td>
+                    <td>Solo se permite <span class="keyword">fuera de las subrutinas</span> (a nivel de módulo o clase). Si intentas escribir <code>Dim mat[3, 4] As Integer</code> dentro de <code>Main()</code>, Gambas lanza el error: <em>"Las matrices incrustadas están prohibidas aquí"</em>.</td>
+                </tr>
+            </table>
+            <br>
+            <p><span class="keyword">Valores iniciales automáticos:</span> Cuando creas una matriz con <code>New</code>, Gambas limpia toda su memoria de inmediato: las matrices de <code>Integer</code> o <code>Float</code> nacen llenas de <span class="keyword">0</span>, las de <code>Boolean</code> nacen en <span class="keyword">False</span> y las de <code>String</code> nacen con cadenas vacías <code>""</code>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Propiedades clave en Gambas 3 (.Bounds y .Count)</h4>
+            <p>Si pasas una matriz como parámetro a una subrutina y no recuerdas cuántas filas o columnas tenía, Gambas 3 te permite consultar sus dimensiones reales en tiempo de ejecución:</p>
+            <p>
+                <span class="keyword">mat.Bounds[0]:</span> Devuelve la cantidad total de <span class="keyword">filas</span> (en una <code>3 × 4</code> devuelve <code>3</code>; el último índice válido de fila es <code>mat.Bounds[0] - 1</code>).
+                <br><br>
+                <span class="keyword">mat.Bounds[1]:</span> Devuelve la cantidad total de <span class="keyword">columnas</span> (en una <code>3 × 4</code> devuelve <code>4</code>; el último índice válido de columna es <code>mat.Bounds[1] - 1</code>).
+                <br><br>
+                <span class="keyword">mat.Count:</span> Devuelve el <span class="keyword">total absoluto de celdas</span> de la matriz (en una <code>3 × 4</code> devuelve <code>12</code>).
+                <br><br>
+                <span class="keyword">mat.Fill(valor):</span> Rellena en una sola instrucción todas las celdas de la matriz con un mismo valor inicial (por ejemplo, <code>mat.Fill(-1)</code>).
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>5. Bucles anidados: Recorrido por filas vs Recorrido por columnas</h4>
+            <p>Para visitar un vector de 1 dimensión necesitas 1 bucle. Para visitar todas las celdas de una matriz de 2 dimensiones necesitas obligatoriamente <span class="keyword">dos bucles anidados</span> (un bucle dentro de otro):</p>
+            <p>
+                <span class="keyword">1.- Recorrido por Filas (Horizontal):</span>
+                <br>El bucle <span class="keyword">externo</span> avanza fila por fila (<code>f</code>), y por cada fila el bucle <span class="keyword">interno</span> barre todas sus columnas (<code>c</code>) de izquierda a derecha. Es exactamente igual que leer un libro renglón por renglón. Es el recorrido habitual para imprimir la matriz como tabla en la consola.
+                <br><br>
+                <span class="keyword">2.- Recorrido por Columnas (Vertical):</span>
+                <br>El bucle <span class="keyword">externo</span> fija una columna (<code>c</code>), y el bucle <span class="keyword">interno</span> baja por todas las filas (<code>f</code>) de esa columna de arriba hacia abajo. Se usa cuando necesitas procesar información agrupada verticalmente (por ejemplo, sacar el promedio de una columna entera).
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>6. Bajo el capó: Cómo guarda una matriz la memoria RAM</h4>
+            <p>Aunque tú visualizas la matriz como un rectángulo, la memoria RAM de tu computadora es una sola línea recta de direcciones consecutivas. Internamente, Gambas aplana la matriz guardando primero toda la Fila 0, enseguida toda la Fila 1, luego la Fila 2, y así sucesivamente (ordenamiento llamado <span class="keyword">Row-Major</span>).</p>
+<pre><code>En RAM, una matriz de 2×3 se almacena realmente en fila india así:
+[ [0,0] | [0,1] | [0,2] | [1,0] | [1,1] | [1,2] ]
+
+Fórmula que calcula el procesador en O(1):
+Indice_Lineal = (fila * Total_Columnas) + columna</code></pre>
+            <p>Por esta razón, recorrer una matriz <span class="keyword">por filas</span> suele ser más rápido para la memoria caché del procesador, porque lee bytes contiguos sin dar saltos en la RAM.</p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: Declaración, escritura manual y lectura (Matriz 2×3)</h4>
+            <p>Empecemos sin bucles para ver con total claridad cómo se guarda y consulta un dato en coordenadas específicas <code>[fila, columna]</code>:</p>
+
+<pre><code>' Gambas module file (Main.module)
+
+Public Sub Main()
+
+    ' Declaramos una matriz dinámica de 2 filas (0..1) y 3 columnas (0..2)
+    Dim m As New Integer[2, 3]
+
+    ' Escritura manual celda por celda
+    m[0, 0] = 10
+    m[0, 1] = 20
+    m[0, 2] = 30
+
+    m[1, 0] = 40
+    m[1, 1] = 50
+    m[1, 2] = 60
+
+    ' Lectura directa y consulta de dimensiones
+    Print "Valor en fila 0, columna 2: "; m[0, 2]   ' Imprime 30
+    Print "Valor en fila 1, columna 0: "; m[1, 0]   ' Imprime 40
+    Print "Filas totales:    "; m.Bounds[0]         ' Imprime 2
+    Print "Columnas totales: "; m.Bounds[1]         ' Imprime 3
+    Print "Celdas totales:   "; m.Count             ' Imprime 6
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: Llenado con bucles anidados e impresión en formato de tabla</h4>
+            <p>Escribir celdas a mano deja de ser práctico en cuanto la matriz crece. Aquí llenamos una matriz de <code>3 × 4</code> con números consecutivos del <code>1</code> al <code>12</code> y la dibujamos alineada en consola:</p>
+
+<pre><code>Public Sub ImprimirTabla()
+
+    Dim tabla As New Integer[3, 4]
+    Dim f As Integer
+    Dim c As Integer
+    Dim contador As Integer = 1
+
+    ' 1. Llenado por filas usando .Bounds para no escribir números mágicos
+    For f = 0 To tabla.Bounds[0] - 1
+        For c = 0 To tabla.Bounds[1] - 1
+            tabla[f, c] = contador
+            contador = contador + 1
+        Next
+    Next
+
+    ' 2. Impresión en formato visual de cuadrícula
+    Print "=== MATRIZ 3x4 ==="
+    For f = 0 To tabla.Bounds[0] - 1
+        For c = 0 To tabla.Bounds[1] - 1
+            ' El punto y coma (;) al final evita el salto de línea
+            ' "\t" inserta una tabulación para alinear las columnas
+            Print tabla[f, c]; "\t";
+        Next
+        ' Al terminar todas las columnas de la fila actual, bajamos de renglón
+        Print ""
+    Next
+
+End</code></pre>
+            <br>
+            <p><span class="keyword">Salida en consola:</span></p>
+<pre><code>=== MATRIZ 3x4 ===
+1       2       3       4
+5       6       7       8
+9       10      11      12</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: Captura interactiva por teclado (Calificaciones de 2 alumnos × 3 exámenes)</h4>
+            <p>En programas reales los datos suelen venir del usuario. Observa cómo le indicamos al humano la fila y columna sumándole <code>1</code> al imprimir (para que vea "Alumno 1" en lugar de "Alumno 0"), mientras internamente seguimos guardando en base cero:</p>
+
+<pre><code>Public Sub CapturarCalificaciones()
+
+    Dim notas As New Float[2, 3]
+    Dim f As Integer
+    Dim c As Integer
+    Dim sEntrada As String
+    Dim valor As Float
+
+    Print "=== CAPTURA DE CALIFICACIONES ==="
+    For f = 0 To notas.Bounds[0] - 1
+        Print "--- Alumno #"; (f + 1); " ---"
+        For c = 0 To notas.Bounds[1] - 1
+            Print "  Parcial "; (c + 1); ": ";
+            Input sEntrada
+
+            Try valor = CFloat(sEntrada)
+            If Error Then
+                Print "  Dato inválido, se guardará 0.0"
+                valor = 0.0
+            Endif
+
+            notas[f, c] = valor
+        Next
+    Next
+
+    Print ""
+    Print "=== TABLA CAPTURADA ==="
+    For f = 0 To notas.Bounds[0] - 1
+        Print "Alumno "; (f + 1); ":\t";
+        For c = 0 To notas.Bounds[1] - 1
+            Print Format(notas[f, c], "0.0"); "\t";
+        Next
+        Print ""
+    Next
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 4: Diferencia práctica entre recorrer por filas y por columnas</h4>
+            <p>Usando la misma matriz <code>2 × 3</code> con los números del <code>1</code> al <code>6</code>, mira cómo cambia el orden de visita y el resultado de las sumas simplemente intercambiando cuál bucle va afuera:</p>
+
+<pre><code>Public Sub FilasVsColumnas()
+
+    Dim m As New Integer[2, 3]
+    Dim f As Integer
+    Dim c As Integer
+    Dim suma As Integer
+
+    ' Matriz:
+    ' Fila 0: [ 1, 2, 3 ]
+    ' Fila 1: [ 4, 5, 6 ]
+    m[0, 0] = 1
+    m[0, 1] = 2
+    m[0, 2] = 3
+    m[1, 0] = 4
+    m[1, 1] = 5
+    m[1, 2] = 6
+
+    ' --- RECORRIDO POR FILAS (f afuera, c adentro) ---
+    Print "Sumas por FILA (horizontal):"
+    For f = 0 To 1
+        suma = 0
+        For c = 0 To 2
+            suma = suma + m[f, c]
+        Next
+        Print "  Fila "; f; " suma = "; suma    ' Fila 0 = 6, Fila 1 = 15
+    Next
+
+    Print ""
+
+    ' --- RECORRIDO POR COLUMNAS (c afuera, f adentro) ---
+    Print "Sumas por COLUMNA (vertical):"
+    For c = 0 To 2
+        suma = 0
+        For f = 0 To 1
+            suma = suma + m[f, c]
+        Next
+        Print "  Columna "; c; " suma = "; suma ' Col 0 = 5, Col 1 = 7, Col 2 = 9
+    Next
+
+End</code></pre>
+            <br>
+            <p>Observa que la celda consultada sigue escribiéndose exactamente igual: <code>m[f, c]</code>. Lo único que cambia es el orden de los dos bucles <code>For</code> para decidir si primero agotamos una fila entera o si bajamos por una columna entera.</p>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Ejercicios propuestos de arranque</h4>
+            <p>Antes de pasar a la batería pesada de problemas de matrices, resuelve estos tres ejercicios cortos para soltar la mano con coordenadas y bucles anidados:</p>
+            <br>
+            <p>
+                <span class="keyword">Ejercicio 1: Matriz de múltiplos de 5</span>
+                <br>Crea una matriz dinámica de <code>3 × 3</code>, llénala automáticamente con los múltiplos de 5 (<code>5, 10, 15, ..., 45</code>) e imprímela en formato de cuadrícula usando <code>"\t"</code>. Al final imprime la suma total de sus 9 celdas.
+                <br><br>
+                <span class="keyword">Ejercicio 2: Multiplicación por escalar</span>
+                <br>Genera una matriz de <code>2 × 4</code> llena con números aleatorios entre <code>1</code> y <code>9</code> e imprímela. Pide al usuario un número entero <code>k</code>, multiplica cada celda de la matriz por <code>k</code> (<code>m[f, c] = m[f, c] * k</code>) y vuelve a imprimir la matriz modificada.
+                <br><br>
+                <span class="keyword">Ejercicio 3: Buscador de coordenadas</span>
+                <br>Llena una matriz de <code>4 × 4</code> con números aleatorios del <code>1</code> al <code>20</code> e imprímela. Pide al usuario un número a buscar y recorre la matriz indicando en qué pares <code>[fila, columna]</code> apareció (o muestra un aviso si no existe en toda la tabla).
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Un <span class="keyword">arreglo tipo matriz</span> extiende la lógica de los vectores a dos dimensiones mediante coordenadas estrictas <code>[fila, columna]</code> en base cero. En Gambas 3, la regla práctica para evitar dolores de cabeza es declarar siempre arreglos dinámicos con <code>Dim nombre As New Tipo[filas, columnas]</code>, apoyarte en <code>.Bounds[0]</code> y <code>.Bounds[1]</code> para respetar sus fronteras y controlar dos bucles anidados según necesites barrer por filas o por columnas.
+            </p>
+            <p>
+                Con estas bases sólidas ya sabes crear, llenar, imprimir y consultar tablas bidimensionales completas. A partir de aquí, las matrices dejan de ser un concepto abstracto y se convierten en la herramienta que sostiene desde reportes tabulares y cálculos matemáticos hasta tableros interactivos y gráficos por computadora.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./Capitulo036ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

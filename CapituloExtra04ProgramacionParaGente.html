@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Recopilación de Algoritmos en Gambas.</title>
+    
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+    
+    <style>
+        .decora {
+            width: 250px;
+            height: auto;
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b;
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap012 / Septiembre-25-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+        
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Ya dominamos la teoría booleana, los operadores relacionales y la jerarquía aritmética. Es hora de juntar todas esas piezas. En este módulo veremos una recopilación de algoritmos clásicos implementados en Gambas, útiles tanto para el desarrollo de software como para el control lógico en proyectos de ingeniería.</p>
+            <p>
+                <span class="keyword">1.- </span> La importancia de la lógica estructurada
+                <br><span class="keyword">2.- </span> Algoritmo 1: Búsqueda de Valor Máximo (Filtrado de Sensores)
+                <br><span class="keyword">3.- </span> Algoritmo 2: Sucesión de Fibonacci
+                <br><span class="keyword">4.- </span> Algoritmo 3: Validación de Acceso (Bucle y Condición)
+                <br><span class="keyword">5.- </span> Algoritmo 4: Suavizado de Señal (Moving Average)
+                <br><span class="keyword">6.- </span> Algoritmo 5: Control ON/OFF con Histéresis (Termostato)
+                <br><span class="keyword">7.- </span> Algoritmo 6: Conversión de Decimal a Binario
+                <br><span class="keyword">8.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. La importancia de la lógica estructurada</h4>
+            <p>Un algoritmo no es más que una "receta" paso a paso para resolver un problema. En mecatrónica y electrónica, usamos algoritmos constantemente: para filtrar el ruido en señales analógicas de un Arduino, establecer rutinas de <em>homing</em> en motores paso a paso de una impresora 3D, o validar datos numéricos. Un buen código en Gambas3 no se trata de memorizar comandos, sino de saber estructurar esta secuencia lógica.</p>
+        </section>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>2. Algoritmo 1: Búsqueda de Valor Máximo (Filtrado de Sensores)</h4>
+            <p>Imagina que tienes un arreglo (una lista) con múltiples lecturas ambientales de un sensor de temperatura, y necesitas saber cuál fue el pico máximo registrado en el día para evitar sobrecalentamientos.</p>
+            
+            <pre><code>Dim lecturas As Integer[] = [23, 45, 12, 89, 34, 55]
+Dim maximo As Integer
+Dim i As Integer
+
+' 1. Asumimos temporalmente que la primera lectura es la más alta
+maximo = lecturas[0]
+
+' 2. Recorremos el resto del arreglo comparando uno por uno
+For i = 1 To lecturas.Max
+    If lecturas[i] &gt; maximo Then
+        ' Si encontramos un número mayor, actualizamos nuestro récord
+        maximo = lecturas[i]
+    Endif
+Next
+
+Print "El pico máximo de temperatura registrado es: " &amp; maximo &amp; "°C"</code></pre>
+            
+            <br>
+
+            <h4>3. Algoritmo 2: Sucesión de Fibonacci</h4>
+            <p>Un clásico de las matemáticas y las ciencias de la computación. Cada número es la suma de los dos anteriores. Es excelente para practicar la reasignación de variables en bucles iterativos.</p>
+            
+            <pre><code>Dim a As Integer = 0
+Dim b As Integer = 1
+Dim c As Integer
+Dim limite As Integer = 10
+Dim i As Integer
+
+Print "Generando los primeros 10 números de Fibonacci:"
+Print a
+Print b
+
+For i = 1 To limite - 2
+    ' Calculamos el siguiente número
+    c = a + b
+    Print c
+    
+    ' Desplazamos los valores hacia adelante para la siguiente iteración
+    a = b
+    b = c
+Next</code></pre>
+
+            <br>
+
+            <h4>4. Algoritmo 3: Validación de Acceso (Bucle y Condición)</h4>
+            <p>Aquí combinamos operadores relacionales de igualdad y operadores de asignación para crear un sistema de seguridad básico con límite de intentos (similar a armar la bomba en CS:GO o un panel de acceso físico).</p>
+            
+            <pre><code>Dim pinGuardado As String = "7355608"
+Dim pinIngresado As String
+Dim intentos As Integer = 3
+
+While intentos &gt; 0
+    pinIngresado = InputBox("Ingrese el código de acceso (Intentos: " &amp; intentos &amp; "):")
+    
+    If pinIngresado == pinGuardado Then
+        Print "Acceso Concedido. Desactivando seguros..."
+        Break ' Rompemos el ciclo prematuramente porque la validación fue exitosa
+    Else
+        ' Reducimos el número de intentos disponibles
+        intentos -= 1
+        Print "Código Incorrecto."
+    Endif
+Wend
+
+' Si el ciclo terminó y los intentos llegaron a 0
+If intentos == 0 Then
+    Print "Bloqueo del sistema activado. Contacte al administrador."
+Endif</code></pre>
+        </section>
+
+        <!-- ================= MÁS EJEMPLOS DE ALGORITMOS ================= -->
+        <br><br><br>
+
+        <section>
+            <h4>5. Algoritmo 4: Suavizado de Señal (Moving Average)</h4>
+            <p>Los sensores físicos (como un termistor o una fotorresistencia en un Arduino) nunca dan lecturas perfectas; siempre tienen "ruido" o variaciones por estática. El algoritmo de promedio es vital para limpiar esa señal antes de que el procesador tome una decisión.</p>
+            
+            <pre><code>Dim lecturas As Float[] = [3.3, 3.4, 3.2, 3.5, 3.3]
+Dim suma As Float = 0.0
+Dim promedio As Float
+Dim i As Integer
+
+' 1. Sumamos todas las lecturas obtenidas por el ADC
+For i = 0 To lecturas.Max
+    suma += lecturas[i]
+Next
+
+' 2. Dividimos entre la cantidad total de muestras
+promedio = suma / lecturas.Count
+
+Print "Voltaje estabilizado tras filtrado: " &amp; promedio &amp; " V"</code></pre>
+
+            <br>
+
+            <h4>6. Algoritmo 5: Control ON/OFF con Histéresis (Termostato)</h4>
+            <p>Si programas la cama caliente de tu Ender-3 para que se apague exactamente a los 60°C y se encienda a los 59.9°C, el relé o MOSFET estará encendiéndose y apagándose cientos de veces por segundo, quemándose al instante. Para evitarlo, usamos un margen matemático llamado <strong>histéresis</strong>.</p>
+
+            <pre><code>Dim tempActual As Float = 58.5
+Dim tempObjetivo As Float = 60.0
+Dim margenHisteresis As Float = 2.0
+Dim estadoCalentador As Boolean = False
+
+' Lógica de control para el estado del MOSFET / Relé
+If tempActual &lt; (tempObjetivo - margenHisteresis) Then
+    estadoCalentador = True
+    Print "Temperatura baja. Calentador ENCENDIDO."
+    
+Else If tempActual &gt; (tempObjetivo + margenHisteresis) Then
+    estadoCalentador = False
+    Print "Temperatura límite alcanzada. Calentador APAGADO."
+    
+Else
+    ' Si está entre 58.0 y 62.0, no hace nada, se queda como estaba
+    Print "Temperatura dentro del margen óptimo. Manteniendo estado."
+Endif</code></pre>
+
+            <br>
+
+            <h4>7. Algoritmo 6: Conversión de Decimal a Binario</h4>
+            <p>Fundamental si vas a meterte con registros de microcontroladores o arquitecturas de bajo nivel. Consiste en dividir un número entre 2 repetidamente y guardar los residuos usando el operador módulo (<code>%</code> o <code>Mod</code>).</p>
+            
+            <pre><code>Dim numeroDecimal As Integer = 13
+Dim numeroRespaldo As Integer = numeroDecimal
+Dim resultadoBinario As String = ""
+Dim residuo As Integer
+
+' Mientras el número pueda seguir dividiéndose
+While numeroDecimal &gt; 0
+    ' 1. Extraemos el residuo (será 1 o 0)
+    residuo = numeroDecimal % 2
+    
+    ' 2. Lo agregamos al INICIO de nuestra cadena de texto
+    resultadoBinario = CStr(residuo) &amp; resultadoBinario
+    
+    ' 3. Dividimos el número a la mitad (división entera) para la siguiente vuelta
+    numeroDecimal = numeroDecimal \ 2
+Wend
+
+Print "El número decimal " &amp; numeroRespaldo &amp; " en binario es: " &amp; resultadoBinario</code></pre>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>La belleza de los algoritmos es que son universales. La lógica matemática de inicializar variables, iterar con un bucle <code>For</code>, y comparar con un bloque <code>If</code> para encontrar un valor máximo funciona exactamente igual en Gambas, en C++, o en el lenguaje ensamblador de un microcontrolador. Al dominar estas "recetas", dejarás de ser alguien que solo escribe código, para convertirte en alguien que diseña soluciones.</p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo013ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+        
+    </main>
+</body>
+</html>

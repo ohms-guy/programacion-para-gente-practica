@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ordenamiento con el algoritmo Bubble-Sort en un arreglo.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-BubbleSort / Noviembre-27-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>En este capítulo estudiamos el algoritmo de ordenamiento más clásico de la enseñanza en programación: <span class="keyword">Bubble-Sort (Ordenamiento Burbuja)</span>. Veremos por qué recibe ese nombre, cómo rastrear sus pasadas paso a paso en papel, cómo optimizarlo con una bandera booleana y cómo implementarlo en Gambas 3 tanto con bucles <code>For</code> como con bucles <code>While</code>.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: ¿Por qué se llama "Burbuja"?
+                <br><span class="keyword">2.- </span> Teoría: Cómo funciona Bubble-Sort
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Comparaciones adyacentes y el límite decreciente
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Traza completa paso a paso en memoria
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Optimización con bandera (Salida anticipada)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Complejidad Algorítmica (Big O) y comparación con Selection / Quick-Sort
+                <br><span class="keyword">3.- </span> Ejemplos prácticos en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: Bubble-Sort clásico con bucles For
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: Bubble-Sort optimizado con bandera booleana
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: Versión con bucles While anidados y programa completo con métricas
+                <br><span class="keyword">4.- </span> Ejercicios propuestos
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: ¿Por qué se llama "Burbuja"?</h4>
+            <p>El <span class="keyword">Ordenamiento Burbuja (Bubble-Sort)</span> suele ser el primer algoritmo de ordenamiento que se aprende al programar, y su regla puede resumirse en una sola idea:</p>
+            <p>Recorre el arreglo comparando <span class="keyword">parejas de vecinos pegados</span> (<code>datos[j]</code> con <code>datos[j + 1]</code>). Si están en el orden incorrecto, los intercambia en ese mismo instante. Al repetir este barrido una y otra vez, los números más grandes "flotan" paso a paso hacia el final del arreglo, de forma similar a como las burbujas de aire suben hasta la superficie de un vaso con agua.</p>
+            <p>En sistemas con miles o millones de registros no se emplea Bubble-Sort por su crecimiento cuadrático, pero sigue siendo una herramienta didáctica muy clara para dominar índices, límites de arreglos, intercambios en memoria y optimización de bucles.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Comparaciones adyacentes y el límite decreciente</h4>
+            <p>Bubble-Sort trabaja con <span class="keyword">dos bucles anidados</span> que cumplen funciones bien definidas:</p>
+            <p>
+                <span class="keyword">Bucle externo (Pasadas — índice i):</span> Controla cuántas vueltas completas le damos al arreglo. Si el arreglo tiene <code>n</code> elementos, en el peor caso bastan <code>n - 1</code> pasadas (desde <code>0</code> hasta <code>datos.Max - 1</code>).
+                <br><br>
+                <span class="keyword">Bucle interno (Comparaciones — índice j):</span> Camina desde el índice <code>0</code> empujando el valor más grande hacia la derecha mediante comparaciones de vecinos:
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Si <code>datos[j] &gt; datos[j + 1]</code>, los intercambia.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Si ya están en orden, avanza al siguiente par sin tocar nada.
+            </p>
+            <br>
+            <p><span class="keyword">¿Por qué el bucle interno llega hasta <code>datos.Max - 1 - i</code>?</span></p>
+            <p>Hay dos razones técnicas fundamentales:</p>
+            <p>
+                <span class="keyword">1.- Evitar desbordamiento (Out of bounds):</span> Como dentro del bucle comparamos <code>datos[j]</code> con <code>datos[j + 1]</code>, si <code>j</code> llegara hasta <code>datos.Max</code>, al intentar leer <code>datos[datos.Max + 1]</code> el programa fallaría con un error de índice fuera de rango. Por eso restamos <code>1</code>.
+                <br><br>
+                <span class="keyword">2.- No revisar lo que ya quedó fijo:</span> Al terminar la pasada <code>i = 0</code>, el número más grande de todo el arreglo <span class="keyword">ya llegó a la última casilla</span>. Al terminar <code>i = 1</code>, los últimos dos ya están en su sitio definitivo. Restar <code>i</code> en cada vuelta evita repetir comparaciones en la zona derecha que ya está ordenada.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Traza paso a paso en memoria</h4>
+            <p>Rastreemos cómo ordena Bubble-Sort el arreglo <code>[34, 12, 25, 9, 18]</code> (5 elementos, índices del <code>0</code> al <code>4</code>):</p>
+
+<pre><code>Arreglo inicial:  [ 34, 12, 25, 9, 18 ]
+
+--- PASADA i = 0 (j recorre 0..3) ---
+  j = 0: compara (34, 12) -&gt; 34 &gt; 12 (Swap) -&gt; [ 12, 34, 25, 9, 18 ]
+  j = 1: compara (34, 25) -&gt; 34 &gt; 25 (Swap) -&gt; [ 12, 25, 34, 9, 18 ]
+  j = 2: compara (34,  9) -&gt; 34 &gt;  9 (Swap) -&gt; [ 12, 25,  9, 34, 18 ]
+  j = 3: compara (34, 18) -&gt; 34 &gt; 18 (Swap) -&gt; [ 12, 25,  9, 18 | 34 ]
+- El 34 "flotó" hasta el índice [4]. Queda bloqueado.
+
+--- PASADA i = 1 (j recorre 0..2) ---
+  j = 0: compara (12, 25) -&gt; No cambia      -&gt; [ 12, 25,  9, 18 | 34 ]
+  j = 1: compara (25,  9) -&gt; 25 &gt;  9 (Swap) -&gt; [ 12,  9, 25, 18 | 34 ]
+  j = 2: compara (25, 18) -&gt; 25 &gt; 18 (Swap) -&gt; [ 12,  9, 18 | 25, 34 ]
+- El 25 quedó bloqueado en el índice [3].
+
+--- PASADA i = 2 (j recorre 0..1) ---
+  j = 0: compara (12,  9) -&gt; 12 &gt;  9 (Swap) -&gt; [  9, 12, 18 | 25, 34 ]
+  j = 1: compara (12, 18) -&gt; No cambia      -&gt; [  9, 12 | 18, 25, 34 ]
+- El 18 quedó bloqueado en el índice [2].
+
+--- PASADA i = 3 (j recorre 0..0) ---
+  j = 0: compara ( 9, 12) -&gt; No cambia      -&gt; [  9 | 12, 18, 25, 34 ]
+- Hubo 0 intercambios en esta pasada.
+
+ARREGLO FINAL ORDENADO: [ 9, 12, 18, 25, 34 ]</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. La optimización de la bandera (Early Exit)</h4>
+            <p>Fíjate en un detalle importante de la traza anterior: imagina que recibes un arreglo de 1,000 números que <span class="keyword">ya viene ordenado</span> de menor a mayor (<code>[1, 2, 3, ..., 1000]</code>).</p>
+            <p>El Bubble-Sort clásico no lo detecta y ejecuta de todos modos las <code>499,500</code> comparaciones sin mover un solo número. Podemos resolver esto con una variable booleana llamada <span class="keyword">bandera</span> (<code>huboIntercambio</code>):</p>
+            <p>
+                <span class="keyword">1.-</span> Al empezar cada pasada, la ponemos en <code>False</code>.
+                <br><span class="keyword">2.-</span> Si ocurre al menos un intercambio durante el barrido interno, la cambiamos a <code>True</code>.
+                <br><span class="keyword">3.-</span> Si al terminar la pasada completa <code>huboIntercambio</code> sigue siendo <code>False</code>, significa que ningún vecino estaba desordenado: <span class="keyword">todo el arreglo ya está ordenado</span> y salimos inmediatamente con <code>Break</code>.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Complejidad Algorítmica (Big O) y propiedades</h4>
+            <p>Aquí tienes la ficha técnica de Bubble-Sort para compararlo contra Selection Sort y Quick-Sort:</p>
+            <table>
+                <tr>
+                    <th>Métrica</th>
+                    <th>Complejidad</th>
+                    <th>Explicación práctica</th>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Peor caso (Tiempo)</span></td>
+                    <td><span class="keyword">O(n²)</span></td>
+                    <td>Ocurre cuando el arreglo está ordenado exactamente al revés. Hace <code>n(n - 1) / 2</code> comparaciones e intercambios.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Caso promedio (Tiempo)</span></td>
+                    <td><span class="keyword">O(n²)</span></td>
+                    <td>Con datos aleatorios crece de forma cuadrática y realiza múltiples escrituras en memoria.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Mejor caso (Optimizado)</span></td>
+                    <td><span class="keyword">O(n)</span></td>
+                    <td>Con la bandera booleana, si el arreglo ya está ordenado solo hace 1 pasada de <code>n - 1</code> comparaciones y termina. (Sin bandera sería <code>O(n²)</code>).</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Memoria (Espacio)</span></td>
+                    <td><span class="keyword">O(1)</span></td>
+                    <td>Ordena <em>in-place</em> sobre el mismo arreglo usando únicamente variables auxiliares fijas.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Estabilidad</span></td>
+                    <td><span class="keyword">Estable</span></td>
+                    <td>Como solo intercambia con <code>&gt;</code> estricto (no con <code>&gt;=</code>), dos elementos con el mismo valor conservan su orden relativo original.</td>
+                </tr>
+            </table>
+            <br>
+            <p><em>Diferencia clave frente a Selection Sort:</em> Ambos son <code>O(n²)</code>, pero Selection Sort hace como máximo <code>n - 1</code> intercambios en total, mientras que Bubble-Sort puede hacer hasta <code>n(n - 1) / 2</code> intercambios. En cambio, Bubble-Sort optimizado resulta más rápido cuando los datos ya vienen casi ordenados gracias a su salida anticipada en <code>O(n)</code>.</p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: Bubble-Sort clásico en Gambas 3 (Bucles For)</h4>
+            <p>Esta es la implementación directa usando una variable temporal <code>aux</code> para el intercambio:</p>
+
+<pre><code>' Bubble-Sort clásico (ascendente: menor a mayor)
+Public Sub OrdenarBurbujaClasico(datos As Integer[])
+
+    Dim i As Integer
+    Dim j As Integer
+    Dim aux As Integer
+
+    If datos.Count &lt;= 1 Then Return
+
+    For i = 0 To datos.Max - 1
+        ' El límite se reduce en "i" porque los últimos elementos ya quedaron fijos
+        For j = 0 To datos.Max - 1 - i
+            If datos[j] &gt; datos[j + 1] Then
+                aux = datos[j]
+                datos[j] = datos[j + 1]
+                datos[j + 1] = aux
+            Endif
+        Next
+    Next
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: Bubble-Sort optimizado con bandera booleana</h4>
+            <p>Aquí agregamos <code>huboIntercambio</code> para detener el algoritmo en cuanto detecte que el arreglo ya quedó completamente ordenado, usando además la instrucción nativa <code>Swap</code> de Gambas 3:</p>
+
+<pre><code>' Bubble-Sort optimizado con salida anticipada (Mejor caso O(n))
+Public Sub OrdenarBurbujaOptimizado(datos As Integer[])
+
+    Dim i As Integer
+    Dim j As Integer
+    Dim huboIntercambio As Boolean
+
+    If datos.Count &lt;= 1 Then Return
+
+    For i = 0 To datos.Max - 1
+        huboIntercambio = False
+
+        For j = 0 To datos.Max - 1 - i
+            If datos[j] &gt; datos[j + 1] Then
+                Swap datos[j], datos[j + 1]
+                huboIntercambio = True
+            Endif
+        Next
+
+        ' Si en toda la pasada no se movió nada, ya terminamos
+        If Not huboIntercambio Then Break
+    Next
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: Programa completo en consola (con variante estricta en bucles While)</h4>
+            <p>En muchos exámenes de algoritmos se restringe el uso de bucles <code>For</code> o <code>Break</code> para evaluar el control manual de contadores y condiciones. Este programa completo en <code>Main.module</code> captura un arreglo por teclado, lo ordena con <span class="keyword">Bubble-Sort optimizado usando exclusivamente bucles <code>While...Wend</code></span> y reporta cuántas pasadas, comparaciones e intercambios realizó:</p>
+
+<pre><code>' Gambas module file (Main.module)
+
+Public Sub Main()
+
+    Dim datos As New Integer[]
+    Dim n As Integer
+    Dim k As Integer
+    Dim valor As Integer
+    Dim sEntrada As String
+
+    Print "=== ORDENAMIENTO BUBBLE-SORT EN GAMBAS 3 ==="
+    Print "¿Cuántos elementos tendrá el arreglo?"
+    Input sEntrada
+
+    Try n = CInt(sEntrada)
+    If Error Or n &lt;= 0 Then
+        Print "Error: Ingresa un tamaño entero positivo."
+        Return
+    Endif
+
+    ' 1. Captura de datos con bucle While
+    k = 0
+    While k &lt; n
+        Print "Ingresa el número ["; k; "]: ";
+        Input sEntrada
+        Try valor = CInt(sEntrada)
+        If Error Then
+            Print "Entrada inválida, se asignará 0."
+            valor = 0
+        Endif
+        datos.Add(valor)
+        k = k + 1
+    Wend
+
+    Print ""
+    Print "Arreglo original:"
+    MostrarArreglo(datos)
+
+    ' 2. Ordenamiento con reporte de métricas
+    OrdenarBurbujaWhile(datos)
+
+    ' 3. Resultado final
+    Print ""
+    Print "Arreglo ordenado (ascendente):"
+    MostrarArreglo(datos)
+
+End
+
+' Bubble-Sort optimizado usando únicamente While...Wend (sin For ni Break)
+Public Sub OrdenarBurbujaWhile(datos As Integer[])
+
+    Dim i As Integer
+    Dim j As Integer
+    Dim aux As Integer
+    Dim huboIntercambio As Boolean
+    Dim pasadas As Integer = 0
+    Dim comparaciones As Long = 0
+    Dim intercambios As Long = 0
+
+    If datos.Count &lt;= 1 Then Return
+
+    i = 0
+    huboIntercambio = True
+
+    ' Continúa mientras queden pasadas Y en la pasada anterior haya habido cambios
+    While i &lt; datos.Max And huboIntercambio
+        huboIntercambio = False
+        pasadas = pasadas + 1
+        j = 0
+
+        While j &lt; datos.Max - i
+            comparaciones = comparaciones + 1
+
+            If datos[j] &gt; datos[j + 1] Then
+                aux = datos[j]
+                datos[j] = datos[j + 1]
+                datos[j + 1] = aux
+                huboIntercambio = True
+                intercambios = intercambios + 1
+            Endif
+
+            j = j + 1
+        Wend
+
+        i = i + 1
+    Wend
+
+    Print ""
+    Print "--- Métricas de Bubble-Sort ---"
+    Print "Pasadas ejecutadas: "; pasadas
+    Print "Comparaciones:      "; comparaciones
+    Print "Intercambios:       "; intercambios
+
+End
+
+Public Sub MostrarArreglo(datos As Integer[])
+
+    Dim k As Integer = 0
+
+    Print "[ ";
+    While k &lt;= datos.Max
+        Print datos[k];
+        If k &lt; datos.Max Then Print ", ";
+        k = k + 1
+    Wend
+    Print " ]"
+
+End</code></pre>
+            <br>
+            <p><em>Prueba esto al ejecutarlo:</em> Primero ingresa <code>[50, 40, 30, 20, 10]</code> (peor caso) y anota el número de pasadas e intercambios. Luego vuelve a correrlo ingresando <code>[10, 20, 30, 40, 50]</code> (mejor caso) y verás cómo la condición <code>While i &lt; datos.Max And huboIntercambio</code> detiene la ejecución tras <span class="keyword">1 sola pasada y 0 intercambios</span>.</p>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Ejercicios propuestos de Bubble-Sort</h4>
+            <p>
+                <span class="keyword">Ejercicio 1: Orden descendente (Mayor a menor)</span>
+                <br>Modifica <code>OrdenarBurbujaWhile</code> para que el programa pregunte al usuario si quiere ordenar ascendente (<code>1</code>) o descendente (<code>2</code>). En modo descendente, los valores más pequeños son los que deben "flotar" hacia el final del arreglo (cambiando <code>&gt;</code> por <code>&lt;</code>).
+                <br><br>
+                <span class="keyword">Ejercicio 2: Arreglos paralelos (Tabla de calificaciones)</span>
+                <br>Declara dos arreglos del mismo tamaño: <code>nombres As String[]</code> y <code>calificaciones As Float[]</code>. Usa Bubble-Sort para ordenar a los alumnos de la calificación más alta a la más baja. <span class="keyword">Regla crítica:</span> cada vez que intercambies <code>calificaciones[j]</code> con <code>calificaciones[j + 1]</code>, debes intercambiar al mismo tiempo <code>nombres[j]</code> con <code>nombres[j + 1]</code> para que ningún alumno pierda su calificación.
+                <br><br>
+                <span class="keyword">Ejercicio 3: Bubble-Sort Bidireccional (Cocktail Shaker Sort)</span>
+                <br>Un caso lento de Bubble-Sort son los números muy pequeños atrapados al final del arreglo (llamados "tortugas"), porque solo retroceden una posición por pasada. Mejora el algoritmo haciendo que primero barra de izquierda a derecha (llevando el mayor al final) y enseguida barra de derecha a izquierda (llevando el menor al principio), reduciendo ambos extremos en cada ciclo.
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                <span class="keyword">Bubble-Sort</span> demuestra que no hace falta una matemática compleja para ordenar un arreglo: basta con comparar vecinos contiguos, intercambiarlos cuando rompen el orden y acortar el límite derecho en cada pasada. Añadir una simple bandera booleana transforma un algoritmo rígido en uno adaptable capaz de detectar arreglos ya ordenados en tiempo lineal <span class="keyword">O(n)</span>.
+            </p>
+            <p>
+                Ahora ya tienes en tu cinturón los tres grandes arquetipos de ordenamiento sobre arreglos: <span class="keyword">Bubble-Sort</span> (intercambio de vecinos, estable y didáctico), <span class="keyword">Selection Sort</span> (mínimos intercambios en memoria) y <span class="keyword">Quick-Sort</span> (divide y vencerás en <code>O(n log n)</code> para gran escala). Saber cuándo usar cada uno —y cómo implementarlos incluso bajo restricciones estrictas de bucles— consolida tu dominio sobre arreglos en Gambas 3.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./GrimorioProgramacionParaGentePractica.html">← Volver al Menú del Curso</a>
+        </div>
+
+    </main>
+</body>
+</html>

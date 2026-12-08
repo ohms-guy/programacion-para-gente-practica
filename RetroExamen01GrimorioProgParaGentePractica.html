@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Examen resuelto.</title>
+    
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .pregunta2Respuesa{
+            width: 1300px;
+            height: auto;
+        }
+
+        .decora {
+            width: 300px;
+            height: auto;
+            float: right;
+        }
+        
+        .decora2 {
+            width: 400px;
+            height: auto;
+            float: right;
+        }
+
+        .preguntaUno{
+            width: 500px;
+            height: auto;
+            float: right;
+        }
+
+        .pregunta5{
+            width: 400px;
+            height: auto;
+            float: right;
+        }
+
+        .conclusion{
+            width: 1200px;
+            height: auto;
+        }
+
+        .papel{
+            width: 400px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../index.html">← Menú principal</a>
+    </div>
+    
+    <div class="top-menu-button">
+        <a href="./GrimorioProgramacionParaGentePractica.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap012 / Septiembre-25-26</h5>
+        </center>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>Este primer examen no es nada muy complicado, involucra concoer muchos conceptos de la prorgramacion y saber aplicarlos, aunque no es algo "avanzado" 
+            al ser teoria es facil olivdar detalles, en este documento estan los ejericicios contestados para diseccionar cada cosita.</p>
+        </section>
+
+        <center><img class="papel marco-morado" src="./RetroExamen01/papel.png" alt=""></center>
+
+        <br><br><br>
+        
+        <section>
+            <img class="preguntaUno marco-morado" src="./RetroExamen01/Respuesta01.png" alt="">
+            <br><br>
+            <h4 style="color: yellow;">Pregunta 1. <em>Diagrama de flujo:</em></h4>
+            <p>Realize el diagrama de flujo completo y utilizando la simbologia correcta, del siguiente pseudocodigo.</p>
+            <p>Antes que nada interpretamos que hace exactamente este script, ya teniendo la idea correcta nos lanzamos a dibujar el diagrama de flujo, 
+            por cierto &lt;= significa menor o igual.
+            </p>
+            <br><br><br>
+
+            <pre><code>
+                Proceso ValidacionCreditoFinanciero
+                    edad = 0
+                    Escribir "Introduzca su edad en años"
+                    Leer edad
+                    Si edad &lt; 23 Entonces
+                        Escribir "Se rechaza el credito"
+                    SiNo
+                        Si edad &gt;= 23 Y edad &lt; 33 Entonces
+                            Escribir "Se analizara en credito"
+                        SiNo
+                            Escribir "Se aprueba el credito"
+                        Fin Si
+                    Fin Si
+                FinProceso 
+            </code></pre>
+
+            <br><br>
+            <h4 style="color: yellow;">Respuesta:</h4>
+            <p>Hacer un diagrama de flujo es como dibujar, cada quien tiene su estilo y lo hace de forma diferente,
+            <br>En mi caso ami me quedo tal que asi:</p>
+            <center><img src="./RetroExamen01/PreguntaDiagrama.png" alt=""></center>
+            <p>Para imprimir en pantalla yo uso la figura con la protuberancia, aumque es perfecamente valido usar un rectangulo.
+            <br>Si llevas esta area en una materia lo ideal es hacerlo como el profesor te halla dicho, para evitar conflictos.
+            </p>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <img class="preguntaUno marco-morado" src="./RetroExamen01/Respuesta02.png" alt="">
+            <h4 style="color: yellow;">Pregunta 2. <em>Logica Booleana:</em></h4>
+            <p>Analice las siguientes expresiones e indique si son True o False, demuestre su razonamiento através de un árbol de decisión o tabla.</p>
+            <br>
+            <p>Este ejercicio es especialemente complicado, para contestarlo debemos haber entenido los operadores <em style="color: yellow;">AND, OR, NOR</em>. 
+            <br>Se resuelve de la siguiente manera.</p>
+            <img class="pregunta2Respuesa" src="./RetroExamen01/Respuesta03.png" alt="">
+            <br>
+            <p><span style="color: yellow;">Explicacion:</span> No necesitas hacer algebra de booleana para resolverlo, tambien puedes llegar a una conclusion correcta usando logica... 
+            <br><strong style="color: yellow;">(1)</strong> <span style="color: yellow;">False:</span> C&gt;B esto es <span style="color: yellow;">(9 &gt; 7)</span>. Por lo que su NOT es falso.
+            <br><strong style="color: yellow;">(2)</strong> <span style="color: yellow;">False:</span> Primero X=Y esto seria un <span style="color: yellow;">(4 = 10)</span> esto es falso.
+            <br> Y por que usa el operador AND toda la expresion se vuelve falsa.
+            </p>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Pregunta 3. <em>Teoria de programacion:</em></h4>
+            <p>Esto solo es saber algo de lore de la programacion, basicamente los primeros capitulos del primer modulo.</p>
+
+            <table>
+                <tbody>
+                    <tr>
+                        <td>GAMBAS pertenece al paradigma de programación “Declarativo”, específicamente para la programación “Lógica”.</td>
+                        <td class="opciones">V( &nbsp; ) &nbsp; F( <strong>X</strong> )</td>
+                    </tr>
+                    <tr>
+                        <td>La “prueba de escritorio” es una herramienta que sirve para conocer los valores de las variables y la salida en pantalla durante la ejecución de un programa.</td>
+                        <td class="opciones">V( <strong>X</strong> ) &nbsp; F( &nbsp; )</td>
+                    </tr>
+                    <tr>
+                        <td>Usar la indentación en lenguajes de programación no ofrece alguna ventaja o funcionalidad.</td>
+                        <td class="opciones">V( &nbsp; ) &nbsp; F( <strong>X</strong> )</td>
+                    </tr>
+                    <tr>
+                        <td>Usar comentarios en un lenguaje de programación facilita la lectura y entendimiento del código.</td>
+                        <td class="opciones">V( <strong>X</strong> ) &nbsp; F( &nbsp; )</td>
+                    </tr>
+                    <tr>
+                        <td>En GAMBAS está permitido tener más de una Subrutina principal.</td>
+                        <td class="opciones">V( &nbsp; ) &nbsp; F( <strong>X</strong> )</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Pregunta 4. <em>Bucles y comandos basicos:</em></h4>
+            <p>Basicamente lo que vimos en PSeInt.</p>
+
+            <table border="1">
+                <tbody>
+                    <tr>
+                        <td>A) Escribir</td>
+                        <td>( <strong>E</strong> )</td>
+                        <td>Select, Case, Default, "End Select"</td>
+                    </tr>
+                    <tr>
+                        <td>B) Leer</td>
+                        <td>( <strong>C</strong> )</td>
+                        <td>=</td>
+                    </tr>
+                    <tr>
+                        <td>C) Asignar</td>
+                        <td>( <strong>B</strong> )</td>
+                        <td>Input</td>
+                    </tr>
+                    <tr>
+                        <td>D) Si-Entonces</td>
+                        <td>( <strong>I</strong> )</td>
+                        <td>Public, Private, Sub, End</td>
+                    </tr>
+                    <tr>
+                        <td>E) Según</td>
+                        <td>( <strong>F</strong> )</td>
+                        <td>While, Wend</td>
+                    </tr>
+                    <tr>
+                        <td>F) Mientras</td>
+                        <td>( <strong>H</strong> )</td>
+                        <td>For, To, Step, Next</td>
+                    </tr>
+                    <tr>
+                        <td>G) Repetir</td>
+                        <td>( <strong>G</strong> )</td>
+                        <td>Repeat, Until</td>
+                    </tr>
+                    <tr>
+                        <td>H) Para</td>
+                        <td>( <strong>A</strong> )</td>
+                        <td>Print</td>
+                    </tr>
+                    <tr>
+                        <td>I) Subproceso</td>
+                        <td>( <strong>D</strong> )</td>
+                        <td>If, Then, Else, Endif</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section> 
+        
+        <br><br><br>
+
+        <section>
+            <img class="marco-morado pregunta5" src="./RetroExamen01/Respuesta04.png" alt="">
+            <h4 style="color: yellow;">Pregunta 5. <em>Collatz:</em></h4>
+            <p>Esta parte es la mas aburrida de aprender programacion, saber correr pruebas de escritorio en papel como caverniculas, aunque para hacerlo mas interesante este ejercicio es apartir de la conjetura de collatz.
+            <br><br><span style="color: yellow;">¿De que trata la conjetura?</span> Esta conjetura (teoria sin comprobar) propone que si eliges cualquier número entero positivo
+            y le aplicas dos reglas matemáticas básicas de forma repetitiva, siempre terminarás llegando al número 1, sin importar lo grande que sea el número inicial. Las reglas son las siguientes:
+            <br><span style="color: yellow;">-</span> Si el número actual es par, lo divides entre dos.
+            <br><span style="color: yellow;">-</span> Si el número es impar, lo multiplicas por tres y le sumas uno.
+            </p>
+            <br>
+            <p>Esta regla de pasos es lo que nos explica el problema con un diagrama de flujo. Evidentemente por que no somos genios matematicos, el problema no nos pide que demostremos la conjetura,
+             si no que hagamos una pueba de escritorio de como se veria un programa computacional que corra esta conjetura iniciando con 128.</p>
+
+            <br><br>
+            <h4 style="color: yellow;">Prueba de escritorio:</h4>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Iteración</th>
+                        <th>valor actual</th>
+                        <th>valor MOD 2 == 0 (¿Es par?)</th>
+                        <th>Operación ejecutada</th>
+                        <th>Nuevo valor (Memoria)</th>
+                        <th>Salida (Pantalla)</th>
+                        <th>valor == 1 (¿Termina?)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Inicio</td>
+                        <td>128</td>
+                        <td>-</td>
+                        <td>Inicialización</td>
+                        <td>128</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>128</td>
+                        <td>Verdadero</td>
+                        <td>128 / 2</td>
+                        <td>64</td>
+                        <td>64</td>
+                        <td>Falso</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>64</td>
+                        <td>Verdadero</td>
+                        <td>64 / 2</td>
+                        <td>32</td>
+                        <td>32</td>
+                        <td>Falso</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>32</td>
+                        <td>Verdadero</td>
+                        <td>32 / 2</td>
+                        <td>16</td>
+                        <td>16</td>
+                        <td>Falso</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>16</td>
+                        <td>Verdadero</td>
+                        <td>16 / 2</td>
+                        <td>8</td>
+                        <td>8</td>
+                        <td>Falso</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>8</td>
+                        <td>Verdadero</td>
+                        <td>8 / 2</td>
+                        <td>4</td>
+                        <td>4</td>
+                        <td>Falso</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>4</td>
+                        <td>Verdadero</td>
+                        <td>4 / 2</td>
+                        <td>2</td>
+                        <td>2</td>
+                        <td>Falso</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>2</td>
+                        <td>Verdadero</td>
+                        <td>2 / 2</td>
+                        <td>1</td>
+                        <td>1</td>
+                        <td>Verdadero (Fin)</td>
+                    </tr>
+                </tbody>
+            </table>  
+            <br><br>
+            <p> 
+                <span style="color: yellow;">Pero..</span> Por que no tienes tanto tiempo en un examen, para ponerte hacer una extensa tabla como esta, y ademas seria inecesario, con solo poner una de dos lineas que diga 
+                <em style="color: yellow;">128, 64, 32, 16, 8, 4, 2, 1</em> ya tienes el ejericio bien con un ...</p>
+            <center><img src="./RetroExamen01/Respuesta05.png" alt=""></center>
+
+            <p>Ya solo con poner eso tal que asi, ya tienes el ejericio bien.</p>
+        </section>  
+
+        <br><br><br>
+
+        <section>
+            <img class="marco-morado preguntaUno" src="./RetroExamen01/Respuesta06.png" alt="">
+            <h4 style="color: yellow;">Pregunta 6. <em>Pseudocodigo</em>:</h4>
+            <p>Si sabes programar, pero te aburre la teoria de la programacion, este es el ejercicio mas sencillo 
+            para ti solo te pide explicar en comentarios que hace cada parte del codigo.</p>
+            <p>Acuerdate que en gambas los comentarios se ponen como <span style="color: yellow;">'</span> en vez de <span style="color: yellow;">//</span>, si se ve raro ya sabes por que.</p>
+
+            <br><br><br><br><br>
+            <pre><code>
+        Public Sub Main() 'Inicia subrutina principal
+            Dim valor As Integer = 128 'Se declara una variable llamada valor de tipo Integer con valor igual a 128
+            Repeat 'Inicia el bloque de código del ciclo Repeat
+                If valor Mod 2 == 0 Then 'Condición: Si el residuo de la división valor entre 2 es igual a cero, entonces (es par?)
+                    valor = valor / 2 ' Se sobreescribe el valor de la variable con la mitad de su valor
+                    Print valor 'Se imprime en pantalla el valor de la variable valor
+                Else 'Caso en el que no se cumplio la condición If
+                    valor = valor * 3 + 1 'Se sobreescribe el valor de la variable valor, multiplicandola por 3 y sumando 1
+                    Print valor 'Se imprime en pantalla el valor de la variable valor
+                Endif 'Termina la estructura condicional If
+            Until valor == 1 'Fin del bloque de código que se repetirá hasta que el valor de la variable valor sea igual a uno
+        End 'Termina la subrutina principal
+            </code></pre>
+        </section>
+
+        <br><br><br><br>
+        <center><img class="conclusion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>
+                Este examen práctico demuestra que dominar los fundamentos de la programación requiere una sólida base lógica y teórica
+                más que la habilidad de escribir código complejo. Al diseccionar diagramas de flujo, resolver expresiones booleanas 
+                y ejecutar pruebas de escritorio paso a paso con ejercicios como la conjetura de Collatz, se consolida la 
+                capacidad de estructurar y rastrear algoritmos. Comprender la sintaxis básica, los bucles y el 
+                propósito de cada línea mediante comentarios prepara al estudiante para transicionar 
+                de la lógica elemental al desarrollo formal en entornos como Gambas.
+            </p>
+        </section>
+
+    </main>
+</body>
+</html>

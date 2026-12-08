@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Recopilación de Algoritmos en Gambas.</title>
+    
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 300px;
+            height: auto;
+            float: right;
+        }
+        
+        .decora2 {
+            width: 400px;
+            height: auto;
+            float: right;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../index.html">← Menú principal</a>
+    </div>
+    
+    <div class="top-menu-button">
+        <a href="./GrimorioProgramacionParaGentePractica.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap012 / Septiembre-25-26</h5>
+        </center>
+
+        <br><br><br>
+
+        <section>
+            <img class="decora marco-morado" src="./Proyecto01/archivos.png" alt="">
+            <br><br>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>Con lo que aprendimos en el modulo 1 y 2 debemos de hacer un programa en GAMBAS, que nos permita a través de un menu selecionar 1 de 4 scripts que podemos ejecutar, y en caso de selecionar una opcion que no exista esta la ignore.</p>
+            <br><br><br><br><br>
+
+            <br><br>
+            <p>Cada historia que podemos selecionar lo puse en diferentes archivos, como se puede ver en la imagen de la derecha, esto nos ayuda a mantener el orden.</p>
+            <br><br><br>
+            <img class="decora2 marco-morado" src="./Proyecto01/consola1.png" alt="">
+
+            <p>Antes de analizar el codigo, veamos como se ve el menu del que tanto hablo...
+            Dependiendo del numero que escribamos en la consola, se correra o no el programa.</p>
+            <p>En si este programa no tiene nada de especial, pero nos permite ver aplicados muchos conceptos que nosotros vimos en estos primeros dos modulos.</p>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">MMain</h4>
+            <p>Este es el primer archivo que se corre, es lo que otros lenguajes llamariamos el index o el archivo main.
+            <br>Aqui esta programado el menu.
+            </p>
+
+            <pre class="pre-grande"><code>
+' Gambas module file
+
+' Esto es el menu principal.
+
+Public Sub Main()
+    Dim opcion As String
+
+    Print "¿Qué ejercicio desea revisar?"
+    Print "1. La liebre y la tortuga"
+    Print "2. El arca de Noé"
+    Print "3. El flautista de Hamelin"
+    Print "4. Los 3 cerditos"
+    Print "5. El perro llamado pegamento"
+
+    ' Aqui estan los 4 ejercicios y el extra que es una "fabula"
+    Input opcion
+
+    Select Case opcion
+        Case "1"
+            Carreras.Main()
+        Case "2"
+            Arca.Main()
+        Case "3"
+            Flautista.Main()
+        Case "4"
+            Cerditos.Main()
+        Case "5"
+            Opcional.Main()
+        Case Else
+            Print "Ya no hay ejercicios! " &amp; opcion
+    End Select
+
+    Print "\nPresiona ENTER para salir..."
+    Input opcion
+End
+            </code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Arca</h4>
+
+            <pre class="pre-grande"><code>
+' Gambas module file
+
+' Arca.module
+Public Sub Main()
+    Dim dia As Integer
+    Dim hora As Integer
+    Dim gotas As Long
+    Dim totalDia As Long = 0
+    Dim totalNoche As Long = 0
+
+    Randomize
+
+    ' 40 días
+    For dia = 1 To 40
+        ' 24 horas cada día (de 0 a 23)
+        For hora = 0 To 23
+            ' Gotas entre 300 millones y 800 millones
+            gotas = Int(Rnd(300000000, 800000001))
+            
+            ' De 07:00 a 18:59 se considera lluvia de día
+            If hora &gt;= 7 And hora &lt; 19 Then
+                totalDia += gotas
+            Else
+                totalNoche += gotas
+            Endif
+        Next
+    Next
+
+    Print "--- Reporte de Lluvia en el Arca ---"
+
+    ' Imprimir primero donde haya llovido más
+    If totalDia &gt; totalNoche Then
+        Print "Llovió más de DÍA."
+        Print "Gotas en el día:   " &amp; CStr(totalDia)
+        Print "Gotas en la noche: " &amp; CStr(totalNoche)
+    Else If totalNoche &gt; totalDia Then
+        Print "Llovió más de NOCHE."
+        Print "Gotas en la noche: " &amp; CStr(totalNoche)
+        Print "Gotas en el día:   " &amp; CStr(totalDia)
+    Else
+        Print "Llovió exactamente lo mismo."
+        Print "Gotas día y noche: " &amp; CStr(totalDia)
+    Endif
+End
+            </code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Carrera</h4>
+
+            <pre class="pre-grande"><code>
+' Gambas module file
+
+' Ejercicio 1
+Public Sub Main()
+    Dim vuelta As Integer
+    Dim pasosTortuga As Integer
+    Dim pasosLiebre As Integer
+    Dim totalTortuga As Integer = 0
+    Dim totalLiebre As Integer = 0
+
+    Randomize
+
+    For vuelta = 1 To 5
+        Print "--- Vuelta " &amp; vuelta &amp; " ---"
+        
+        ' Generar pasos entre 0 y 10
+        pasosTortuga = Int(Rnd(0, 11))
+        pasosLiebre = Int(Rnd(0, 11))
+        
+        totalTortuga += pasosTortuga
+        totalLiebre += pasosLiebre
+        
+        ' Imprime los espacios (pasos) generados y la cantidad en número
+        Print "Tortuga: " &amp; Space(pasosTortuga) &amp; " (" &amp; pasosTortuga &amp; " pasos)"
+        Print "Liebre:  " &amp; Space(pasosLiebre) &amp; " (" &amp; pasosLiebre &amp; " pasos)"
+    Next
+
+    Print "-------------------"
+    Print "Total Tortuga: " &amp; totalTortuga
+    Print "Total Liebre:  " &amp; totalLiebre
+
+    If totalTortuga &gt; totalLiebre Then
+        Print "Tortuga"
+    Else If totalLiebre &gt; totalTortuga Then
+        Print "Liebre"
+    Else
+        Print "Empate"
+    Endif
+End
+            </code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Cerditos</h4>
+
+            <pre class="pre-grande"><code>
+' Gambas module file
+
+' Cerditos.module
+Public Sub Main()
+    Dim resPaja As Integer
+    Dim resMadera As Integer
+    Dim resLadrillo As Integer
+    Dim resActual As Integer
+    Dim soplidos As Integer
+    Dim i As Integer
+    Dim casaElegida As String
+
+    Randomize
+    ' Asignación de resistencias
+    resPaja = Int(Rnd(1, 4))
+    resMadera = resPaja * 3
+    resLadrillo = resMadera * 6
+
+    Print "¿Cuántas veces desea soplar?"
+    Input soplidos
+
+    If soplidos &gt; 50 Then
+        Print "Necesitas ser muy feroz para soplar tanto"
+        Return
+    Endif
+
+    Print "¿Qué casa desea derribar? (P,M,L)"
+    Input casaElegida
+    casaElegida = Upper(casaElegida) ' Convierte a mayúsculas por seguridad
+
+    Select Case casaElegida
+        Case "P"
+            resActual = resPaja
+        Case "M"
+            resActual = resMadera
+        Case "L"
+            resActual = resLadrillo
+        Case Else
+            Print "Opción no válida. Debía ser P, M o L."
+            Return
+    End Select
+
+    For i = 1 To soplidos
+        resActual = resActual - 1
+    Next
+
+    If resActual &lt;= 0 Then
+        Select Case casaElegida
+            Case "P"
+                Print "Derribaste la casa de Paja"
+            Case "M"
+                Print "Derribaste la casa de Madera"
+            Case "L"
+                Print "Derribaste la casa de Ladrillos"
+        End Select
+    Else
+        Print "No soplaste lo suficiente"
+    Endif
+End
+            </code></pre>
+        </section>
+
+    </main>
+</body>
+</html>

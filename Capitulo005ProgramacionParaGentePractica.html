@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>PSeInt: ¿Como hacer diagramas de flujo?</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+    .anatomia{
+        width: 850px;  
+        height: auto; 
+    }
+
+    .decora{
+        width: 250px;  
+        height: auto; 
+        float: right;
+        padding: 15px;
+    }
+
+    .DiagramaDeFlujoFabrica{
+        width: 850px;  
+        height: auto; 
+    }
+
+    .Marcador {
+        width: 1130px;
+        height: auto;
+        padding: 15px;
+    }
+
+    .EjercicosDF{
+        width: 550px;  
+        height: auto; 
+        padding: 15px;
+    }
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img src="./Capitulo005/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap005 / Agosto-17-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>En este capítulo aprenderemos a estructurar visualmente nuestra lógica utilizando diagramas de flujo y su simbología universal, preparándonos para la resolución de algoritmos.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> Introducción
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> ¿Los diagramas de flujo varían por área?
+                <br><span style="color: yellow;">2.- </span> Teoría y Simbología
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ejemplo diagrama de flujo de una fábrica
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> ¿Qué significa cada "figurita"?
+                <br><span style="color: yellow;">3.- </span> Ejemplos y Práctica
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Practicidad
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ejemplo: MRU
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ejercicios, graficar diagramas de flujo
+                <br><span style="color: yellow;">4.- </span> Conclusión
+            </p>
+        </section>
+
+        <br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion</h4>
+            <p>Independientemente de si quieres o no ser un excelente programador,
+             aprender a representar tareas en forma diagramas de flujo es muy util. 
+             Por ejemplo las lineas de produccion en una frabrica son frecuentemente 
+             representadas de esta forma, ademas si quieres representar las rutas metabolicas en un ser vivo puedes hacerlo con esta herramienta. 
+            No quiero gastar mucho tiempo diciendo ejemplos, pero por decir unos mas podrian ser: recetas de cocina, metodos de matematicas, rutina del dia .. etc..</p>
+
+            <center><img src="./Capitulo005/ConvenioGeneral.png" alt=""></center>
+
+            <br><br><br>
+            <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+            <br><br><br>
+
+            <h4 style="color: yellow;">¿Los diagramas de flujo varian por area?</h4>
+            <p>Como bien sabemos los diagramas sirven para representar algoritmos/recetas, si tu receta es una fabrica probablemente sea mas comlicada que si es para hacer galletas.
+            Puedes usar un vocabulario muy tecnico en tu texto, pues con los diagramas de flujo pasa lo mismo, depende de tu "vocabulario", es decir cuanta simbologia conoces.</p>
+            <p>Nosotros vamos a aprender las palabras mas basicas en el idioma de los diagramas de flujo, es decir deciciones, procesos, inicio y fin.
+            No tiene que ser nada complicado. Pero mas adelante si te metes a una ingenieria relacionada con procesos aprenderas a hacer diagramas mas complicados.
+            </p>
+        </section>
+ 
+        <!-- ================= TEORÍA ================= -->
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo diagrama de flujo de una fabrica.</h4>
+            <p>Aunque parezca un circuito electrico, no lo es. 
+            <br>Es un flujo como el que nosotros vamos aprender a usar solo que este es a nivel industrial.</p>
+            <center><img class="DiagramaDeFlujoFabrica marco-morado" src="./Capitulo005/EjemploDiagrama.png" alt=""></center>
+            <p>Nosotros en este articulo la tenemos mas facil, no explicaremos procesos de la vida real, si no procesos que escribiremos en la computadora, asi que deberia de ser mas facil</p>
+        </section>
+
+        <br><br>
+        <center><img class="Marcador" src="./Capitulo005/marcadorIns.png" alt=""></center>
+        <br>
+        <section>
+            <h4 style="color: yellow;">¿Que significa cada "figurita"?</h4>
+            <p>No existe ninguna "RAE" de diagramas de flujo, asi que pueden variar dependiendo del profesor, pero las que si o no si universales, y te las debes de aprender de memoria mejor que tu nombre, son las siguientes: </p>
+            <center><img class="anatomia" src="./Capitulo005/anatomia.png" alt=""></center>
+            <p>
+                <br>
+                <span style="color: yellow;">Comienzo y final:</span>
+                Todos los diagramas de flujo deben tener un símbolo de comienzo y un símbolo de finalización, que se representan con rectángulos redondeados en los extremos.
+                <br>
+                <br>
+                <span style="color: yellow;">Tareas/Procesos:</span>
+                Las tareas que realiza el programa se representan con rectángulos. Dentro del rectángulo se debe escribir en qué consiste la tarea. Por ejemplo, sumar dos números o enviar un mensaje.
+                <br>
+                <br>
+                <span style="color: yellow;">Entrada y salida de datos:</span> Cuando la tarea consiste en una entrada o salida de datos tal como escribir en la pantalla, pedir que el usuario escriba un texto, imprimir una hoja de papel, etc. En ese caso la tarea tendrá una forma de rectángulo inclinado.
+                <br>
+                <br>
+                <span style="color: yellow;">Decisiones:</span>
+                Un símbolo muy especial es el símbolo de decisión. Con este símbolo el programa puede seguir dos caminos distintos, dependiendo de que la condición se cumpla o que no se cumpla.
+                <br>
+                <br>
+                <span style="color: yellow;">Flechas de flujo:</span>
+                Todos los símbolos deben ir enlazados entre sí por flechas que indican cómo se realiza la secuencia. Las flechas indican el camino o flujo que sigue el ordenador desde el comienzo hasta la finalización del programa, a través de todas las tareas.
+                <br>
+                <br>
+                <span style="color: yellow;">Conectores de flechas</span>
+                Cuando las dos tareas a unir están demasiado lejos o cuando resulta confuso cruzar muchas flechas, entonces se utilizan dos círculos con un mismo número, para indicar el comienzo y el final de la flecha.
+                <br>Cada flecha debe tener un número diferente, de forma que debe haber solo 2 círculos con un mismo número. Un círculo de comienzo y otro de finalización.
+                <br>
+            </p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br>
+
+        <section>
+            <p><span style="color: yellow;">Practicidad:</span>
+            <br>En la practica no utilizamos todos los simbolos, ya que puede resultador algo agotador, la realidad es que solo usamos: <em style="color: yellow;">Inicio/fin, procesos y desiciones.</em>
+            Veamos unos ejemplos y hagamos unos ejercicios.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <p>En estos ejercicios no vamos a programar ni escribir pseudocodigo, nos enforcaremos en solo hacer diagramas de flujo. 
+            Esta escrito un ejemplo para que tengas una referencia de lo que podrias hacer.
+            </p>
+            
+            <br>
+            <h4 style="color: yellow;">Ejemplo:</h4>
+            <p>Se desea calcular la distancia recorrida <span style="color: yellow;">(m)</span> por un móvil que tiene velocidad
+            constante <em style="color: yellow;">(m/s)</em> durante un tiempo, considerar que es un MRU
+            (Movimiento Rectilíneo Uniforme)</p>
+            <br>
+            <p>Este primer ejemplos es muy sencillo, ya que es aplicar una formula que ya conocemos.
+            <br>Pero con los datos del usuario, en mi caso yo me imagine el diagrama de flujo de esto tal que asi:</p>
+    
+            <center><img class="EjercicosDF" src="./Capitulo005/Ejercicos.png" alt=""></center>
+            <p>En este ejercicio, lo primero que hice fue definir las variables para poder hacer el calculo despues, le solicitamos al usuario la informaicon, calculamos el resultado y lo imprimimos en pantalla. Asi de facil es este ejercicio, suerte en los tuyos.</p>
+        </section>
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicios, graficar diagramas de flujo de programas..</h4>
+            <p>Estos ejercicios son tan simples como sacar una hoja de papel y poner a prueba tus habilidades para graficar un diagrama de flujo.
+            <br>Aunque no lo creas o te resulte aburrido, esto mejora tu razonamiento y por lo tanto tus habilidades como programador.
+            </p>
+            <br>
+            <p>
+                <span style="color: yellow;">Ejercicio 1: promedios</span>
+                <br>Se necesita obtener el promedio simple de un estudiante a partir de sus tres notas parciales
+
+                <br>
+                <br>
+
+                <span style="color: yellow;">Ejercicio 2: Uno mas complicado</span>
+                <br>Elaborar un algoritmo que solicite el número de respuestas correctas,
+                incorrectas y en blanco, correspondientes a postulantes, y muestre su puntaje
+                final considerando, que por cada respuesta correcta tendrá 4 puntos,
+                respuestas incorrectas tendrá -1 y respuestas en blanco tendrá 0.
+
+                <br>
+                <br>
+
+                <span style="color: yellow;">Ejercicio 3: Descuentos</span>
+                <br>Calcular el monto a pagar por una compra sabiendo que si el total supera los $100, 
+                se aplica un descuento del 15%. En caso contrario, que no hay descuento.
+
+                <br>
+                <br>
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+        
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>
+                Aprender a representar algoritmos visualmente es una habilidad universal que trasciende a la pantalla: desde la automatización en una línea de montaje hasta el script más simple de consola, todo sistema responde a una secuencia finita de causas y efectos.
+            </p>
+            <p>
+                La gran ventaja de graficar antes de picar código es que los errores de diseño saltan a la vista de inmediato: flechas sin salida, variables usadas antes de tiempo o bifurcaciones infinitas se detectan en papel en dos segundos, ahorrándote horas frente al depurador. Domina estas cuatro figuras básicas, completa los tres retos planteados y tendrás los cimientos listos para estructurar programas reales.
+            </p>
+        </section>
+        
+        <div class="next-chapter">
+            <a href="./Capitulo006ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

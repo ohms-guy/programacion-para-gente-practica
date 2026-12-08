@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ciclo While... Wend en Gambas.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+
+        .titulo {
+            width: 550px;  
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo027/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap027 / Septiembre-26-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Ya dominamos cómo iterar un número fijo de veces usando <code>For... Next</code>. Sin embargo, en el mundo real, muchas veces no sabemos cuántos datos procesaremos. Un programa debe seguir corriendo <em>mientras</em> un usuario lo requiera, o <em>mientras</em> un sensor no detecte una falla. Aquí es donde entra la estructura <span class="keyword">While... Wend</span>.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción al Ciclo While... Wend
+                <br><span class="keyword">2.- </span> Sintaxis y Preverificación Lógica
+                <br><span class="keyword">3.- </span> Ejemplo I: Petición de datos y filtrado de Pares
+                <br><span class="keyword">4.- </span> Ejemplo II: Promedio Dinámico de Calificaciones
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Introducción al Ciclo While... Wend</h4>
+            <p>Un ciclo <strong>while</strong> ("mientras", en inglés) depende enteramente de una <strong>condición del ciclo</strong>: una expresión lógica o booleana que dicta si la secuencia de código debe ejecutarse o no. A diferencia del ciclo <code>For</code>, donde el contador es manejado automáticamente en la cabecera, en el ciclo <code>While</code> tú tienes el control (y la responsabilidad) de modificar la variable que evalúa la condición para evitar ciclos infinitos.</p>
+            
+            <p><strong>Ideal para la incertidumbre:</strong> Este bucle es la herramienta predilecta cuando <em>no sabemos cuántas veces</em> se tiene que repetir el bloque. Siempre y cuando dispongamos de una comprobación válida para salir de él, el bucle iterará de forma indefinida.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Sintaxis y Preverificación Lógica</h4>
+            <p>La posición de la condición del ciclo se encuentra justo al principio, delante del cuerpo del bloque. Esto significa que un ciclo <span class="keyword">While</span> es un bucle de <strong>preverificación</strong>. Antes de que se ejecute siquiera una línea del código interno, Gambas evalúa si la condición es verdadera.</p>
+            
+            <p><strong>Sintaxis básica:</strong></p>
+<pre><code>WHILE Expresion-condicion
+  ... ' instrucciones a repetir
+WEND</code></pre>
+
+            <br>
+            <p><span style="color: yellow;">La regla de oro de la Preverificación:</span></p>
+            <p>Aquí se ejecutan las órdenes <em>mientras</em> la condición siga siendo evaluada como <code>True</code>; al momento de volverse <code>False</code>, el ciclo se rompe y el programa continúa. <strong>Ojo con esto:</strong> Si la condición es falsa desde la primera vez que el programa llega al bucle, las órdenes internas <em>nunca</em> se ejecutarán. Se saltará el bloque por completo.</p>
+        </section>
+
+        <br><br>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>3. Ejemplo I: Petición de datos y filtrado de Pares</h4>
+            <p>Este programa solicitará exactamente 10 números al usuario por terminal. Aprovechando el operador módulo (<code>Mod</code> o <code>%</code>), sumará de manera acumulativa <em>únicamente</em> aquellos que resulten ser números pares.</p>
+            
+<pre><code>Public Sub Main()
+  Dim suma As Integer = 0
+  Dim cont As Integer = 10
+  Dim numero As Integer
+  
+  Print "Programa que pide 10 números, calcula y muestra la suma de los pares."
+  
+  ' La condición se comprueba antes de entrar al bucle: "cont &gt; 0"
+  While (cont &gt; 0)
+    Print "Dame numero:"
+    Input numero
+    
+    ' Filtramos usando módulo para saber si es par
+    If numero Mod 2 = 0 Then
+      suma += numero
+    Endif
+    
+    ' Reducimos el contador para evitar un ciclo infinito
+    cont -= 1
+  Wend
+  
+  Print "La suma de los números pares es: "; suma
+End</code></pre>
+
+            <p>El código empieza con <code>cont = 10</code>. Como 10 es mayor que 0, entra al bucle. Pide el número, evalúa la suma, y resta 1 al contador (ahora vale 9). Cuando el contador llegue a 0, la preverificación dirá "0 no es mayor que 0" (falso) y el programa romperá el bucle <code>Wend</code> para imprimir el resultado total.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Ejemplo II: Promedio Dinámico de Calificaciones</h4>
+            <p>En este segundo escenario, utilizaremos el ciclo While para recopilar un paquete de 20 calificaciones, sumándolas progresivamente en una variable total para, al final, dividirla y obtener el promedio del grupo entero.</p>
+            
+<pre><code>Public Sub Main()
+  Dim total As Integer = 0
+  Dim contador As Integer = 1
+  Dim calif As Integer
+  Dim promedio As Float
+  
+  Print "Obtener el promedio de calificaciones de un grupo de 20 estudiantes"
+  
+  ' El bucle vivirá mientras el contador no supere a los 20 alumnos
+  While (contador &lt;= 20)
+    Print "Dame calificacion del estudiante " &amp; contador &amp; ":"
+    Input calif
+    
+    total += calif
+    contador += 1
+  Wend
+  
+  ' Calculamos el promedio flotante al salir del bucle
+  promedio = total / 20.0
+  Print "El promedio general del grupo es: ", promedio
+End</code></pre>
+
+            <p>Nota cómo en ambos ejemplos tuvimos que declarar explícitamente el inicializador de la variable (<code>contador = 1</code> o <code>cont = 10</code>) antes del bucle, y cómo tuvimos que incluir el salto manual (<code>contador += 1</code>) justo antes del cierre <code>Wend</code>. Olvidar alterar la variable del bucle dentro de este es la causa #1 de cuelgues de software por ciclos infinitos.</p>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>El ciclo <span class="keyword">While... Wend</span> representa la lógica pura de "seguir intentando hasta que pase algo". En el desarrollo de software y la ingeniería de control, este tipo de estructuras son la base de los monitores de estado (<em>"Mientras haya corriente, mantén el motor encendido"</em>). Con dominar la regla de la preverificación y recordar siempre actualizar tus variables centinela dentro del cuerpo, tendrás una herramienta de automatización tremendamente flexible.</p>
+            
+            <p><em>Para más información, consulta la documentación oficial de Gambas sobre las palabras reservadas <strong>While</strong> y <strong>Wend</strong>.</em></p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo028ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Operadores Relacionales en Gambas.</title>
+    
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;
+            height: auto;
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b;
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap010 / Septiembre-09-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Para que un sistema pueda tomar decisiones verdaderamente útiles, necesita comparar datos. En este módulo aprenderemos cómo evaluar magnitudes, establecer límites y tomar acciones basadas en esas comparaciones usando el entorno de programación de Gambas.</p>
+            <p>
+                <span class="keyword">1.- </span> Sintaxis de Operadores Relacionales en Gambas
+                <br><span class="keyword">2.- </span> Ejemplos Prácticos en Código (Impresión 3D y Mecánica)
+                <br><span class="keyword">3.- </span> Ejercicios de Lógica Relacional
+                <br><span class="keyword">4.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <p>Ya conocemos cómo funciona la lógica pura gracias al Álgebra Booleana, pero en la programación del mundo real rara vez le preguntamos a la computadora si algo es simplemente "Verdadero" o "Falso". Por lo general, necesitamos que la máquina <span class="keyword">compare datos</span> antes de tomar una decisión.</p>
+            <p>Los <span class="keyword">operadores relacionales</span> son herramientas matemáticas que evalúan la relación entre dos valores. ¿Es uno más grande que el otro? ¿Son exactamente iguales? El resultado de esta comparación siempre será un estado booleano: 1 (Verdadero) o 0 (Falso).</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>1. Sintaxis de Operadores Relacionales en Gambas</h4>
+            <p>Cada lenguaje de programación tiene su propia forma de escribir estos símbolos. En el entorno de <span class="keyword">Gambas</span>, la sintaxis oficial que debemos memorizar para estructurar nuestras condiciones es la siguiente:</p>
+            
+            <table>
+                <tr><th>Operación</th><th>Operador en GAMBAS</th><th>Ejemplo de uso</th></tr>
+                <tr><td>Asignación (Guardar un valor)</td><td><span class="keyword">=</span></td><td><p><code>edad = 19</code> (No compara, guarda el dato en la variable).</p></td></tr>
+                <tr><td>Comparación de igualdad</td><td><span class="keyword">==</span></td><td><p><code>If sensor == 1 Then...</code> (Verifica si son idénticos).</p></td></tr>
+                <tr><td>Comparación de desigualdad</td><td><span class="keyword">&lt;&gt;</span></td><td><p><code>If voltaje &lt;&gt; 5.0 Then...</code> (Verifica si son diferentes).</p></td></tr>
+                <tr><td>Menor que</td><td><span class="keyword">&lt;</span></td><td><p><code>If ram &lt; 1024 Then...</code></p></td></tr>
+                <tr><td>Mayor que</td><td><span class="keyword">&gt;</span></td><td><p><code>If temperatura &gt; 90 Then...</code></p></td></tr>
+                <tr><td>Menor o igual que</td><td><span class="keyword">&lt;=</span></td><td><p><code>If presion &lt;= 15 Then...</code></p></td></tr>
+                <tr><td>Mayor o igual que</td><td><span class="keyword">&gt;=</span></td><td><p><code>If piezas &gt;= 100 Then...</code></p></td></tr>
+            </table>
+        </section>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>2. Ejemplos Prácticos en Código</h4>
+            <p>Veamos cómo se leen estos operadores dentro de una estructura condicional IF en Gambas aplicados a escenarios físicos.</p>
+            
+            <h4>Monitoreo de Impresión 3D</h4>
+            <p>Supongamos que estamos programando un monitor de estado para una extrusora. No queremos que el motor intente empujar filamento si el cabezal está demasiado frío.</p>
+            <pre><code>Dim tempExtrusor As Float
+tempExtrusor = 210.5
+
+If tempExtrusor <span class="keyword">&gt;=</span> 200.0 Then
+    Print "Temperatura óptima. Iniciando extrusión..."
+Else
+    Print "Error: Boquilla demasiado fría."
+Endif</code></pre>
+            
+            <h4>Mantenimiento de Motocicleta</h4>
+            <p>En un script de registro de mantenimiento mecánico, queremos generar una alerta si la presión de los neumáticos de enduro cae por debajo del límite seguro para rodar en terracería.</p>
+            <pre><code>Dim presionLlantas As Integer
+presionLlantas = 11
+
+If presionLlantas <span class="keyword">&lt;</span> 12 Then
+    Print "Alerta: Presión baja. Peligro de ponchadura por pellizco."
+Endif</code></pre>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4>3. Ejercicios (Intenta resolverlos antes de leer el código)</h4>
+            <p>Vamos a traducir el ejercicio clásico de las notas de algoritmos a código 100% funcional en Gambas, combinando operadores lógicos y relacionales.</p>
+            
+            <h4>Ejercicio 1: Rango de Edades</h4>
+            <p><strong>Planteamiento:</strong> Pedir al usuario un número. Si este número es mayor o igual a 20 y menor o igual a 40, mostrar el mensaje "Usted se encuentra en su adultez temprana".</p>
+            <pre><code>Dim edadUsuario As Integer
+' Imaginemos que el usuario teclea 19 en la terminal
+edadUsuario = Val(InputBox("Introduce tu edad:"))
+
+' Uso de operadores relacionales combinados con AND
+If edadUsuario <span class="keyword">&gt;=</span> 20 And edadUsuario <span class="keyword">&lt;=</span> 40 Then
+    Print "Usted se encuentra en su adultez temprana"
+Else
+    Print "Valor fuera de rango"
+Endif</code></pre>
+            
+            <h4>Ejercicio 2: Restricción Extrema de Operadores</h4>
+            <p><strong>Planteamiento:</strong> Modificar el ejercicio anterior, pero <span class="keyword">solamente puedes usar "&gt;" y "&lt;"</span> (no está permitido usar &gt;= ni &lt;=).</p>
+            <p><em>Análisis:</em> Si no podemos incluir el 20 ni el 40 en la evaluación directa, tenemos que desplazar el límite matemáticamente un número hacia abajo y un número hacia arriba.</p>
+            <pre><code>Dim edadUsuario As Integer
+edadUsuario = Val(InputBox("Introduce tu edad:"))
+
+' 19 marca la frontera inferior (exclusiva) y 41 la superior (exclusiva)
+If edadUsuario <span class="keyword">&gt;</span> 19 And edadUsuario <span class="keyword">&lt;</span> 41 Then
+    Print "Usted se encuentra en su adultez temprana"
+Else
+    Print "Valor fuera de rango"
+Endif</code></pre>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>Los operadores relacionales son la herramienta que conecta los datos numéricos con la lógica booleana, permitiéndonos evaluar umbrales, rangos y condiciones reales dentro de cualquier programa. Dominar la diferencia entre asignar (<code>=</code>) y comparar, así como traducir restricciones matemáticas de límites inclusivos y exclusivos, es clave para evitar errores de borde en nuestros algoritmos.</p>
+        </section>
+
+        <br><br>
+        
+        <div class="next-chapter">
+            <a href="./Capitulo011ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+        
+    </main>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Guia de PSeInt</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.decora{
+    width: 250px;  
+    height: auto; 
+    float: right;
+    padding: 15px;
+}
+
+.titulo{
+    width: 450px;  
+    height: auto; 
+}
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="./GrimorioProgramacionParaGentePractica.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./ResumenPSeint/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Extra03 / Septiembre-09-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido de la Guía:</h4>
+            <p>Guía de problemas típicos de examen estructurados para poner a prueba la lógica secuencial, condicional e iterativa en PSeInt.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> Introducción
+                <br><span style="color: yellow;">2.- </span> Ejercicios de Examen (Práctica)
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ejemplo 1: Salida de Datos (Print y Arte ASCII)
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Variante Ejemplo 1: Saltos de línea (\n)
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ejemplo 2: Variables, Tipos de Datos y Asignación
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ejemplo 3: Toma de Decisiones (Condicionales y Operador MOD)
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ejemplo 4: Estructuras Repetitivas (Bucle Para)
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Ejemplo 5: Estructuras Repetitivas (Bucle Mientras y Validación)
+                <br><span style="color: yellow;">3.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>En este resumen no vamos a adentrarnos en la teoria de la computacion ni sobre algoritmos, 
+            aqui vamos a poner a prueba tu logica de programacion, es decir ejercicios basicos que podrian venir un examen introductorio a la programacion.</p>
+            <p>La idea aqui es recopilar una serie de ejercicios clasicos, para que entiendas como son los examanes de programacion aunque sean en papel.</p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: yellow;">Ejemplo 1:</span> Salida de Datos (Print)</h4>
+            <p>La lógica base de cualquier programa es comunicar un resultado. En PSeInt, 
+            la instrucción para enviar datos a la pantalla es Escribir.</p>
+
+            <p><span style="color: yellow;">Instrucciones:</span> haz un dibujo ASCII usando exclusivamente impresiones en pantalla.</p>
+
+            <pre><code>
+        Algoritmo PiramideSimple
+            // Ejecución secuencial simple de arriba hacia abajo
+            Escribir "    *    "
+            Escribir "   ***   "
+            Escribir "  *****  "
+            Escribir " ******* "
+            Escribir "*********"
+            Escribir "   |||   "
+        FinAlgoritmo
+            </code></pre>
+            
+            <br>
+            <p>Para resolver este ejercicio necesitas conocer que es el arte ASCII, ademas de saber utilizar el comando escribir.</p>
+
+            <br>
+            
+            <h4><span style="color: yellow;">Variante del Ejemplo 1:</span> Identificar cuando usar saltos de linea:</h4>
+
+            <p><span style="color: yellow;">Instrucciones:</span> Haz un arbol en ASCII usando unicamente 1 print.</p>  
+
+            <pre><code>
+        Algoritmo ArbolUnSoloPrint
+            // Usamos una sola instrucción Escribir separando cada nivel con \n
+            Escribir "    *    \n   ***   \n  *****  \n ******* \n********* \n   |||   \n   |||   "
+        FinAlgoritmo
+            </code></pre>
+            
+            <br>
+            <p>Aqui el reto es conocer <span style="color: yellow;">\n</span>, esto nos permite hacer un salto de linea.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4><span style="color: yellow;">Ejemplo 2:</span> Variables, Tipos de Datos y Asignación</h4>
+            <p>La lógica consiste en reservar un espacio en la memoria RAM (Definir), asignarle un tipo de dato estricto (Entero, Real, Logico, Cadena), pedirle información al usuario (Leer) y manipularla (&lt;-).</p>
+
+            <p><span style="color: yellow;">Instrucciones:</span> Crea una calculadora de edad combinando lectura, asignación y operaciones aritméticas.</p>
+
+            <pre><code>
+    Algoritmo CalcularEdad
+        Definir anio_nacimiento, anio_actual, edad Como Entero
+        
+        anio_actual &lt;- 2026 // Asignación directa (hardcode)
+        
+        Escribir "Ingresa tu año de nacimiento:"
+        Leer anio_nacimiento // Pausa la ejecución esperando input del usuario
+        
+        edad &lt;- anio_actual - anio_nacimiento // Procesamiento lógico
+        
+        // Concatenación de cadenas y variables en la salida
+        Escribir "Tu edad aproximada es: ", edad, " años."
+    FinAlgoritmo
+            </code></pre>
+        </section>
+
+        <br><br>
+
+        <!-- ==== SECCIÓN 3 ==== -->
+        <section>
+            <h4><span style="color: yellow;">Ejemplo 3:</span> Toma de Decisiones (Condicionales)</h4>
+            <p>La lógica de ramificación evalúa una expresión booleana (Verdadera o Falsa). Si es verdadera, el flujo de ejecución entra por un bloque de código; si es falsa, se va por otro. Se utiliza Si - Entonces - Sino.</p>
+
+            <p><span style="color: yellow;">Instrucciones:</span> Determinar si un número es par o impar usando el operador Módulo (MOD), el cual obtiene el residuo de una división.</p>
+
+            <pre><code>
+    Algoritmo ParOImpar
+        Definir numero_usuario Como Entero
+        
+        Escribir "Ingresa un número entero:"
+        Leer numero_usuario
+        
+        // Todo número par dividido entre 2 tiene un residuo exactamente igual a 0
+        Si numero_usuario MOD 2 = 0 Entonces
+            Escribir "El número ", numero_usuario, " es PAR."
+        Sino
+            Escribir "El número ", numero_usuario, " es IMPAR."
+        FinSi
+    FinAlgoritmo
+            </code></pre>
+        </section>
+
+        <br><br>
+
+        <!-- ==== SECCIÓN 4 ==== -->
+        <section>
+            <h4><span style="color: yellow;">Ejemplo 4:</span> Estructuras Repetitivas (Bucle Para)</h4>
+            <p>La lógica de iteración permite automatizar tareas sin duplicar código. PSeInt maneja tres bucles principales: Para (iteraciones conocidas), Mientras (iteraciones basadas en condición previa) y Repetir (iteraciones basadas en condición posterior).</p>
+
+            <p><span style="color: yellow;">Instrucciones:</span> Crea un generador de tablas de multiplicar usando un Bucle Para (For).</p>
+
+            <pre><code>
+    Algoritmo TablaMultiplicar
+        Definir tabla, iterador Como Entero
+        
+        Escribir "Ingresa la tabla que deseas calcular:"
+        Leer tabla
+        
+        Escribir "--- Tabla del ", tabla, " ---"
+        
+        // Inicia en 1, llega hasta 10, e incrementa de 1 en 1
+        Para iterador &lt;- 1 Hasta 10 Con Paso 1 Hacer
+            Escribir tabla, " x ", iterador, " = ", tabla * iterador
+        FinPara
+    FinAlgoritmo
+            </code></pre>
+        </section>
+
+        <br><br>
+
+        <!-- ==== SECCIÓN 5 ==== -->
+        <section>
+            <h4><span style="color: yellow;">Ejemplo 5:</span> Estructuras Repetitivas (Bucle Mientras)</h4>
+            <p>Este bucle es ideal cuando no sabemos exactamente cuántas veces se va a repetir el código, ya que depende enteramente de que una condición se siga cumpliendo (o deje de cumplirse).</p>
+
+            <p><span style="color: yellow;">Instrucciones:</span> Realiza una validación estricta de datos (Login) usando un Bucle Mientras (While).</p>
+
+            <pre><code>
+    Algoritmo ValidarPassword
+        Definir password Como Cadena
+        password &lt;- ""
+        
+        // El ciclo se repite MIENTRAS la condición sea Verdadera
+        // El símbolo &lt;&gt; significa "Distinto de"
+        Mientras password &lt;&gt; "admin123" Hacer
+            Escribir "Ingresa la contraseña correcta para avanzar:"
+            Leer password
+            
+            Si password &lt;&gt; "admin123" Entonces
+                Escribir "Error de autenticación. Intenta de nuevo."
+            FinSi
+        FinMientras
+        
+        Escribir "¡Acceso concedido! Bucle finalizado."
+    FinAlgoritmo
+            </code></pre>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>
+                Estos cinco ejercicios abarcan los pilares indispensables que cualquier examen diagnóstico o materia introductoria evalúa: salida limpia, manejo de memoria, bifurcaciones de flujo y control de bucles. Resolverlos en papel o directamente en PSeInt consolida la intuición algorítmica para que, al momento de enfrentarte a compiladores estrictos o resolver problemas más complejos, la lógica fluya sin titubeos.
+            </p>
+        </section>
+
+        <br><br>
+
+    </main>
+</body>
+</html>

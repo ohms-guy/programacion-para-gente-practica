@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Guía de Gambas</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+    .decora {
+        width: 250px;  
+        height: auto; 
+        float: right;
+        padding: 15px;
+    }
+
+    .titulo {
+        width: 450px;  
+        height: auto; 
+    }
+
+    .Pizarron {
+        width: 1150px;  
+        height: auto; 
+    }
+
+    .Ejemplo1 {
+        width: 750px;  
+        height: auto; 
+    }
+
+    .factorial {
+        width: 150px;  
+        height: auto; 
+    }
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="./GrimorioProgramacionParaGentePractica.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Gambas01 / Septiembre-09-26</h5>
+        </center>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introducción:</h4>
+            <p>
+                Para este punto nuestras habilidades generales ya estan bastante desarolladas, veamos un poco mas de ejercicios tipo examen enfocados en usar cosas basicas como bucles, condicicionales etc..  
+                Pero donde lo complicado este en las operaciones con las variables, que pasa si queremos saber si un dato es mayor o menor que otro.
+                <br>Como siempre primero vemos ejemplos y al final estan los ejercicios.
+                <br><br>
+                <span style="color: yellow;">Instrucciones!</span> Estos ejercicios se deben de realizar a papel y lapiz, obligate a ti mismo a aprender.
+            </p>
+            <br>
+            <center><img class="marco-morado Pizarron" src="./Resumen2modulo2/Pizarron.jpeg" alt=""></center>
+        </section>  
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo 1. <em>Un club de futbol:</em></h4>
+            <p>
+                <span style="color: yellow;">Enunciado:</span>
+                Un club de futbol realiza un torneo con sus 3 campeones. Realizar un programa que:
+                <br>1.- Pida los nombres de cada equipo
+                <br>2.- Pida los goles totales del torneo por equipo
+                <br>3.- Muestre quien quede en primer lugar, quien en segundo y quien en tercero.
+            </p>
+
+            <center><img class="Ejemplo1" src="./Resumen2modulo2/Ejercicio1.png" alt=""></center>
+
+            <br>
+
+            <h4 style="color: yellow;">Detalles clave:</h4>
+            <p>Para determinar las posiciones de los 3 equipos con los datos que nos dio el usuario, 
+            llamemoslos por asi decir <em style="color: yellow;">(A, B, C)</em> y para sus goles <em style="color: yellow;">(Ag, Bg, Cg)</em>, ahora bien ¿cuantas posibles combinaciones existen para ordenar los lugares? 
+            <br> Esto lo podemos responder como <span style="color: yellow;">3!</span></p>
+            <center><img class="factorial" src="./Resumen2modulo2/Factorial.png" alt=""></center>
+            <p style="color: black;"><strong>NOTA:</strong> <em>(Si este tema es nuevo para ti, o tienes dudas
+            <br> porfavor revise el modulo 1 del curso de probabilidad y estadistica)</em></p>
+            
+            <p>La forma más directa y estructurada de resolverlo mediante condicionales <span style="color: yellow;">if - else if</span>
+            <br> es comparar primero quién tiene más goles y luego desempatar el segundo y tercer puesto entre los otros dos, el ejemplo de a continuacion es Pseudocodigo, no te preocupes por la sintaxis.</p>
+            <pre class="pre-grande"><code>
+Si (gA &gt;= gB Y gA &gt;= gC) Entonces
+    1er_lugar = nomA
+    Si (gB &gt;= gC) Entonces
+        2do_lugar = nomB
+        3er_lugar = nomC
+    Sino
+        2do_lugar = nomC
+        3er_lugar = nomB
+    FinSi
+
+Sino Si (gB &gt;= gA Y gB &gt;= gC) Entonces
+    1er_lugar = nomB
+    Si (gA &gt;= gC) Entonces
+        2do_lugar = nomA
+        3er_lugar = nomC
+    Sino
+        2do_lugar = nomC
+        3er_lugar = nomA
+    FinSi
+
+Sino
+    // Por descarte, el primer lugar es C
+    1er_lugar = nomC
+    Si (gA &gt;= gB) Entonces
+        2do_lugar = nomA
+        3er_lugar = nomB
+    Sino
+        2do_lugar = nomB
+        3er_lugar = nomA
+    FinSi
+FinSi
+            </code></pre>
+        </section>
+
+        <br><br><br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo 2. <em>Condicionales y Ciclos por Rangos:</em></h4>
+            <p>Este ejercicio es considerablemente mas complicado asi que sera explicado paso a paso.</p>
+            <p>
+                <span style="color: yellow;">Enunciado:</span>
+                Pedir al usuario un valor llamado <span style="color: yellow;">n</span>, que cumpla las siguientes especificaciones:
+                <br>1.- Si n &lt; 10, mostrar todos los valores del 1 a n, y sumar todos los números que sean pares.   
+                <br>2.- Si n &gt;= 10 y n &lt; 21, mostrar todos los valores del 10 hasta <span style="color: yellow;">n</span> y sumar todos los números.   
+                <br>3.- Si <span style="color: yellow;">n</span> &gt; 20, mostrar mensaje "terminé el ejercicio"
+            </p> 
+            <center><img class="marco-morado" src="./Resumen2modulo2/Pizarron2.jpeg" alt=""></center>
+
+            <br><br>
+            <p><span style="color: yellow;">Análisis de los 3 escenarios</span> 
+            <br><em style="color: yellow;">- Caso 1: n &lt; 10</em>
+            <br>Mostrar los números del 1 a n.   
+            <br>Sumar los números que cumplan la condición (en la pizarra el texto decía pares: ciclo <span style="color: yellow;">Mod 2 = 0</span>, 
+            aunque el profe garabateó en rojo un ejemplo con <span style="color: yellow;">Mod 3 == 0;</span>, el programa ajustara esto según el n que hayan metido).   
+            
+            <br>
+            <br><em style="color: yellow;">- Caso 2: n mayor o igual que 10 y menor a 21</em>
+            <br>Mostrar los valores del 10 a n.   
+            <br>Sumar todos esos números. 
+            <br>Mostrar sumatotal.  
+
+            <br>
+            <br><em style="color: yellow;">- Caso 3: n &gt; 20</em>
+            <br>En este caso simplemente imprimimos en la consola el mensaje: <em style="color: yellow;">"terminé el ejercicio"</em></p>
+            <center><img src="./Resumen2modulo2/Ejercicio2.png" alt=""></center>
+
+            <br>
+
+            <h4 style="color: yellow;">Detalles clave:</h4>
+            <p>Cuando declaramos la variable ciclo = 1 lo hacemos dentro, este es nuestro iterador, 
+            analizemos un poco mas como funcionan los bucles. Cuida el nivel de indentacion cuando escribas muchos <span style="color: yellow;">Else-If</span></p>
+        </section>
+
+        <br><br><br>
+
+    </main>
+</body>
+</html>

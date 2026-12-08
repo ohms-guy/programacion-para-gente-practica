@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ejercicios tipo examen.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .AnalisisDelEnunciadoPaso1Ejemplo1 {
+            width: 1400px;  
+            height: auto; 
+        }
+
+        .EjercicioCodigo {
+            width: 900px;  
+            height: auto; 
+        }
+
+        .titulo {
+            width: 800px;  
+            height: auto; 
+        }
+
+        .Marcador {
+            width: 1100px;  
+            height: auto; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo026/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap026 / Octubre-02-26</h5>
+        </center>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introducción</h4>
+            <p>Siempre existe el chiste de que cuando un examen tiene SOLO 4 ejercicios...
+            <br>Es un examen realmente complicado. Este es uno de ellos y, aunque sea exigente, aquí vamos a diseccionar cada parte para dominar absolutamente todo. Este capítulo es especial, ya que resolveremos un examen real de hace 10 años que se utilizó para el examen de medio término de ingeniería; este recurso me lo cedió un profesor y creo que es un excelente material para este curso.</p>
+            <center><img class="marco-morado" src="./Capitulo026/Cuidado.png" alt=""></center>
+            <p>Una característica que deben cumplir nuestras respuestas para tenerlas bien en un examen de programación clásico es mantener la optimización lo más que podamos: por ejemplo, usar el tipo de dato <code>Byte</code> en vez de <code>Integer</code> para edades, porque ocupa menos memoria.</p>
+            <br>
+            <p><span style="color: yellow;">¿Y los ejercicios?</span> Aunque los 3 problemas que me proporcionaron aquí se verán como ejemplos resueltos, al final del capítulo hay una lista de ejercicios parecidos para resolver por ti mismo.</p>
+        </section>
+
+        <br><br>
+        <p style="color: black;"><strong>NOTA:</strong> <em>(Estos ejercicios son extractos de exámenes reales; si quieres más ejercicios del mismo estilo, recuerda que en los archivos del curso está el PDF "Recopilación ejercicios tipo examen".)</em></p>
+
+        <br><br><br>
+        <center><img class="Marcador" src="./Capitulo026/Ejemplo1Marcador.png" alt=""></center>
+        <br><br><br>
+        
+        <section>
+            <h4 style="color: yellow;">Ejercicio 1. <em>Elecciones presidenciales:</em></h4>
+            <p>Un pequeño programa para las votaciones; supongamos que este no es uno corrupto.</p>
+            <center><img class="marco-morado" src="./Capitulo026/Ejercicio1.png" alt=""></center>
+
+            <br>
+            <p>
+                <span style="color: yellow;">Paso 1. <em>Analizar el enunciado:</em></span>
+                <br>Este enunciado nos da mucha información de golpe; aquí recopilamos los datos y su simbología en diagrama de flujo. Sería muy mala idea pasar directamente al código sin analizar antes la información que nos da.
+            </p>
+            <center><img class="AnalisisDelEnunciadoPaso1Ejemplo1" src="./Capitulo026/Paso1Ejercicio1.png" alt=""></center>
+            <p>Nos están diciendo que exactamente 100 personas deben o no votar (dependiendo de las condiciones dadas) por 3 posibles candidatos; aquí la restricción principal es que debemos resolverlo usando exclusivamente estructuras básicas (<em style="color: yellow;">IF, ELSE, ELSE-IF, FOR-NEXT</em>).</p>
+            <br>
+            <p><span style="color: yellow;">Paso 2. Representación en diagrama de flujo:</span>
+            <br>Si lo queremos ver en diagrama de flujo, quedaría de la siguiente forma:</p>
+            <center><img src="./Capitulo026/DiagramasDeFlujo.png" alt=""></center>
+
+            <br>
+            <p><span style="color: yellow;">Paso 3.</span> Ahora sí podemos pasar a escribir el programa; eso sí, no en editor de texto: tenemos que hacerlo a papel ya que así son los exámenes de programación. Usa esto como un ejemplo de cómo deberías escribir un programa en papel.</p>
+
+            <br>
+
+            <center><img class="EjercicioCodigo" src="./Capitulo026/EjercicioResuelto.png" alt=""></center>
+
+            <br>
+
+            <h4 style="color: yellow;">Detalles clave:</h4>
+            <p>¿Qué cosas pueden llegar a ser confusas de este script?<br>
+            
+            <br><span style="color: yellow;">1.- Tipado de Variables <em>(Dim ... As ...)</em>:</span> En Gambas debes declarar explícitamente el tipo de dato de cada variable. Las definimos para que el compilador reserve espacio en memoria; normalmente variables como <code>edad</code> las definimos como <span style="color: yellow;">Integer</span>, pero en los exámenes importa mucho la optimización de memoria, así que usamos <span style="color: yellow;">Byte</span>.
+            
+            <br><br><span style="color: yellow;">2.- Concatenación:</span> Para unir un texto con una variable numérica al imprimir en consola, se utiliza el operador <code>&amp;</code>
+            <br><span style="color: yellow;">Ej:</span> <em>(<code>Print "Persona número: " &amp; persona</code>)</em>.</p>
+            <center><img src="./Capitulo026/Concatenacion.png" alt=""></center>
+            <p><br><br><span style="color: yellow;">3.- Operadores de igualdad:</span> A diferencia de lenguajes como C o C++ donde comparas valores con <em>==</em>, en Gambas el operador de igualdad es un solo símbolo <span style="color: yellow;">=</span> dentro de las sentencias <em>If</em>.
+            
+            <br><br><span style="color: yellow;">4.- Instrucciones de I/O:</span> <span style="color: yellow;">Print</span> despliega la información en la consola y la instrucción <span style="color: yellow;">Input</span> detiene la ejecución del programa a la espera de que el usuario teclee el valor.
+            
+            <br><br><span style="color: yellow;">5.- Cierre de condicionales:</span> La sintaxis de este lenguaje une las palabras en <span style="color: yellow;">Endif</span> al terminar la validación lógica; no utiliza llaves de cierre ni la frase separada.
+            </p>
+
+            <br>
+            <h4 style="color: yellow;">Compilarlo:</h4>
+            <p>Porque esto es una práctica, podemos pasar nuestro programa de papel (en este caso imagen) a código para ver cómo responde la terminal. 
+            <br>A la hora de pasarlo a la computadora, nos damos cuenta de algunos errores o tecnicismos.
+            <br>Estos son los ajustes necesarios para que el script corriera sin errores en Gambas:<br>
+            
+            <br><span style="color: yellow;">1.- Declaración de variables:</span> En Gambas no puedes asignar el valor inicial <span style="color: yellow;">= 0</span> en bloque a múltiples variables en una sola línea. Deben separarse individualmente manteniendo la optimización de memoria con el tipo <span style="color: yellow;">Byte</span>.
+            
+            <br><br><span style="color: yellow;">2.- Variable del ciclo:</span> En el ciclo <em>For</em> se utilizó la variable <span style="color: yellow;">persona</span> como iterador, pero al imprimir se hacía referencia a <em>&amp; Num</em>. Se corrigió a <span style="color: yellow;">&amp; persona</span> para que el contador avance correctamente en la consola del 1 al 100.
+            
+            <br><br><span style="color: yellow;">3.- Acumuladores:</span> En las operaciones de conteo se indicó <em>VotoC1 = C1 + 1</em>. Debido a que la variable <em>C1</em> no fue declarada, el compilador marcaría error. Se corrigió usando el identificador completo: <span style="color: yellow;">VotoC1 = VotoC1 + 1</span> (aplicando la misma regla para el candidato 2 y candidato 3).
+            </p>
+            <br>
+
+            <pre class="pre-grande"><code>
+' Módulo: PracticaElecciones.module
+
+Public Sub Main()
+
+  ' Declaración e Inicialización optimizada
+  Dim VotoC1 As Byte = 0
+  Dim VotoC2 As Byte = 0
+  Dim VotoC3 As Byte = 0
+  
+  Dim persona As Byte = 0
+  Dim edad As Byte = 0
+  Dim Voto As Byte = 0
+  Dim credencial As Byte = 0
+
+  For persona = 1 To 100 Step 1
+    Print "Eres la persona numero: " &amp; persona
+    
+    Print "Ingrese su edad:"
+    Input edad
+    
+    Print "¿Tienes credencial para Votar? (1 para Sí, 0 para No):"
+    Input credencial
+    
+    ' Aplicamos las condiciones a los datos
+    If edad &gt;= 18 And credencial = 1 Then
+      
+      Print "Elige a tu Candidato (1, 2, 3):"
+      Input Voto
+      
+      ' Estructura Else-If para el conteo de Votos
+      If Voto = 1 Then
+        VotoC1 = VotoC1 + 1
+        Print "Voto exitoso, al candidato 1."
+      Else If Voto = 2 Then
+        VotoC2 = VotoC2 + 1
+        Print "Voto exitoso, al candidato 2."
+      Else If Voto = 3 Then
+        VotoC3 = VotoC3 + 1
+        Print "Voto exitoso, al candidato 3."
+      Else
+        Print "¡Que opción de candidato Invalida!"
+      Endif
+      
+    Else
+      Print "No puedes Votar"
+    Endif
+    
+    Print "-----------------------------------"
+  Next
+
+  Print "--- Resultados ---"
+  Print "Votos para el Candidato 1: " &amp; VotoC1
+  Print "Votos para el Candidato 2: " &amp; VotoC2
+  Print "Votos para el Candidato 3: " &amp; VotoC3
+
+End
+            </code></pre>
+        
+            <br><br>
+
+            <h4 style="color: yellow;">Consola:</h4>
+            <p>Cuando corremos el script nos da la siguiente pantalla el compilador; no necesitamos ninguna interfaz gráfica para este pequeño proyecto.</p>
+            <center><img class="marco-morado" src="./Capitulo026/CompiladorEjer1.png" alt=""></center>
+        </section>
+
+        <br><br><br>
+        <center><img class="Marcador" src="./Capitulo026/Ejemplo2Marcador.png" alt=""></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejercicio 2. <em>Descuentos por departamento y mes:</em></h4>
+            <p>Este es un clásico ejercicio de evaluación para aplicar condicionales múltiples y operadores lógicos.
+            El problema plantea calcular un descuento sobre un precio de venta basándose en dos factores: 
+            <br>el <span style="color: yellow;">departamento</span> del producto y el <span style="color: yellow;">mes</span> en que se realiza la compra; es un poco más difícil que el ejercicio pasado.</p>
+            <center><img class="marco-morado" src="./Capitulo026/Ejercicio2.png" alt=""></center>
+
+            <br>
+            <p>
+                <span style="color: yellow;">Paso 1. <em>Analizar el enunciado:</em></span>
+                <br>Este enunciado nos pide calcular un descuento sobre el precio de venta basándose en dos factores: el departamento al que pertenece el producto y el mes de la compra. Al igual que en el ejercicio anterior, recopilemos y estructuremos la información antes de empezar a tirar código.
+            </p>
+            <center><img class="AnalisisDelEnunciadoPaso1Ejemplo2" src="./Capitulo026/Paso1Ejercicio2.png" alt=""></center>
+            <p>Nos están indicando 5 departamentos con reglas de meses muy específicas para aplicar descuentos que van del 10% al 50%.
+            La lógica principal aquí es que tenemos múltiples caminos exactos (los departamentos numerados del 1 al 5) y dentro de ellos meses salteados o en rangos, por lo que una forma muy elegante de resolverlo es usando <em style="color: yellow;">SELECT CASE</em> (o una cascada <em>If - Else If</em>), complementado con los operadores lógicos <em style="color: yellow;">AND</em> y <em style="color: yellow;">OR</em>. 
+            Además, nos ponen la trampa condicional de que el descuento se hace "antes de IVA".</p>
+            <center><img src="./Capitulo026/QueVamosAusar.png" alt=""></center>
+            <br>
+            <p><span style="color: yellow;">Paso 2. Representación en diagrama de flujo:</span>
+            <br>Si lo queremos ver en diagrama de flujo, la estructura principal sería una bifurcación múltiple (Switch/Select) que se divide en 5 caminos principales, y dentro de cada uno, un rombo de decisión para validar el mes.</p>
+            <center><img src="./Capitulo026/DiagramaEjercicio2.png" alt=""></center>
+
+            <br>
+            <p><span style="color: yellow;">Paso 3.</span> Ahora pasamos a escribir la lógica estructurada. Recuerda que en los exámenes a papel es vital mantener el orden matemático de las operaciones, mostrando claramente cómo extraes el descuento y cómo aplicas el IVA al final.</p>
+
+            <br>
+
+            <center><img class="EjercicioCodigo2" src="./Capitulo026/EjercicioResuelto2.png" alt=""></center>
+
+            <br>
+
+            <h4 style="color: yellow;">Detalles clave:</h4>
+            <p>¿Qué cosas pueden llegar a ser confusas de este script?<br>
+            
+            <br><span style="color: yellow;">1.- Instrucción <em>SELECT CASE</em> vs <em>If - Else If</em>:</span> Cuando una variable tiene opciones numéricas exactas (como los departamentos del 1 al 5), <code>Select Case</code> resulta muy limpio y legible, aunque en el diagrama y código de examen también puede resolverse con una cascada <em>If - Else If</em>.
+            
+            <br><br><span style="color: yellow;">2.- Operadores Lógicos <em>(AND / OR)</em>:</span> Los usamos para evaluar las promociones de los meses. Usamos <span style="color: yellow;">AND</span> para rangos continuos (Ej. "De Junio a Agosto" se lee matemáticamente como <em>mes &gt;= 6 AND mes &lt;= 8</em>) y <span style="color: yellow;">OR</span> para meses salteados (Ej. "Febrero, Diciembre" se lee como <em>mes = 2 OR mes = 12</em>).
+            
+            <br><br><span style="color: yellow;">3.- Tipado de Variables Numéricas y de Dinero:</span> Mientras que el departamento y el mes siguen siendo números pequeños enteros (y por la optimización del examen usamos <span style="color: yellow;">Byte</span>), para el precio, el cálculo del descuento y los totales a pagar debemos usar <span style="color: yellow;">Float</span>. El dinero y los cálculos de IVA generan números decimales obligatoriamente.
+            
+            <br><br><span style="color: yellow;">4.- Orden de Operaciones (Matemáticas):</span> El enunciado aclara "descuento sobre el precio de venta, antes de IVA". Esto nos obliga a llevar un orden estricto: primero calcular cuánto dinero es el descuento, restárselo al precio original para sacar el <em>subtotal</em>, luego multiplicar ese subtotal por <em>0.16</em> (para sacar el IVA), y finalmente sumarlos para obtener el gran total.
+            </p>
+
+            <br>
+            <h4 style="color: yellow;">Compilarlo:</h4>
+            <p>Pasar nuestro programa de papel a código en la terminal de Gambas nos permite ver cómo reacciona ante diferentes datos ingresados. 
+            <br>Estos son los ajustes o reglas estructurales necesarias para que el script corra sin errores:<br>
+            
+            <br><span style="color: yellow;">1.- Método de Entrada Estático:</span> Si escribes el código dentro de un archivo de clase predeterminado (como <em>FMain.class</em>), Gambas arrojará el error de compilación <em>"¡Debe definir una clase o formulario de inicio!"</em>. Para correrlo directamente en consola debes declarar la cabecera como <span style="color: yellow;">Static Public Sub Main()</span> (o usar un archivo <code>.module</code> con <code>Public Sub Main()</code>).
+            
+            <br><br><span style="color: yellow;">2.- Inicialización de seguridad (Byte = 0):</span> Al inicio se declara <em>Dim Porcentaje As Byte = 0</em>. Esto previene un error lógico: si el usuario ingresa un mes que no tiene promoción, el programa ignorará los <em>If</em>. Al iniciarla por defecto en 0, garantizamos que el cálculo matemático del descuento arroje cero pesos en lugar de dejar la variable sin inicializar.
+            </p>
+            <br>
+
+            <pre class="pre-grande"><code>
+' Módulo: Ejercicio2_Descuentos.module
+
+Static Public Sub Main()
+
+  ' Definir Variables Flotantes
+  Dim Precio_Venta As Float
+  Dim Subtotal As Float
+  Dim IVA As Float
+  Dim total_Pagar As Float
+  Dim monto_desc As Float
+  
+  ' Definir Variables Byte
+  Dim departamento As Byte
+  Dim mes As Byte
+  Dim Porcentaje As Byte
+  
+  ' Inicialización
+  Porcentaje = 0
+
+  ' Imprimir e Ingresar Datos
+  Print "Ingresa Precio de Venta:"
+  Input Precio_Venta
+  
+  Print "Selecciona departamento del 1 al 5:"
+  Input departamento
+  
+  Print "Ingresa el Mes:"
+  Input mes
+
+  ' Validaciones lógicas por departamento y mes (Cascada de Rombos)
+  If departamento = 1 Then
+    If mes &gt;= 6 And mes &lt;= 8 Then
+      Porcentaje = 10
+    Endif
+    
+  Else If departamento = 2 Then
+    If mes = 2 Or mes = 12 Then
+      Porcentaje = 20
+    Endif
+    
+  Else If departamento = 3 Then
+    If mes = 3 Or mes = 4 Or mes = 6 Or mes = 7 Or mes = 12 Then
+      Porcentaje = 15
+    Endif
+    
+  Else If departamento = 4 Then
+    ' Aunque en el enunciado diga "6 y 7", lógicamente un mes no puede ser 6 y 7 al mismo tiempo; se usa OR
+    If mes = 6 Or mes = 7 Then 
+      Porcentaje = 50
+    Endif
+    
+  Else If departamento = 5 Then
+    If mes = 1 Or mes = 4 Or mes = 12 Then
+      Porcentaje = 30
+    Endif
+    
+  Else
+    Print "¡Error departamento No Valido!"
+  Endif
+
+  ' Cálculos matemáticos en el orden exacto del diagrama
+  monto_desc = (Precio_Venta * Porcentaje) / 100
+  Subtotal = Precio_Venta - monto_desc
+  IVA = Subtotal * 0.16
+  total_Pagar = Subtotal + IVA
+
+  ' Salida final de datos a la consola
+  Print "---------------------------------"
+  Print "Precio base: $" &amp; Precio_Venta
+  Print "Descuento Aplicado: $" &amp; monto_desc
+  Print "Subtotal: $" &amp; Subtotal
+  Print "IVA (16%): $" &amp; IVA
+  Print "Total a Pagar: $" &amp; total_Pagar
+  Print "---------------------------------"
+
+End
+            </code></pre>
+
+            <br><br>
+
+            <h4 style="color: yellow;">Consola:</h4>
+            <p>Estos son ejercicios tipo examen; no tenemos más de 2 horas a lo mucho para contestar los ejercicios, así que no seas excesivamente perfeccionista ya que el tiempo es limitado.</p>
+            <center><img class="marco-morado" src="./Capitulo026/Ejercicio2Consola.png" alt=""></center>
+        </section>
+
+        <br><br><br>
+        <center><img class="Marcador" src="./Capitulo026/Ejemplo3Marcador.png" alt=""></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejercicio 3. <em>Patrones y ciclos anidados:</em></h4>
+            <p>Este ejercicio sube un poco el nivel lógico porque nos obliga a usar <strong>ciclos anidados</strong> (un ciclo adentro de otro). 
+            El problema nos pide solicitar un número <span style="color: yellow;">n</span> y, utilizando ciclos <span style="color: yellow;">FOR-NEXT</span>, imprimir un patrón gráfico específico.</p>
+            <center><img class="marco-morado" src="./Capitulo026/Ejercicio3.png" alt=""></center>
+            <br>
+            <p>
+                <span style="color: yellow;">Paso 1. <em>Analizar el enunciado:</em></span>
+                <br>El enunciado es corto pero requiere observar el comportamiento del ejemplo donde <em style="color: yellow;">n=6</em>.
+                En cada renglón nuevo, el número incrementa pero la cantidad de puntos disminuye. Para lograr esto, forzosamente necesitamos dos <span style="color: yellow;">ciclos FOR</span>. 
+                El primero (el ciclo exterior) va a controlar las <em>filas</em> y los números del 1 al <em>n</em>. El segundo (el ciclo interior) se va a encargar de imprimir los <em>puntos</em> en la misma línea. Matemáticamente, 
+                la cantidad de puntos a imprimir en la fila actual se puede deducir como <em>(n - fila + 1)</em>.
+            </p>
+            <center><img class="AnalisisDelEnunciadoPaso1Ejemplo1" src="./Capitulo026/AnslisisEnunciadoEjer3.png" alt=""></center>
+            <p>En el enunciado nos dice que tenemos que usar un <span style="color: yellow;">Bucle FOR</span>, además de pedir un número entero al usuario para las filas; organicemos esto rápidamente.</p>
+            <br>
+            <h4 style="color: yellow;">¿Por qué vamos a usar un ciclo For?</h4> 
+            <p>Es la estructura ideal cuando sí sabemos de antemano el número exacto de iteraciones.
+            <br>Las iteraciones van a depender del número <code>n</code>.</p>
+
+            <br>
+            <p><span style="color: yellow;">Paso 2. Representación en diagrama de flujo:</span>
+            <br>En un diagrama de flujo, un ciclo anidado se ve como un retorno de flecha pequeño que gira dentro de un retorno más grande. El rombo interior evalúa si ya se imprimieron todos los puntos de esa línea específica; cuando termina su tarea, pasa al bloque de imprimir el número final y regresa al rombo principal para iniciar la siguiente fila.</p>
+            <center><img src="./Capitulo026/DiagramaEjer3.png" alt=""></center>
+            <p>Este diagrama de flujo comparado con los otros es muy simple, pero al trabajar con bucles se vuelve más abstracto imaginarlo. La clave está en no dejarte intimidar por el ciclo FOR.</p>
+
+            <br>
+            <p><span style="color: yellow;">Paso 3. Lógica estructurada en código:</span>
+            <br>Aquí el gran truco, más allá de la matemática, es recordar cómo ordenarle al lenguaje que imprima cosas en la misma línea sin que la terminal dé un "Enter" automático por cada punto que dibuja.</p>
+            <center><img src="./Capitulo026/CodigoEjer3.png" alt=""></center>
+            <br>
+
+            <h4 style="color: yellow;">Detalles clave:</h4>
+            <p>¿Qué cosas pueden llegar a ser confusas de este script?<br>
+            
+            <br><span style="color: yellow;">1.- Ciclos Anidados:</span> Es literalmente colocar un ciclo <em>For</em> dentro de la estructura de otro. El ciclo exterior administra el salto de renglón (del 1 hasta <em>n</em>), y el ciclo interior administra cuántos caracteres repetitivos se imprimen de izquierda a derecha.
+            
+            <br><br><span style="color: yellow;">2.- Imprimir sin salto de línea (El punto y coma <em>;</em>):</span> En Gambas, la instrucción <em>Print "."</em> automáticamente hace un salto de línea tras ejecutarse. Para evitarlo y que los puntos se impriman pegados consecutivamente, le agregamos un punto y coma al final de la instrucción: <span style="color: yellow;">Print ".";</span>
+            
+            <br><br><span style="color: yellow;">3.- La matemática del ciclo interior:</span> Para que los puntos vayan disminuyendo correctamente, el ciclo encargado de los puntos debe ir desde 1 hasta <span style="color: yellow;">(n - i + 1)</span>. Así, siguiendo el ejemplo del examen, si <em>n=6</em> y vamos arrancando en la fila <em>i=1</em>, el límite será 6, imprimiendo 6 puntos. Al bajar a la fila 2, el límite será 5, y así sucesivamente.
+            
+            <br><br><span style="color: yellow;">4.- Salto de línea manual:</span> Una vez que el ciclo interior (el de los puntos) termina su tarea, usamos <em>Print i</em>. Esto imprime el número de la fila correspondiente al final de los puntos y, como no tiene punto y coma, genera el salto de línea automático, dejando la consola lista para el siguiente renglón del patrón.
+            </p>
+
+            <br>
+            <h4 style="color: yellow;">Compilarlo:</h4>
+            <p>El código es mucho más corto que el del ejercicio anterior, pero la lógica relacional de los límites del ciclo interior es donde suele haber errores en los exámenes.<br>
+            
+            <br><span style="color: yellow;">1.- Variables iteradoras:</span> Usaremos las clásicas variables <span style="color: yellow;">i</span> (para iterar las filas) y <span style="color: yellow;">j</span> (para iterar los puntos). 
+            
+            <br><br><span style="color: yellow;">2.- Optimización de variables:</span> Al igual que en ejercicios anteriores, <span style="color: yellow;">n</span>, <span style="color: yellow;">i</span>, y <span style="color: yellow;">j</span> se declaran como <em>Byte</em>, ya que sabemos que nadie evaluará un patrón gráfico de más de 255 líneas en la consola.
+            </p>
+            <br>
+
+            <pre class="pre-grande"><code>
+' Gambas module file: Main.module
+
+Public Sub Main()
+
+  ' 1. Declaración de variables optimizadas
+  Dim n As Byte
+  Dim i As Byte
+  Dim j As Byte
+
+  ' 2. Leer n
+  Print "Ingrese el valor de n: ";
+  Input n
+
+  ' 3. Ciclo externo: Para i = 1 hasta n
+  For i = 1 To n
+
+    ' 4. Ciclo interno: Para j = 1 hasta n - i + 1
+    For j = 1 To (n - i + 1)
+      ' Imprimir "." sin salto de línea (el punto y coma ';' al final evita el salto)
+      Print ".";
+    Next
+
+    ' 5. Imprimir i con salto de línea (al no llevar ';' salta a la siguiente fila)
+    Print i
+
+  ' Siguiente i
+  Next
+
+End
+            </code></pre>
+
+            <br><br>
+
+            <h4 style="color: yellow;">Consola:</h4>
+            <p>Estos son ejercicios tipo examen; no tenemos más de 2 horas a lo mucho para contestar los ejercicios, así que no seas excesivamente perfeccionista ya que el tiempo es limitado. Si al compilar tu lógica logras imprimir la escalera decreciente de puntos culminando en el número de la iteración, tendrás los puntos asegurados.</p>
+            <br><br>
+            <center><img class="marco-morado" src="./Capitulo026/Consola3.png" alt=""></center>
+        </section>
+
+        <!-- ================= EJERCICIOS PROPUESTOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicio. Tarifas de estacionamiento y días festivos:</h4>
+            <p>Realizar tanto el diagrama de flujo como un programa que calcule el cobro total de un estacionamiento.
+            <br>El cobro varía según su vehículo <em style="color: yellow;">(1: Motocicleta a $15/h, 2: Automóvil a $25/h, 3: Camioneta a $35/h)</em>,
+            la cantidad entera de horas de estancia y si el día es festivo <em style="color: yellow;">(1 para Sí, 0 para No)</em>. 
+            Si la estancia es estrictamente mayor a 5 horas, se aplica un 10% de descuento al subtotal; si es día festivo, se aplica un recargo adicional del 15% sobre el total. 
+            <br>Se debe utilizar obligatoriamente la estructura <span style="color: yellow;">SELECT CASE</span> para la selección del vehículo, además de usar variables optimizadas.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Ejercicio. Inspección de lote y control de mermas:</h4>
+            <p>Realizar tanto el diagrama de flujo como el programa en GAMBAS utilizando un ciclo <span style="color: yellow;">FOR-NEXT</span> para procesar la inspección de un lote cerrado de exactamente 30 piezas metálicas.
+            <br>Por cada pieza, el operario debe ingresar su peso en gramos <em style="color: yellow;">(Float)</em> y el código de acabado superficial <em style="color: yellow;">(1: Conforme, 2: Defectuoso)</em>. 
+            Una pieza se considera apta únicamente si su peso se encuentra en el rango de tolerancia de <em style="color: yellow;">98.5 g a 101.5 g</em> y su acabado es 1. En caso contrario, se acumulará como pieza de desecho. 
+            <br>Al finalizar las 30 iteraciones, el programa debe mostrar en consola: el total de piezas aprobadas, el total de desechos y el porcentaje de merma respecto al lote. Se exige optimización de memoria utilizando <span style="color: yellow;">Byte</span> para contadores y la variable de control del ciclo.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Ejercicio. Pirámide numérica decreciente (Ciclos anidados):</h4>
+            <p>Realizar tanto el diagrama de flujo como la codificación en GAMBAS utilizando estrictamente <span style="color: yellow;">ciclos FOR-NEXT anidados</span>, en el que se solicite al usuario un número entero <em style="color: yellow;">n</em> (entre 2 y 9).
+            <br>El programa debe generar un patrón numérico decreciente donde la primera fila imprima los números consecutivos del 1 al <em style="color: yellow;">n</em> separados por un espacio, la segunda fila del 1 al <em style="color: yellow;">(n - 1)</em>, y así sucesivamente hasta que la última fila contenga únicamente el número 1.
+            <br><br><strong>Ejemplo si n = 5:</strong>
+            <br>1 2 3 4 5
+            <br>1 2 3 4
+            <br>1 2 3
+            <br>1 2
+            <br>1
+            <br><br>El ciclo exterior debe controlar el decremento de los límites de cada fila y el ciclo interior debe imprimir la secuencia horizontal en el mismo renglón mediante la instrucción <span style="color: yellow;">Print j &amp; " ";</span> (con punto y coma final para evitar el salto de línea). Optimizar todas las variables iteradoras con tipo <span style="color: yellow;">Byte</span>.</p>
+        </section>
+
+        <br><br>
+        <p><span style="color: yellow;">¿Ya te rendiste?</span> No olvides que las respuestas están en el solucionario.
+        <br>Dale otra oportunidad al problema, pero si no... <span style="color: yellow;"><a href="./Solucionario/ejercicio2_3ProbabilidadyEstadistica.html"><em>(Haga clic para ver el ejercicio resuelto).</em></a></span></p>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="Marcador" src="./Capitulo026/ConclusionMarcador.png" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Conclusión: Sobrevivir a la programación en papel</h4>
+            <p>Resolver un examen de programación a mano no evalúa si te sabes de memoria la sintaxis de un IDE moderno con autocompletado; evalúa si tu cabeza es capaz de ejecutar el código línea por línea como un procesador antes de tocar una tecla.
+            <br><br>
+            A lo largo de estos tres ejercicios clásicos de medio término, los patrones clave que definen si pasas o repruebas se reducen a tres disciplinas: analizar el enunciado antes de escribir código, dibujar el diagrama de flujo con sus condiciones y ciclos bien delimitados, y optimizar los tipos de datos desde la declaración.
+            <br>Trabaja los ejercicios propuestos a lápiz y papel con cronómetro en mano antes de pasarlos a Gambas. Si el compilador mental funciona, la terminal solo confirmará lo que ya resolviste en tu libreta.</p>
+        </section>
+
+        <br><br>
+
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo027ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

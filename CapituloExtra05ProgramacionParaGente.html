@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Entendiendo la sintaxis de GAMBAS.</title>
+    
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+    
+    <style>
+        .decora {
+            width: 250px;
+            height: auto;
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b;
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap005 / Diciembre-08-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+        
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Antes de escribir algoritmos complejos, necesitas entender las reglas gramaticales que el compilador de Gambas 3 exige para traducir tus ideas a instrucciones ejecutables. En este módulo desarmaremos la estructura básica de un archivo en Gambas y aprenderemos a evitar los errores de sintaxis más comunes.</p>
+            <p>
+                <span class="keyword">1.- </span> ¿Qué es la sintaxis en Gambas 3?
+                <br><span class="keyword">2.- </span> Anatomía de un módulo (<code>Public Sub Main()</code>)
+                <br><span class="keyword">3.- </span> Reglas fundamentales: comentarios, indentación y fin de línea
+                <br><span class="keyword">4.- </span> Identificadores, palabras reservadas y salida en consola
+                <br><span class="keyword">5.- </span> Ejemplos prácticos: código limpio vs. errores clásicos
+                <br><span class="keyword">6.- </span> Ejercicios propuestos
+                <br><span class="keyword">7.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. ¿Qué es la sintaxis en Gambas 3?</h4>
+            <p>La <span class="keyword">sintaxis</span> es el conjunto de reglas estrictas que definen cómo deben escribirse las instrucciones para que el compilador las entienda. Si en un idioma humano cometes una falta de ortografía, otra persona todavía te entiende; en programación, olvidar una comilla o cerrar mal un bloque detiene el programa por completo.</p>
+            <p>Gambas 3 deriva de la familia <span class="keyword">BASIC</span>, por lo que su sintaxis está diseñada para ser legible y directa: a diferencia de lenguajes como C o C++, aquí <span class="keyword">no se usan llaves <code>{}</code></span> para delimitar bloques ni <span class="keyword">punto y coma <code>;</code></span> al final de cada instrucción. En su lugar, cada línea es una orden y cada bloque se cierra con una palabra clave específica como <code>End</code>, <code>Endif</code>, <code>Next</code> o <code>Wend</code>.</p>
+        </section>
+
+        <!-- ================= MARCADOR TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>2. Anatomía de un módulo en Gambas 3</h4>
+            <p>Cuando creas un proyecto de consola en Gambas 3, el código vive dentro de un archivo con extensión <code>.module</code> (por ejemplo, <code>MMain.module</code>). Todo programa necesita un punto de entrada obligatorio llamado <span class="keyword">Public Sub Main()</span>, que es la primera rutina que el sistema operativo ejecuta al arrancar.</p>
+
+            <pre><code>' Gambas module file
+
+Public Sub Main()
+    ' 1. Zona de declaración de variables (siempre al inicio)
+    Dim nombre As String
+
+    ' 2. Zona de instrucciones ejecutables
+    Print "Hola desde Gambas 3"
+
+End</code></pre>
+
+            <p>
+                <span class="keyword">' Gambas module file:</span> Encabezado que genera automáticamente el IDE para identificar el tipo de archivo.<br>
+                <span class="keyword">Public Sub Main():</span> Marca el inicio del procedimiento principal. Debe ser <code>Public</code> para que el entorno pueda ejecutarlo.<br>
+                <span class="keyword">Dim ... As ...:</span> Reserva espacio en memoria para las variables locales. En Gambas 3, las declaraciones con <code>Dim</code> deben ir al principio del bloque, antes de cualquier instrucción operativa.<br>
+                <span class="keyword">End:</span> Marca el final exacto de la subrutina.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Reglas fundamentales de escritura</h4>
+            <p>
+                <span class="keyword">Comentarios con apóstrofo ('):</span> Todo lo que escribas después de una comilla simple <code>'</code> es ignorado por el compilador. Sirve para documentar qué hace tu código. A diferencia de PSeInt o C, Gambas <strong>no usa <code>//</code></strong> para comentar.<br><br>
+                <span class="keyword">Una instrucción por línea:</span> Al presionar <strong>Enter</strong>, Gambas asume que la instrucción terminó. No pongas <code>;</code> al final de las líneas para cerrarlas (en Gambas el punto y coma tiene un uso distinto dentro de <code>Print</code>).<br><br>
+                <span class="keyword">Mayúsculas y minúsculas (Case-Insensitive):</span> Gambas no distingue entre <code>Print</code>, <code>PRINT</code> o <code>print</code>, ni entre <code>edad</code> y <code>Edad</code>. El propio IDE suele formatear las palabras reservadas automáticamente, pero mantener un estilo uniforme evita confusiones.<br><br>
+                <span class="keyword">Indentación (Sangría):</span> Aunque el compilador no exige sangría para funcionar, tabular el código que está dentro de <code>Sub</code>, <code>If</code> o <code>For</code> hace que la estructura sea legible al instante y facilita encontrar bloques sin cerrar.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Identificadores, palabras reservadas y salida en consola</h4>
+            <p>Los nombres que eliges para tus variables, constantes o funciones se llaman <span class="keyword">identificadores</span>. Para que el compilador los acepte, deben cumplir tres reglas:</p>
+            <p>
+                <span class="keyword">1.-</span> Deben empezar con una letra o un guion bajo (<code>_</code>), nunca con un número.<br>
+                <span class="keyword">2.-</span> No pueden contener espacios ni caracteres especiales (como <code>$</code>, <code>-</code>, <code>@</code> o acentos).<br>
+                <span class="keyword">3.-</span> No pueden llamarse igual que una <span class="keyword">palabra reservada</span> del lenguaje (<code>Dim</code>, <code>If</code>, <code>Then</code>, <code>For</code>, <code>Print</code>, <code>End</code>, <code>Integer</code>, etc.).
+            </p>
+
+            <br>
+            <p>Además, en Gambas 3 los símbolos que usas dentro de <code>Print</code> cambian el formato de la salida en consola:</p>
+
+            <table>
+                <tr><th>Símbolo / Elemento</th><th>Función en Gambas 3</th><th>Equivalente en PSeInt</th></tr>
+                <tr><td><span class="keyword">'</span></td><td>Inicia un comentario de una línea.</td><td><code>//</code></td></tr>
+                <tr><td><span class="keyword">=</span></td><td>Asigna un valor a una variable.</td><td><code>&lt;-</code></td></tr>
+                <tr><td><span class="keyword">Print</span></td><td>Muestra texto o variables en consola con salto de línea al final.</td><td><code>Escribir</code></td></tr>
+                <tr><td><span class="keyword">Input</span></td><td>Lee un dato introducido por teclado.</td><td><code>Leer</code></td></tr>
+                <tr><td><span class="keyword">&amp;</span></td><td>Concatena (une) texto y variables en una sola cadena.</td><td><code>,</code> o concatenación</td></tr>
+                <tr><td><span class="keyword">;</span> (al final de Print)</td><td>Evita el salto de línea al imprimir (ideal antes de un <code>Input</code>).</td><td><code>Sin Saltar</code></td></tr>
+                <tr><td><span class="keyword">,</span> (en Print)</td><td>Inserta una tabulación entre dos valores impresos.</td><td>Espacio tabulado</td></tr>
+            </table>
+        </section>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: Sintaxis limpia y uso de operadores en Print</h4>
+            <p>En este script se aplica la estructura correcta de un módulo: variables declaradas al inicio, comentarios con <code>'</code>, sangría consistente y las distintas formas de formatear la salida con <code>&amp;</code>, <code>;</code> y <code>,</code>:</p>
+
+            <pre><code>' Gambas module file
+
+Public Sub Main()
+    ' Declaraciones siempre al inicio de la subrutina
+    Dim usuario As String
+    Dim voltaje As Float = 5.0
+
+    ' El punto y coma al final evita el salto de linea
+    Print "Escribe tu nombre: ";
+    Input usuario
+
+    ' Concatenacion con &amp;
+    Print "Bienvenido al taller, " &amp; usuario &amp; "."
+
+    ' Separacion por tabulacion usando coma
+    Print "Fuente:", voltaje, "Volts"
+End</code></pre>
+
+            <br><br>
+
+            <h4>Ejemplo 2: Cazando errores clásicos de sintaxis</h4>
+            <p>Observa este código que <span class="keyword">NO compila</span> porque viola varias reglas de Gambas 3:</p>
+
+            <pre><code>' CODIGO INCORRECTO (Contiene 4 errores de sintaxis)
+Public Sub Main()
+    // Esto es un comentario estilo C (Error 1: usar ' en lugar de //)
+    Print "Iniciando lectura..."
+    Dim 1sensor As Integer = 10 ' Error 2: Dim despues de Print | Error 3: empieza con numero
+    Print "Valor: " &amp; 1sensor;  ' Error 4: falta cerrar la subrutina con End</code></pre>
+
+            <p>Ahora observa la versión <span class="keyword">corregida y funcional</span>:</p>
+
+            <pre><code>' CODIGO CORRECTO
+Public Sub Main()
+    ' Comentario valido en Gambas 3
+    Dim sensor1 As Integer = 10
+
+    Print "Iniciando lectura..."
+    Print "Valor: " &amp; sensor1
+End</code></pre>
+        </section>
+
+        <!-- ================= MARCADOR EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Depuración de sintaxis</h4>
+            <p>Encuentra y corrige todos los errores de sintaxis en el siguiente módulo para que compile correctamente en Gambas 3:</p>
+
+            <pre><code>Public Sub Main()
+    // Programa de prueba
+    Print "Calculando area..."
+    Dim base rectangulo As Float = 4.5
+    Dim altura As Float = 2.0
+    Dim Print As Float
+    Print = base rectangulo * altura
+    Escribir "El area es: " &amp; Print
+End Sub</code></pre>
+
+            <br><br>
+
+            <h4><span style="color: orangered;">[2]</span> Clasificador de identificadores</h4>
+            <p>Indica cuáles de los siguientes nombres son <span class="keyword">válidos</span> y cuáles son <span class="keyword">inválidos</span> para declarar una variable en Gambas 3, explicando el porqué en cada caso:</p>
+            <p>
+                <span class="keyword">a)</span> <code>velocidad_motor</code><br>
+                <span class="keyword">b)</span> <code>2daLectura</code><br>
+                <span class="keyword">c)</span> <code>Endif</code><br>
+                <span class="keyword">d)</span> <code>temp Maxima</code><br>
+                <span class="keyword">e)</span> <code>_contadorTotal</code>
+            </p>
+
+            <br><br>
+
+            <h4><span style="color: orangered;">[3]</span> Ficha técnica formateada en consola</h4>
+            <p>Crea un módulo en Gambas 3 desde cero respetando todas las reglas de sintaxis (comentarios con <code>'</code>, declaraciones al inicio e indentación limpia). El programa debe pedirle al usuario el nombre de un componente electrónico (<code>String</code>), su voltaje de operación (<code>Float</code>) y la cantidad en inventario (<code>Integer</code>) usando <code>;</code> para que el cursor quede en la misma línea de cada pregunta, y al final imprimir un resumen ordenado usando <code>&amp;</code> y <code>,</code>.</p>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>Entender la sintaxis de Gambas 3 elimina la fricción entre tu lógica y el compilador. Recordar que los comentarios usan <code>'</code>, que las variables locales con <code>Dim</code> se declaran al inicio del bloque, que no se requieren punto y coma de cierre y que cada estructura termina con su propia palabra clave (<code>End</code>, <code>Endif</code>, <code>Next</code>) te permitirá leer mensajes de error con rapidez y concentrarte en lo que realmente importa: diseñar algoritmos sólidos.</p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo006ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+        
+    </main>
+</body>
+</html>

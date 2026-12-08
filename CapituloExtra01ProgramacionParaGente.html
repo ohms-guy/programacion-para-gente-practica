@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Recopilación de algoritmos en PSeInt.</title>
+
+
+<link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+        <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+
+
+
+
+
+</head>
+
+<style>
+
+.mapa{
+
+        width: 950px;  
+        height: auto; 
+
+}
+
+
+.decora{
+
+        width: 250px;  
+        height: auto; 
+        float: right;
+        padding: 15px;
+
+}
+
+
+
+</style>
+
+
+<body>
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img src="../GrimorioPrograParaGentePractica/CapituloExtra01/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap005 / Septiembre-05-26</h5>
+        </center>
+
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Temario"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>
+                <span style="color: yellow;">1.- </span> Introducción a la lectura y análisis de algoritmos
+                <br><span style="color: yellow;">2.- </span> Ejemplos de entrada, salida y condicionales
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Lectura e impresión de datos (Leer / Escribir)
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Condicionales simples, dobles y anidados (Si - SiNo)
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Operadores aritméticos y módulo (Promedios y Par/Impar)
+                <br><span style="color: yellow;">3.- </span> Ejercicios: De pseudocódigo a diagramas de flujo
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Selección múltiple (Segun)
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Estructuras repetitivas: Mientras, Para y Repetir-Hasta Que
+                <br><span style="color: yellow;">4.- </span> Conclusión
+            </p>
+        </section>
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt=""></center>
+        <br><br>
+        <section>
+
+
+                    <h4 style="color: yellow;">Introduccion</h4>
+                    <p>Para este punto ya conocemos los "comandos" o mejor dicho instrucciones basicas, tambien sabemos escribir pseudo-codigo y representar el flujo en diagramas. Con este conocimiento estas mas que listo para poder leer algoritmos. </p>
+                    <p>Una forma muy divertida de aprender es desarmar cosas y ver como funcionan, este metodo es muy pedagogico en la programacion, es por eso que en este archivo recopilo muchos algoritmos ya hechos para que analizes como funcionan.</p>
+                    <p>Son muy simples pero poco a poco se van complicando, pero no deberian de resultarte dificiles ya que son todos los conceptos que hemos visto en este primer modulo, no hay nada nuevo. </p>
+                    <br>
+                    <p>Si necesitas mas ejercicios no olvides que en internet existen una infinidad de ejercicios sobre diagarmas de flujo y pseudo-codigo, aunque por lo mientras en este capitulo aqui estan un par de ejemplos y de ejercicios.</p>
+
+        </section>  
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt=""></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;"><strong>1.-</strong> <em>Leer el nombre del usuario.</em> </h4>
+            <pre><code>
+                Proceso SoyProcesoPrincipal 
+                    Escribir ¿Cual es tu nombre?
+                    Leer nombre
+                    Escribir nombre
+                FinProceso 
+            </code></pre>
+        <p>Aqui queremos que el usuario introduzca informacion, se almacene en una variable, y despues impirma esta variable en pantalla. Despues de impirmir la pregunta en pantalla <em style="color: yellow;">"¿Cual es tu nombre?"</em>, 
+        escribimos el comando <em style="color: yellow;">leer nombre</em>, mas adelante utilizaremos el comando input debes de leer.</p>
+        <br>
+        <center><img class="mapa" src="./CapituloExtra01/mapa.png" alt=""></center>
+        <br>
+        <p>Aqui solo guardamos la informacion y luego imprimimos.</p>
+
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><strong>2.-</strong> <em>¿mayor o menor?</em> </h4>
+            <p>Pongo un espacio entre el signo <span style="color: yellow;">(<)</span> y el signo <span style="color: yellow;">(-)</span> para que HTML no de problemas.
+            <br>Pero para poderlo compilar en PSeInt lo debes de borrar.</p>
+            <p>Primera forma de escribirlo:</p>
+            <pre><code>
+                Proceso SoyProcesoPrincipal 
+                    edad  < - 14
+                    Si edad >= 18 Entonces
+                        Escribir "Mayor de edad"
+                    FinSi
+                FinProceso
+            </code></pre>
+            <p>Segunda forma de escribirlo:</p>
+            <pre><code>
+                Proceso SoyProcesoPrincipal 
+                    edad  < - 27
+                    Si edad >= 18 Entonces
+                        Escribir "Mayor de edad"
+                    SiNo
+                        Escribir "Menor de edad"
+                    Fin Si
+                FinProceso
+            </code></pre>
+            <p>Tercera forma de escribirlo..
+            <br>Este ejemplo se realiza "trucado" ya que no se tiene esta opción en PSeInt, pero sí en Gambas.
+            </p>
+            <pre><code>
+                Proceso SoyProcesoPrincipal 
+                    edad  < - 18
+                    Si edad < - 18 Entonces
+                        Escribir "Menor de edad"
+                    SiNo
+                        Si edad == 18 Entonces
+                            Escribir "Muestra tu identificación"
+                        SiNo
+                            Escribir "Mayor de edad"
+                        Fin Si
+                    Fin Si
+                FinProceso
+            </code></pre>
+
+        </section>
+
+                <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><strong>3.-</strong> <em>Promedios</em> </h4>
+            <p>Pedir datos numéricos, procesarlos con operadores aritméticos y mostrar el resultado.</p>
+            <pre><code>
+                Proceso SoyProcesoPrincipal
+                    Escribir "Introduce la primera calificacion:"
+                    Leer calif1
+                    Escribir "Introduce la segunda calificacion:"
+                    Leer calif2
+                    Escribir "Introduce la tercera calificacion:"
+                    Leer calif3
+                    
+                    promedio & lt;- (calif1 + calif2 + calif3) / 3
+                    
+                    Escribir "Tu promedio final es: ", promedio
+                    
+                    Si promedio & gt;= 6 Entonces
+                        Escribir "Materia aprobada"
+                    SiNo
+                        Escribir "Materia reprobada"
+                    FinSi
+                FinProceso
+            </pre>
+
+
+
+        </section>
+
+
+                <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><strong>4.-</strong> <em>Numero Par o Impar</em> </h4>
+            <p><p>Uso del operador módulo (%) para conocer el residuo de una división entera.</p></p>
+            <pre><code>
+                Proceso SoyProcesoPrincipal
+                    Escribir "Ingresa un numero entero:"
+                    Leer num
+                    
+                    Si num % 2 == 0 Entonces
+                        Escribir "El numero ", num, " es PAR"
+                    SiNo
+                        Escribir "El numero ", num, " es IMPAR"
+                    FinSi
+                FinProceso
+            </code></pre>
+
+
+        </section>
+
+
+                <br><br><br>
+                <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt=""></center>
+                <br><br>
+
+                <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicios, graficar diagramas de flujo de programas..</h4>
+
+                <p>En el capitulo anterior nos divertimos escribiendo scripts sencillos en PSeInt.
+                <br>Ahora nosotros nos imaginaremos el diagrama de flujo solo vieno el codigo.. </p>
+
+        <section>
+
+            <br><br>
+
+        </section>
+
+
+        <section>
+            <h4 style="color: yellow;"><strong>5.-</strong> <em>Menú de opciones con Segun</em> </h4>
+            <p>Estructura de selección múltiple ideal para menús sin encadenar tantos Si-SiNo.</p>
+            <pre><code>
+                Proceso SoyProcesoPrincipal
+                    Escribir "--- CALCULADORA DE AREAS ---"
+                    Escribir "1. Cuadrado"
+                    Escribir "2. Triangulo"
+                    Escribir "3. Salir"
+                    Escribir "Elige una opcion (1-3):"
+                    Leer opcion
+                    
+                    Segun opcion Hacer
+                        1:
+                            Escribir "Ingresa el lado:"
+                            Leer lado
+                            area &lt;- lado * lado
+                            Escribir "El area es: ", area
+                        2:
+                            Escribir "Ingresa base:"
+                            Leer base
+                            Escribir "Ingresa altura:"
+                            Leer altura
+                            area &lt;- (base * altura) / 2
+                            Escribir "El area es: ", area
+                        3:
+                            Escribir "Saliendo del programa..."
+                        De Otro Modo:
+                            Escribir "Opcion no valida"
+                    FinSegun
+                FinProceso
+            </code></pre>
+
+        </section>
+
+
+                <br><br><br>
+
+<section>
+            <h4 style="color: yellow;"><strong>6.-</strong> <em>Contador con ciclo Mientras (While)</em> </h4>
+            <p>Repetición condicional. El bloque se ejecuta mientras la condición sea verdadera.</p>
+            <pre><code>
+                Proceso SoyProcesoPrincipal
+                    contador &lt;- 1
+                    
+                    Mientras contador &lt;= 5 Hacer
+                        Escribir "Vuelta numero: ", contador
+                        contador &lt;- contador + 1
+                    FinMientras
+                    
+                    Escribir "Ciclo terminado con exito"
+                FinProceso
+            </code></pre>
+        </section>
+                <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><strong>7.-</strong> <em>Tabla de multiplicar con ciclo Para (For)</em> </h4>
+            <p>Ciclo con contador automático (inicio, fin y paso) para iteraciones fijas.</p>
+            <pre><code>
+                Proceso SoyProcesoPrincipal
+                    Escribir "De que numero quieres la tabla de multiplicar?:"
+                    Leer tabla
+                    
+                    Para i &lt;- 1 Hasta 10 Con Paso 1 Hacer
+                        resultado &lt;- tabla * i
+                        Escribir tabla, " x ", i, " = ", resultado
+                    FinPara
+                FinProceso
+            </code></pre>
+        </section>
+                <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><strong>8.-</strong> <em>Validación de entrada con Repetir-Hasta Que (Do-While)</em> </h4>
+            <p>Se ejecuta al menos una vez y repite hasta que se cumpla la condición de salida.</p>
+            <pre><code>
+                Proceso SoyProcesoPrincipal
+                    Repetir
+                        Escribir "Ingresa un numero positivo mayor a 0:"
+                        Leer valorEntrada
+                        
+                        Si valorEntrada &lt;= 0 Entonces
+                            Escribir "Error: el numero debe ser positivo. Intenta de nuevo."
+                        FinSi
+                    Hasta Que valorEntrada &gt; 0
+                    
+                    Escribir "Numero aceptado: ", valorEntrada
+                FinProceso
+            </code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>Ya conoces lo básico: entradas, decisiones y ciclos. Sin importar el lenguaje al que saltes después, la lógica siempre es la misma. Hora de escribir tus propios programas..</p>
+        </section>
+
+        <div class="next-chapter">
+            <a href="./Capitulo007ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+            <a href="./CapituloExtra02ProgramacionParaGente.html">Capítulo EXTRA 2 →</a>
+
+        </div>
+
+    </main>
+</body>
+</html>

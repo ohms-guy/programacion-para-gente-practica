@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Capítulo 040: Cómo hacer una GUI simple para un programa de GAMBAS.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap040 / Noviembre-26-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Este capítulo abre el bloque gráfico del curso. Antes de llenar ventanas de botones y cajas de texto, vamos a entender la teoría detrás de las Interfaces Gráficas de Usuario (GUI), cómo cambian la arquitectura de un programa respecto a la consola y cómo montar nuestra primera ventana funcional en Gambas 3.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: De la terminal (CLI) a las ventanas (GUI)
+                <br><span class="keyword">2.- </span> Teoría fundamental de las GUI
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> ¿Qué es una GUI y el modelo WIMP?
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejecución secuencial vs Bucle de Eventos (Event Loop)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Toolkits gráficos en Linux (GTK, Qt) y el truco de gb.gui
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Arquitectura en Gambas 3: .form, .class, Objetos, Propiedades y Eventos
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Reglas prácticas para diseñar una interfaz limpia
+                <br><span class="keyword">3.- </span> Ejemplo práctico: Tu primera GUI simple en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Paso 1: Crear un proyecto de Aplicación Gráfica
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Paso 2: Configurar la ventana y colocar los controles mínimos
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Paso 3: Qué genera Gambas "bajo el capó" (FMain.form)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Paso 4: Darle vida con código (FMain.class)
+                <br><span class="keyword">4.- </span> Ejercicios propuestos
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: De la terminal (CLI) a las ventanas (GUI)</h4>
+            <p>Hasta este punto del curso hemos trabajado dentro de la <span class="keyword">CLI</span> (<em>Command Line Interface</em> o Interfaz de Línea de Comandos). En una aplicación de consola, toda la comunicación con el usuario ocurre mediante texto plano: el programa muestra líneas con <code>Print</code> y detiene su ejecución esperando entrada con <code>Input</code>.</p>
+            <p>La consola es rápida, ligera y muy práctica para servidores, scripts de automatización o practicar lógica pura. Sin embargo, para el uso cotidiano o para interfaces visuales resulta menos directa: exige conocer comandos, muestra una sola secuencia a la vez y no aprovecha el ratón. Para resolver eso nacieron las <span class="keyword">GUI</span> (<em>Graphical User Interfaces</em> o Interfaces Gráficas de Usuario).</p>
+            <p>En este capítulo veremos qué ocurre detrás de una ventana en Linux y cómo Gambas 3 permite diseñar una GUI simple sin tener que programar desde cero el dibujo de cada control.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. ¿Qué es una GUI y el modelo WIMP?</h4>
+            <p>Una <span class="keyword">GUI</span> es una capa visual construida sobre el sistema operativo que combina elementos gráficos interactivos con control por teclado y ratón. En lugar de escribir órdenes en una línea, el usuario interactúa con objetos visibles en pantalla.</p>
+            <p>Gran parte de las aplicaciones de escritorio —incluyendo las que crearemos en Gambas 3— siguen el modelo clásico <span class="keyword">WIMP</span>, acrónimo en inglés de cuatro componentes habituales:</p>
+            <p>
+                <span class="keyword">W - Windows (Ventanas):</span> Contenedores rectangulares independientes donde se aloja una aplicación o diálogo. En Gambas una ventana se llama <span class="keyword">Formulario (Form)</span>.
+                <br><br>
+                <span class="keyword">I - Icons (Iconos):</span> Símbolos gráficos compactos que representan archivos, herramientas o estados.
+                <br><br>
+                <span class="keyword">M - Menus (Menús):</span> Listas organizadas de opciones o acciones disponibles para el usuario.
+                <br><br>
+                <span class="keyword">P - Pointer (Puntero):</span> El cursor controlado por el ratón o touchpad para señalar, hacer clic y arrastrar controles en pantalla.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Ejecución secuencial vs Bucle de Eventos (Event Loop)</h4>
+            <p>Este es el cambio estructural más importante al pasar de consola a interfaz gráfica. En los programas de consola, el flujo era <span class="keyword">secuencial</span>: arrancaba en <code>Main()</code>, avanzaba instrucción por instrucción y terminaba al llegar a <code>End</code>.</p>
+            <p>En una GUI el programa <span class="keyword">permanece activo</span> tras mostrar la ventana. Al abrirse, entra en un ciclo controlado por el entorno gráfico llamado <span class="keyword">Bucle de Eventos (Event Loop)</span>:</p>
+            <p>
+                <span class="keyword">1.- Espera (Idle):</span> La ventana queda abierta a la espera de señales del teclado, el ratón o el gestor de ventanas.
+                <br><br>
+                <span class="keyword">2.- Detección de evento:</span> El usuario hace clic en un botón, mueve el cursor, cambia el tamaño de la ventana o pulsa una tecla.
+                <br><br>
+                <span class="keyword">3.- Despacho (Callback):</span> El motor gráfico ejecuta el procedimiento asociado a ese evento (por ejemplo, <code>btnSaludar_Click()</code>).
+                <br><br>
+                <span class="keyword">4.- Retorno a la espera:</span> Al terminar el procedimiento, se refresca la interfaz y el ciclo vuelve a esperar el siguiente evento hasta cerrar la ventana.
+            </p>
+            <p><em>Buena práctica en GUI:</em> Evita bucles infinitos o pausas largas sin ceder control dentro de un manejador de evento, porque bloquean el Bucle de Eventos y dejan la interfaz sin responder.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Toolkits gráficos en Linux (GTK, Qt) y el truco de gb.gui</h4>
+            <p>Un programa no dibuja ventanas píxel por píxel directamente sobre el hardware de video; en su lugar, se apoya en una biblioteca gráfica llamada <span class="keyword">Toolkit</span>.</p>
+            <p>En GNU/Linux destacan dos familias principales de toolkits:</p>
+            <p>
+                <span class="keyword">GTK (GIMP Toolkit):</span> Utilizado por entornos como XFCE, GNOME, Cinnamon y MATE.
+                <br><br>
+                <span class="keyword">Qt:</span> Utilizado por entornos como KDE Plasma y LXQt.
+            </p>
+            <p>Gambas 3 ofrece el componente <span class="keyword">gb.gui</span> para abstraer esa elección. Al usar <code>gb.gui</code>, la aplicación selecciona automáticamente el toolkit disponible o configurado para el entorno de escritorio en el que se ejecuta, manteniendo el mismo código fuente.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Arquitectura en Gambas 3: .form, .class y el trío fundamental</h4>
+            <p>Gambas 3 combina diseño visual de formularios con código orientado a eventos. Cada formulario se compone de dos archivos principales:</p>
+            <p>
+                <span class="keyword">Archivo .form (La Vista):</span> Almacena la estructura visual del formulario y sus controles (posición, tamaño, textos y propiedades iniciales) en formato de texto editable.
+                <br><br>
+                <span class="keyword">Archivo .class (La Lógica):</span> Contiene el código Gambas que responde a los eventos del formulario y sus controles.
+            </p>
+            <br>
+            <p>Cada ventana y cada control que colocas dentro es un <span class="keyword">Objeto</span> definido por tres elementos:</p>
+            <p>
+                <span class="keyword">Propiedades (Estado y apariencia):</span> Atributos que configuran o consultan el objeto mediante el operador punto: <code>Objeto.Propiedad = Valor</code> (por ejemplo, <code>lblEstado.Text = "Listo"</code>).
+                <br><br>
+                <span class="keyword">Métodos (Acciones):</span> Procedimientos propios del objeto: <code>Objeto.Metodo()</code> (por ejemplo, <code>Me.Center</code> o <code>Me.Close</code>).
+                <br><br>
+                <span class="keyword">Eventos (Respuestas a acciones):</span> Subrutinas con la convención <code>NombreObjeto_NombreEvento()</code> (por ejemplo, <code>Form_Open()</code> o <code>btnSaludar_Click()</code>).
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>5. Reglas prácticas para diseñar una GUI simple y usable</h4>
+            <p>Antes de distribuir controles en el formulario, conviene aplicar cuatro criterios básicos de diseño de interfaces:</p>
+            <p>
+                <span class="keyword">1.- Claridad de propósito:</span> Incluye solo los controles necesarios para la tarea de la ventana.
+                <br><br>
+                <span class="keyword">2.- Orden lógico:</span> Coloca primero las entradas o etiquetas, luego las acciones y en un lugar visible el resultado.
+                <br><br>
+                <span class="keyword">3.- Retroalimentación visible:</span> Haz que cada acción actualice un texto, estado o diálogo para confirmar que el programa respondió.
+                <br><br>
+                <span class="keyword">4.- Márgenes y alineación:</span> Mantén separación respecto a los bordes de la ventana y alinea los controles de forma ordenada.
+            </p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo Práctico: Construyendo tu primera GUI simple ("Hola Ventana")</h4>
+            <p>Armaremos una ventana centrada con una etiqueta de estado y dos botones: uno para actualizar el contador y mostrar un mensaje informativo, y otro para cerrar la aplicación.</p>
+            <br>
+
+            <p><span class="keyword">Paso 1: Crear un proyecto de Aplicación Gráfica</span></p>
+            <p>
+                1.- Abre <code>gambas3</code> y selecciona <span class="keyword">Nuevo proyecto...</span>
+                <br>2.- Elige la plantilla <span class="keyword">Aplicación gráfica</span>.
+                <br>3.- Indica el directorio destino, asigna el nombre <code>PrimeraGUI</code> y confirma la creación.
+                <br>4.- En el panel del proyecto localiza el formulario principal <span class="keyword">FMain</span> dentro de la carpeta de fuentes.
+            </p>
+            <br>
+
+            <p><span class="keyword">Paso 2: Configurar la ventana y colocar los controles mínimos</span></p>
+            <p>Abre <code>FMain</code> en el editor visual, ajusta las propiedades del formulario y agrega tres controles desde la caja de herramientas:</p>
+            <p>
+                <span class="keyword">Formulario (FMain):</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Text: <code>Mi Primera GUI en Gambas</code>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Resizable: <code>False</code>
+                <br><br>
+                <span class="keyword">1.- Un Label (Etiqueta):</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Name: <code>lblEstado</code> | Text: <code>Esperando a que presiones el botón...</code>
+                <br><br>
+                <span class="keyword">2.- Un Button (Botón de acción):</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Name: <code>btnSaludar</code> | Text: <code>Ejecutar evento</code>
+                <br><br>
+                <span class="keyword">3.- Un segundo Button (Botón de salida):</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Name: <code>btnSalir</code> | Text: <code>Cerrar</code>
+            </p>
+            <br>
+
+            <p><span class="keyword">Paso 3: Qué genera Gambas "bajo el capó" (FMain.form)</span></p>
+            <p>El diseñador visual guarda la definición de la ventana y sus controles en <code>FMain.form</code> (dentro de la carpeta <code>.src</code> del proyecto) con una estructura similar a esta:</p>
+
+<pre><code># Gambas Form File 3.0
+
+{ Form Form
+  MoveScaled(0,0,50,26)
+  Text = ("Mi Primera GUI en Gambas")
+  Resizable = False
+  { lblEstado Label
+    MoveScaled(4,4,42,5)
+    Alignment = Align.Center
+    Text = ("Esperando a que presiones el botón...")
+  }
+  { btnSaludar Button
+    MoveScaled(6,14,18,6)
+    Text = ("Ejecutar evento")
+  }
+  { btnSalir Button
+    MoveScaled(28,14,16,6)
+    Text = ("Cerrar")
+  }
+}</code></pre>
+            <br>
+            <p><em>Nota sobre unidades:</em> <code>MoveScaled(X, Y, Ancho, Alto)</code> expresa coordenadas y dimensiones escaladas según la métrica de fuente de Gambas para adaptarse mejor a distintas resoluciones.</p>
+            <br>
+
+            <p><span class="keyword">Paso 4: Darle vida con código (FMain.class)</span></p>
+            <p>Abre el código de <code>FMain.class</code> (con <code>F12</code> o haciendo doble clic sobre los botones) e implementa los manejadores de eventos:</p>
+
+<pre><code>' Gambas class file
+
+' Variable privada del formulario que conserva su valor entre eventos
+Private iContador As Integer = 0
+
+' Se ejecuta al abrir el formulario
+Public Sub Form_Open()
+
+    Me.Center
+
+End
+
+' Se ejecuta al hacer clic en btnSaludar
+Public Sub btnSaludar_Click()
+
+    iContador = iContador + 1
+
+    ' Actualiza el texto mostrado en la etiqueta
+    lblEstado.Text = "¡Evento detectado! Clics registrados: " &amp; CStr(iContador)
+
+    If iContador = 1 Then
+        Message.Info("Acabas de interactuar con tu primera GUI en Gambas 3.")
+    Endif
+
+End
+
+' Cierra el formulario y finaliza el ciclo principal de la ventana
+Public Sub btnSalir_Click()
+
+    Me.Close
+
+End</code></pre>
+            <br>
+            <p><span class="keyword">¿Por qué declarar <code>iContador</code> con <code>Private</code> en la clase?</span></p>
+            <p>Una variable local declarada con <code>Dim</code> dentro de <code>btnSaludar_Click()</code> se reinicia o deja de existir al salir del procedimiento. Declararla como <span class="keyword">Private</span> a nivel de clase permite mantener el estado del contador mientras el formulario permanezca abierto.</p>
+            <br>
+            <p>Ejecuta el proyecto con <span class="keyword">F5</span> y prueba los botones para observar cómo el formulario responde a cada clic hasta que pulses "Cerrar" o cierres la ventana.</p>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Ejercicios propuestos de introducción a GUI</h4>
+            <p>
+                <span class="keyword">Ejercicio 1: Contador bidireccional</span>
+                <br>Amplía el proyecto <code>PrimeraGUI</code> añadiendo un botón <code>btnRestar</code> que reste 1 a <code>iContador</code> y un botón <code>btnReiniciar</code> que lo regrese a 0, actualizando <code>lblEstado.Text</code> en cada acción.
+                <br><br>
+                <span class="keyword">Ejercicio 2: Semáforo visual de estados</span>
+                <br>Diseña un formulario con un <code>Label</code> central y tres botones: "Rojo", "Amarillo" y "Verde". Al pulsar cada botón, cambia el texto de

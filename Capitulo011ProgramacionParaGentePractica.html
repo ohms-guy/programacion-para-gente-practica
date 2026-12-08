@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Operadores Aritméticos y Jerarquía.</title>
+    
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;
+            height: auto;
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b;
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap011 / Septiembre-25-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+        
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Ya dominamos la lógica booleana y las comparaciones relacionales. Ahora toca ensuciarnos las manos con el procesamiento numérico real. En este módulo veremos cómo construir expresiones matemáticas dentro del código, usar atajos de escritura y, lo más importante, entender cómo la computadora decide qué calcular primero.</p>
+            <p>
+                <span class="keyword">1.- </span> Operadores Aritméticos Base
+                <br><span class="keyword">2.- </span> Operadores de Asignación (Atajos)
+                <br><span class="keyword">3.- </span> Prioridad de Operaciones (Jerarquía Matemática)
+                <br><span class="keyword">4.- </span> Ejemplos Prácticos en Código
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Operadores Aritméticos Base</h4>
+            <p>Estos operadores son binarios, es decir, siempre trabajan con dos operandos. Un detalle crucial en Gambas (y en C/C++) es el manejo de tipos: si mezclas números enteros con flotantes (decimales), el sistema convertirá todo al tipo más "amplio" (Float) para no perder precisión.</p>
+            
+            <table>
+                <tr><th>Operador</th><th>Función</th><th>Ejemplo de Resultado</th></tr>
+                <tr><td><span class="keyword">+</span></td><td>Suma</td><td><code>5 + 3 = 8</code></td></tr>
+                <tr><td><span class="keyword">-</span></td><td>Resta</td><td><code>10 - 4 = 6</code></td></tr>
+                <tr><td><span class="keyword">*</span></td><td>Multiplicación</td><td><code>4 * 2.5 = 10.0</code> (Se vuelve Float)</td></tr>
+                <tr><td><span class="keyword">/</span></td><td>División</td><td><code>4 / 3 = 1.33333</code></td></tr>
+                <tr><td><span class="keyword">%</span> (o <code>Mod</code>)</td><td>Módulo (Residuo)</td><td><code>10 % 3 = 1</code> (Solo para enteros)</td></tr>
+                <tr><td><span class="keyword">^</span></td><td>Potencia</td><td><code>2 ^ 8 = 256</code></td></tr>
+            </table>
+
+            <br>
+            <h4>2. Operadores de Asignación (Atajos)</h4>
+            <p>En la programación iterativa (como actualizar la posición de un motor paso a paso), es muy común sumar un valor a una variable que ya existe. Para no escribir <code>variable = variable + 1</code>, usamos los operadores combinados de asignación:</p>
+            <p>
+                <span class="keyword">- +=</span> : <code>a += b</code> equivale a <code>a = a + b</code><br>
+                <span class="keyword">- -=</span> : <code>a -= b</code> equivale a <code>a = a - b</code><br>
+                <span class="keyword">- *=</span> : <code>a *= b</code> equivale a <code>a = a * b</code><br>
+                <span class="keyword">- /=</span> : <code>a /= b</code> equivale a <code>a = a / b</code><br>
+                <span class="keyword">- ^=</span> : <code>a ^= b</code> equivale a <code>a = a ^ b</code>
+            </p>
+
+            <br>
+            <h4>3. Prioridad de Operaciones (Jerarquía)</h4>
+            <p>Una <strong>expresión</strong> es una secuencia de operaciones que especifica un cálculo. Pero, si escribimos <code>3 + 5 * 2</code>, ¿el resultado es 16 o 13? La computadora sigue una jerarquía estricta (idéntica al álgebra tradicional) para resolver esto:</p>
+            <p>
+                <span class="keyword">1.- Paréntesis ( )</span> : Todo lo que está agrupado se resuelve primero (desde adentro hacia afuera).<br>
+                <span class="keyword">2.- Potencias ^</span> : Exponenciación y raíces.<br>
+                <span class="keyword">3.- Multiplicación y División (* , / , %)</span> : Se resuelven de izquierda a derecha.<br>
+                <span class="keyword">4.- Suma y Resta (+ , -)</span> : Se resuelven al final, de izquierda a derecha.
+            </p>
+            <p><em>Nota:</em> Por lo tanto, <code>3 + 5 * 2</code> da 13. Si querías que diera 16, debes forzarlo con paréntesis: <code>(3 + 5) * 2</code>.</p>
+        </section>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>4. Ejemplos Prácticos en Código</h4>
+            <p>Apliquemos estas reglas algebraicas a problemas de ingeniería dentro de un script de Gambas.</p>
+            
+            <h4>Cálculo de la Ley de Ohm</h4>
+            <p>Calcular el voltaje de un circuito usando la multiplicación pura.</p>
+            <pre><code>Dim corriente As Float
+Dim resistencia As Float
+Dim voltaje As Float
+
+corriente = 0.02  ' 20 mA
+resistencia = 330.0 ' 330 Ohms
+
+' V = I * R
+voltaje = corriente * resistencia
+Print "El voltaje requerido es: " &amp; voltaje &amp; " V"</code></pre>
+            
+            <h4>Uso crítico de los Paréntesis (Conversión de Temperatura)</h4>
+            <p>Queremos convertir grados Fahrenheit a Celsius. La fórmula matemática es: C = (F - 32) * (5 / 9). Veamos qué pasa si ignoramos la jerarquía.</p>
+            <pre><code>Dim tempFahrenheit As Float
+Dim tempCelsiusMal As Float
+Dim tempCelsiusBien As Float
+
+tempFahrenheit = 100.0
+
+' ERROR: Aquí primero va a dividir 32*5 y luego entre 9, y al final le resta eso a 100
+tempCelsiusMal = tempFahrenheit - 32 * 5 / 9 
+
+' CORRECTO: Forzamos la resta primero con paréntesis
+tempCelsiusBien = (tempFahrenheit - 32) * (5.0 / 9.0)
+
+Print "Cálculo roto: " &amp; tempCelsiusMal
+Print "Cálculo real: " &amp; tempCelsiusBien</code></pre>
+
+            <h4>El Operador Módulo (Identificando números pares)</h4>
+            <p>El operador <code>%</code> (o <code>Mod</code>) es vital en ciclos. Por ejemplo, para saber si una lectura de un sensor o un número de iteración es par, basta con verificar si el residuo de dividirlo entre 2 es cero.</p>
+            <pre><code>Dim lecturaSensor As Integer
+lecturaSensor = 24
+
+' Si el residuo de la división entre 2 es cero, es par
+If (lecturaSensor % 2 == 0) Then
+    Print "La lectura es un número Par."
+Else
+    Print "La lectura es Impar."
+Endif</code></pre>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>El código no perdona la ambigüedad matemática. Una máquina no sabe "lo que quisiste decir", solo obedece el orden estricto de las operaciones. Acostúmbrate a usar <span class="keyword">paréntesis</span> para blindar tus ecuaciones, especialmente cuando programes fórmulas complejas de física, cálculos para motores o conversiones de escalas. Los atajos de asignación (+=, -=) te ahorrarán mucho tiempo de tecleo al construir bucles, lo cual veremos muy pronto.</p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo012ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+        
+    </main>
+</body>
+</html>

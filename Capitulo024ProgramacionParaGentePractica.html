@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Números Pseudoaleatorios y Operador Módulo (Mod) en Gambas.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    
+        .titulo {
+            width: 750px;  
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo024/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap024 / Septiembre-26-26</h5>
+        </center>
+
+        <br><br><br>
+        <p><em>
+            <span style="color: yellow;">¿Qué es la probabilidad?</span>
+            La probabilidad es una herramienta matemática para describir la incertidumbre, analizar posibles resultados y tomar mejores decisiones cuando no podemos conocer el futuro con certeza.
+        </em></p>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>La aleatoriedad en computación es una ilusión determinista muy bien calculada. Dentro de Gambas y la arquitectura de computadoras, los ordenadores no "tiran dados"; ejecutan algoritmos matemáticos para producir secuencias de números que parecen impredecibles. La herramienta clave para acotar, ciclar y generar estas secuencias es la operación residuo o <span class="keyword">Mod</span> (módulo).</p>
+            <p>
+                <span class="keyword">1.- </span> ¿Qué es la Pseudoaleatoriedad y qué hace el Operador Mod?
+                <br><span class="keyword">2.- </span> Mecánica del Módulo: La Aritmética del Reloj
+                <br><span class="keyword">3.- </span> Algoritmo LCG Básico: Fabricando Números Pseudoaleatorios
+                <br><span class="keyword">4.- </span> Acotación de Rangos: Mapear Números a Dados, Monedas y Rangos [Min, Max]
+                <br><span class="keyword">5.- </span> La Semilla (Seed) y el Generador Nativo Rnd() de Gambas
+                <br><span class="keyword">6.- </span> Aplicación práctica: Conjetura de Collatz (While y For...Next)
+                <br><span class="keyword">7.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. ¿Qué es la Pseudoaleatoriedad y qué hace el Operador Mod?</h4>
+            <p>Una computadora convencional es una máquina determinista: dado un estado interno y un conjunto de instrucciones idénticas, siempre llegará exactamente a la misma salida. Por lo tanto, no puede generar aleatoriedad pura sin medir algún fenómeno físico externo (como ruido térmico, fluctuaciones de radiofrecuencia o el reloj de interrupciones del microprocesador). En su lugar, recurrimos a los <strong>números pseudoaleatorios</strong> (PRNG, <em>Pseudorandom Number Generators</em>): secuencias numéricas calculadas mediante fórmulas algebraicas que superan pruebas de distribución uniforme y parecen completamente azarosas al ojo humano.</p>
+            
+            <p>En el corazón de casi todos los generadores clásicos de números se encuentra el operador de división modular: <span class="keyword">Mod</span>. En Gambas, la operación <code>A Mod B</code> devuelve el <strong>residuo entero</strong> resultante de dividir <code>A</code> entre <code>B</code>. Por ejemplo, en una división de enteros ordinaria de <code>14 \ 4</code>, el cociente es 3 y sobran 2; en código Gambas, <code>14 Mod 4</code> evalúa exactamente a <code>2</code>.</p>
+
+            <br>
+
+            <p><span style="color: yellow;">La propiedad de confinamiento del Módulo:</span> ¿Por qué el residuo es tan importante en la generación de números? Porque actúa como una pared circular infranqueable. Sin importar qué tan astronómicamente grande se vuelva un número tras multiplicarlo o sumarlo, aplicarle <code>Mod M</code> garantiza que el resultado quedará confinado estrictamente en el intervalo entero entre <code>0</code> y <code>M - 1</code>.</p>
+            <center><img src="./Capitulo013/ComparacionMod.png" alt="Analogía de la esfera del reloj con la operación módulo"></center>
+       
+            <p>Piensa en un reloj de pared de 12 horas: si son las 9:00 y sumas 5 horas, no dices que son las "14:00 horas" en formato estándar de 12, sino las 2:00. Matemáticamente hiciste <code>(9 + 5) Mod 12 = 2</code>. Esa misma "aritmética modular" es la que mantiene a raya a los generadores de azar.</p>
+
+            <table>
+                <tr>
+                    <th>Operación / Concepto</th>
+                    <th>¿Qué hace en memoria?</th>
+                    <th>Rango resultante</th>
+                    <th>Aplicación en Simulación</th>
+                </tr>
+                <tr>
+                    <td><strong>X Mod 2</strong></td>
+                    <td>Calcula el residuo al dividir entre 2 (evalúa bit menos significativo).</td>
+                    <td><code>0</code> o <code>1</code></td>
+                    <td>Moneda al aire (águila / sol), detección de paridad o pulsos alternos.</td>
+                </tr>
+                <tr>
+                    <td><strong>X Mod 6</strong></td>
+                    <td>Divide entre 6 y toma el remanente.</td>
+                    <td><code>0, 1, 2, 3, 4, 5</code></td>
+                    <td>Base para un dado de 6 caras (sumando 1 al resultado).</td>
+                </tr>
+                <tr>
+                    <td><strong>X Mod M</strong></td>
+                    <td>Restringe un entero arbitrario a un ciclo cerrado de tamaño M.</td>
+                    <td><code>0</code> a <code>M - 1</code></td>
+                    <td>Generadores congruenciales, tablas hash y buffers circulares de datos.</td>
+                </tr>
+            </table>
+        </section>
+
+        <br><br>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>2. Mecánica del Módulo: La Aritmética del Reloj</h4>
+            <p>Antes de meternos de lleno con algoritmos generadores, analicemos el comportamiento del operador <span class="keyword">Mod</span> en un bucle secuencial dentro de Gambas. Observa cómo los números lineales ascendentes se transforman en una onda de sierra que vuelve a cero periódicamente:</p>
+            
+<pre><code>Public Sub Main()
+  ' 1. Observando el comportamiento cíclico de Mod
+  Dim contador As Integer
+  Dim residuo As Integer
+  
+  For contador = 0 To 15
+    residuo = contador Mod 4
+    Print "Numero: " &amp; contador &amp; " | Residuo (Mod 4): " &amp; residuo
+  Next
+End</code></pre>
+
+            <p>Al ejecutar este módulo en la consola de comandos, la columna de <code>residuo</code> imprimirá la secuencia repetitiva <code>0, 1, 2, 3, 0, 1, 2, 3, 0, 1...</code>. Esta característica matemática de "plegar" una recta infinita sobre un círculo finito es el pilar sobre el que construiremos cualquier distribución numérica pseudoaleatoria.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Algoritmo LCG Básico: Fabricando Números Pseudoaleatorios</h4>
+            <p>Uno de los métodos clásicos más implementados en la historia de la informática (desde compiladores primitivos de C hasta simulaciones en microcontroladores) es el <strong>Generador Lineal Congruencial</strong> (<em>Linear Congruential Generator</em> o <strong>LCG</strong>). Su fórmula recurrente es:</p>
+            
+            <p style="text-align: center; font-family: monospace; font-size: 1.1em; color: #ffeb3b;">
+                X<sub>n+1</sub> = (a · X<sub>n</sub> + c) Mod m
+            </p>
+
+            <p>Donde <strong>X</strong> es el estado actual (número generado), <strong>a</strong> es el multiplicador, <strong>c</strong> es el incremento, y <strong>m</strong> es el módulo. Veamos su implementación directa en Gambas calculando los primeros 8 números de la secuencia a partir de una semilla inicial:</p>
+            
+<pre><code>Public Sub Main()
+  ' 2. Generador Lineal Congruencial (LCG) artesanal
+  Dim semilla As Long = 7     ' Valor inicial X0
+  Dim a As Long = 5           ' Multiplicador
+  Dim c As Long = 3           ' Incremento constante
+  Dim m As Long = 16          ' Módulo (período máximo de 16 estados)
+  Dim i As Integer
+  
+  Print "--- Generando secuencia con LCG (Mod " &amp; m &amp; ") ---"
+  For i = 1 To 8
+    semilla = (a * semilla + c) Mod m
+    Print "Paso " &amp; i &amp; " -&gt; Numero generado: " &amp; semilla
+  Next
+End</code></pre>
+
+            <p>Si sigues el cálculo a mano: en el paso 1, <code>(5 * 7 + 3) = 38</code>; luego <code>38 Mod 16 = 6</code>. En el paso 2, <code>(5 * 6 + 3) = 33</code>; y <code>33 Mod 16 = 1</code>. La secuencia aparente <code>6, 1, 8, 11...</code> luce desordenada a pesar de provenir de una fórmula aritmética elemental. El operador <span class="keyword">Mod</span> asegura que ningún valor exceda de 15.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Acotación de Rangos: Dados, Monedas y el Intervalo [Min, Max]</h4>
+            <p>En el desarrollo de software (como videojuegos en modo texto, simulaciones estadísticas o tiradas de eventos), casi nunca queremos un número aleatorio arbitrario de 32 bits; solemos requerir un intervalo específico, como simular un dado de 6 caras (del 1 al 6) o el lanzamiento de una moneda (0 o 1).</p>
+            
+            <p>Dado que cualquier valor positivo <code>X Mod N</code> produce enteros entre <code>0</code> y <code>N - 1</code>, basta con sumarle el límite inferior para desplazar el rango a nuestra conveniencia:</p>
+
+<pre><code>Public Sub Main()
+  ' 3. Mapeo a rangos útiles usando Mod
+  Dim valorBruto As Integer
+  Dim dado As Integer
+  Dim moneda As Integer
+  Dim i As Integer
+  
+  ' Simularemos valores brutos generados por un proceso
+  Dim valoresEntrada As Integer[] = [142, 873, 29, 440, 1051, 66]
+  
+  For i = 0 To valoresEntrada.Max
+    valorBruto = valoresEntrada[i]
+    
+    ' Mod 2 genera {0, 1}
+    moneda = valorBruto Mod 2
+    
+    ' Mod 6 genera {0..5}; sumamos 1 para obtener rango de dado {1..6}
+    dado = (valorBruto Mod 6) + 1
+    
+    Print "Entrada: " &amp; valorBruto &amp; " | Moneda: " &amp; moneda &amp; " | Dado (1-6): " &amp; dado
+  Next
+End</code></pre>
+
+            <p><strong>Fórmula general de acotación:</strong> Para mapear cualquier entero pseudoaleatorio positivo al intervalo cerrado <code>[Minimo, Maximo]</code> mediante módulo, la estructura matemática es:</p>
+            <p style="text-align: center; font-family: monospace; color: #ffeb3b;">
+                Resultado = (ValorAleatorio Mod (Maximo - Minimo + 1)) + Minimo
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>5. La Semilla (Seed) y el Generador Nativo Rnd() de Gambas</h4>
+            <p>Gambas incorpora funciones nativas para generar números aleatorios: la función <span class="keyword">Rnd()</span> y la instrucción <span class="keyword">Randomize</span>. Por debajo, Gambas calcula internamente una secuencia con operaciones modulares equivalentes.</p>
+
+            <p>Si no inicializas el generador con una semilla cambiante, el programa repetirá exactamente la misma secuencia cada vez que lo abras. La instrucción <span class="keyword">Randomize</span> toma el reloj interno del sistema como semilla inicial, garantizando que el punto de partida en el ciclo modular sea distinto en cada ejecución:</p>
+
+<pre><code>Public Sub Main()
+  ' 4. Generación nativa con Randomize y acotación con Mod
+  Dim i As Integer
+  Dim muestra As Integer
+  Dim sensorSimulado As Integer
+  
+  ' Inicializa el generador interno usando el reloj del procesador
+  Randomize
+  
+  Print "--- Muestras de temperatura simulada [20°C a 35°C] ---"
+  For i = 1 To 5
+    ' Int(Rnd(...) * 10000) nos da un entero positivo grande
+    muestra = Int(Rnd(0, 10000))
+    
+    ' Rango de 20 a 35 (amplitud de 16 estados: 35 - 20 + 1)
+    sensorSimulado = (muestra Mod 16) + 20
+    
+    Print "Muestra #" &amp; i &amp; ": " &amp; sensorSimulado &amp; " °C (Bruto: " &amp; muestra &amp; ")"
+  Next
+End</code></pre>
+
+            <p>Si comentas la línea <code>Randomize</code>, notarás de inmediato la naturaleza pseudoaleatoria del sistema: el programa imprimirá exactamente los mismos números en cada compilación sucesiva. Esto no es un defecto; de hecho, fijar la semilla inicial es indispensable cuando necesitamos reproducir errores y depurar algoritmos paso a paso.</p>
+        </section>
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Aplicaciones"></center>
+        <br><br>
+
+        <section>
+            <p>Para este punto ya entendimos que el operador <span style="color: yellow;">MOD</span> sirve para obtener el residuo de una división entera, pero no solo tiene la aplicación práctica de generar números aleatorios; también nos sirve para determinar si un número es par o impar, crear bucles cíclicos o rotativos y convertir unidades de tiempo, entre otras cosas. En los siguientes ejemplos veremos cómo aplicarlo en algoritmos clásicos.</p>    
+
+            <br><br>
+
+            <h4 style="color: yellow;">6. Aplicación Práctica: Conjetura de Collatz</h4>
+            <p>Crea un programa en Gambas 3 que reciba un número entero positivo introducido por el usuario y muestre la secuencia de números generada por la Conjetura de Collatz hasta llegar al número 1. Además, el programa debe contar cuántos pasos (operaciones) se necesitaron para alcanzar el final.</p>
+                
+            <br><br>
+            <center><img class="marco-morado" src="./Capitulo024/DiagramaDeFlujo.png" alt="Diagrama de flujo Conjetura de Collatz"></center>
+            <br>
+
+<pre><code>' Gambas module file
+
+Public Sub Main()
+
+  Dim n As Long
+  Dim original As Long
+  Dim pasos As Long = 0
+  Dim maximo As Long = 0
+  Dim entrada As String
+
+  Print "=== CONJETURA DE COLLATZ (3n + 1) ==="
+  Print "Introduce un numero entero positivo: ";
+  
+  Line Input entrada
+  n = Val(entrada)
+
+  If n &lt;= 0 Then
+    Print "Error: Debe ser un entero mayor a 0."
+    Return
+  Endif
+
+  original = n
+  maximo = n
+
+  Print ""
+  Print "Secuencia generada:"
+  Print Subst("&amp;1 -&gt; ", n);
+
+  While n &lt;&gt; 1
+    ' Si es par: n \ 2
+    ' Si es impar: 3n + 1
+    If (n Mod 2) = 0 Then
+      n = n \ 2
+    Else
+      n = (3 * n) + 1
+    Endif
+
+    If n &gt; maximo Then maximo = n
+    pasos += 1
+
+    If n = 1 Then
+      Print "1"
+    Else
+      Print Subst("&amp;1 -&gt; ", n);
+    Endif
+  Wend
+
+  Print ""
+  Print "---------------------------------------"
+  Print Subst("Numero inicial: &amp;1", original)
+  Print Subst("Total de pasos: &amp;1", pasos)
+  Print Subst("Pico mas alto : &amp;1", maximo)
+  Print "---------------------------------------"
+
+End</code></pre>
+
+            <br>
+            <p>También puedes resolver el mismo problema acotando el número máximo de iteraciones con un ciclo <span class="keyword">For...Next</span>:</p>
+            <br>
+
+<pre><code>' Gambas module file
+' Proyecto tipo: Consola (Terminal)
+
+Public Sub Main()
+
+  Dim n As Long
+  Dim original As Long
+  Dim paso As Integer
+  Dim maximo As Long = 0
+  Dim entrada As String
+  Const LIMITE_PASOS As Integer = 1000
+
+  Print "=== CONJETURA DE COLLATZ CON FOR...NEXT ==="
+  Print "Introduce un numero entero positivo: ";
+  
+  Line Input entrada
+  n = Val(entrada)
+
+  If n &lt;= 0 Then
+    Print "Error: Debe ser un entero mayor a 0."
+    Return
+  Endif
+
+  original = n
+  maximo = n
+
+  Print ""
+  Print "Secuencia generada:"
+  Print Subst("&amp;1 -&gt; ", n);
+
+  ' Si el número de entrada ya es 1, termina en 0 pasos
+  If n = 1 Then
+    Print "1"
+    paso = 0
+  Else
+    ' Bucle For...Next acotado por un tope de seguridad
+    For paso = 1 To LIMITE_PASOS
+      If (n Mod 2) = 0 Then
+        n = n \ 2
+      Else
+        n = (3 * n) + 1
+      Endif
+
+      If n &gt; maximo Then maximo = n
+
+      If n = 1 Then
+        Print "1"
+        Break ' Condición alcanzada, salimos del ciclo For
+      Else
+        Print Subst("&amp;1 -&gt; ", n);
+      Endif
+    Next
+  Endif
+
+  Print ""
+  Print "---------------------------------------"
+  Print Subst("Numero inicial: &amp;1", original)
+  If n = 1 Then
+    Print Subst("Total de pasos: &amp;1", paso)
+    Print Subst("Pico mas alto : &amp;1", maximo)
+  Else
+    Print Subst("Aviso: No llego a 1 dentro del limite de &amp;1 pasos.", LIMITE_PASOS)
+  Endif
+  Print "---------------------------------------"
+
+End</code></pre>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>El operador <span class="keyword">Mod</span> no es un simple cálculo accesorio para comprobar si un número es par o impar; es la compuerta matemática que permite domesticar el crecimiento de números en la memoria del ordenador. Ya sea que implementes tu propio algoritmo congruencial para una simulación ligera o que utilices el residuo para delimitar un rango de datos sensoriales, comprender la aritmética modular te otorga control absoluto sobre el orden dentro del caos determinista de la computadora.</p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo025ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

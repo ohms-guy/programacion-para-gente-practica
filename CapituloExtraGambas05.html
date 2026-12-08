@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Subrutinas y Funciones</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.distancia{
+    float: right;
+    padding: 15px;
+}
+
+.virtual{
+    width: 200px;  
+    height: auto; 
+    float: right;
+}
+
+.titulo{
+    width: 750px;  
+    height: auto; 
+    padding: 15px;
+}
+
+.decora{
+    width: 250px;  
+    height: auto; 
+    float: right;
+}
+
+.GNU{
+    width: 950px;  
+    height: auto; 
+}
+</style>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./CapituloExtra05/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-CapExtra05 / Septiembre-25-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>En este módulo aprenderemos cómo ordenar nuestro código fuente organizándolo de forma que no repitamos las mismas órdenes, utilizando para ello las subrutinas y funciones en Gambas.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> ¿Por qué se usan y qué diferencia hay?
+                <br><span style="color: yellow;">2.- </span> Esquema de declaración
+                <br><span style="color: yellow;">3.- </span> Uso, parámetros y operador Return
+                <br><span style="color: yellow;">4.- </span> Ejemplos prácticos: Promedios y Distancias
+                <br><span style="color: yellow;">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">¿Por qué se usan y qué diferencia hay?</h4>
+            <p>Cuando escribimos nuestro código fuente, es necesario ordenarlo de alguna manera para evitar repetir bloques enteros de instrucciones. Para lograrlo, estructuramos el código en subrutinas y funciones.</p>
+            <p><span style="color: yellow;">Las subrutinas</span> pueden recibir datos (parámetros) y solo van a contener órdenes de ejecución.</p>
+            <p><span style="color: yellow;">Las funciones</span> suelen recibir datos, pero además de contener órdenes, <strong>nos van a devolver un resultado</strong> (que será de un tipo de dato específico).</p>
+
+            <br>
+            <h4 style="color: yellow;">Esquema de Declaración</h4>
+            <p>Declaración de una Subrutina:</p>
+<pre><code>[ FAST ] [ STATIC ] { PUBLIC | PRIVATE } { PROCEDURE | SUB }
+  Identifier
+  (
+    [ [ BYREF ] Parameter AS Datatype [ , ... ] ] [ , ]
+    [ OPTIONAL [ BYREF ] Optional Parameter AS Datatype [ , ... ] ] [ , ] [ ... ]
+  )
+ 
+ ... 
+END</code></pre>
+
+            <p>Declaración de una Función:</p>
+<pre><code>[ FAST ] [ STATIC ] { PUBLIC | PRIVATE } { FUNCTION | PROCEDURE | SUB }
+  Identifier
+  (
+    [ [ BYREF ] Parameter AS Datatype [ , ... ] ] [ , ]
+    [ OPTIONAL [ BYREF ] Optional Parameter AS Datatype [ , ... ] ] [ , ] [ ... ]
+  )
+  AS Datatype 
+  ...
+ END</code></pre>
+
+            <p><em>Nota: Toda función debe de retornar algún tipo de dato (aunque sea NULL), usando para ello la orden <code>Return</code>. Al llegar a la orden Return, la función se deja de ejecutar y envía el valor especificado.</em></p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+            
+        <section>
+            <h4 style="color: yellow;">Uso de Funciones y Ámbito (Scope)</h4>
+            <p>Al igual que las variables, al definir funciones y subrutinas indicamos desde dónde se puede acceder a ellas. <code>Public</code> permite acceder desde todos los formularios o módulos, mientras que <code>Private</code> restringe el uso al mismo formulario o módulo donde fue declarada.</p>
+            
+            <p>Hay varias formas de llamar a una función, siempre respetando la cantidad y el tipo de los parámetros definidos:</p>
+            <p>
+                <span style="color: yellow;">Estatuto de asignación:</span> <code>a = nombre(lista_de_parametros)</code><br>
+                <span style="color: yellow;">Expresión matemática:</span> <code>a = cantidad * nombre(lista_de_parametros)</code><br>
+                <span style="color: yellow;">Impresión directa:</span> <code>Print nombreFuncion(lista_de_parametros)</code> <em>(Atención: no confundir con imprimir solo el nombre sin parámetros, ya que eso imprimiría la referencia interna del IDE).</em><br>
+                <span style="color: yellow;">En Condicionales:</span> <code>If (nombreFuncion(parametros) &gt; 7) Then...</code><br>
+                <span style="color: yellow;">En Bucles:</span> <code>While (nombreFuncion(parametros) &gt; 7)</code>
+            </p>
+        </section>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo 1: Promedio de 3 números</h4>
+            <p>¿Cómo declararíamos una función privada que nos devuelva el promedio de 3 enteros en un formato decimal (Float)?</p>
+<pre><code>Private Function promedio(a As Integer, b As Integer, c As Integer) As Float
+    Return (a + b + c) / 3
+End
+
+Public Sub Main()
+    Dim valor As Float
+    valor = promedio(3, 4, 2) ' Se lo asignamos a la variable "valor"
+    Print "El promedio es: "; valor 
+End</code></pre>
+
+            <br>
+            <h4 style="color: yellow;">Uso múltiple de Return</h4>
+            <p>En una misma función puede haber varias sentencias <code>Return</code> dependiendo de las condiciones. Por ejemplo, verificando una clave:</p>
+<pre><code>Public Function ver(clave As String) As String
+    If clave = "OK" Then
+        Return "Ok, es la clave"
+    Endif
+
+    Return "clave no es valida" 
+End</code></pre>
+
+            <br>
+            <h4 style="color: yellow;">Parámetros Opcionales</h4>
+            <p>Aquí declaramos una función llamada "sumatorio" que suma 2 decimales, y opcionalmente puede sumar un tercer parámetro. Imaginemos que está en un módulo público llamado <code>FuncionesAritmeticas</code>:</p>
+<pre><code>Public Function sumatorio(a As Float, b As Float, Optional c As Float) As Float
+    Return (a + b + c)
+End
+
+Public Sub Main()
+    Dim valor As Float
+    valor = FuncionesAritmeticas.sumatorio(2, 3) ' Pasamos solo 2 parámetros y el 3ero es opcional
+    Print "sumatorio: "; valor
+End</code></pre>
+        </section>
+
+        <!-- ================= APLICACIÓN PRÁCTICA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioAplicaciones.jpg" alt="Marcador Práctica"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Aplicación Práctica: Distancias Geométricas</h4>
+            
+            <img class="distancia" src="./CapituloExtra05/distnacia.png" alt="">
+            <p>Para que veas lo poderosa que es la programacion aunque sea en GAMBAS, aplicaremos lo aprendido escribiendo un script de <em style="color: yellow;">distancia entre dos puntos</em>, al final la programacion no es mas que la amiga fea de las matematicas.</p>
+            <p>En programación podemos reutilizar las funciones para resolver ejercicios matemáticos completos. Aquí calculamos la distancia entre 2 puntos <code>(Xa, Ya)</code> y <code>(Xb, Yb)</code> y aprovechamos esa misma función para encontrar el perímetro de un triángulo.</p>
+            
+<pre><code>' Definición de la Función
+Public Function distancia(xx1 As Float, yy1 As Float, xx2 As Float, yy2 As Float) As Float
+    Dim p1, p2, result As Float
+    
+    p1 = (xx2 - xx1) ^ 2
+    p2 = (yy2 - yy1) ^ 2
+    result = Sqr(p1 + p2) ' Raíz cuadrada
+    
+    Return result
+End
+
+' Programa principal (Cálculo del perímetro)
+Public Sub Main()
+    Dim x1, y1, x2, y2, x3, y3, p12, p13, p23 As Float 
+
+    Print "Dame las coordenadas del 1er punto (X e Y):"
+    Input x1
+    Input y1
+    Print "Dame las coordenadas del 2do punto (X e Y):"
+    Input x2
+    Input y2
+    Print "Dame las coordenadas del 3er punto (X e Y):"
+    Input x3
+    Input y3
+    
+    ' Reutilizamos la función 3 veces
+    p12 = distancia(x1, y1, x2, y2)
+    p13 = distancia(x1, y1, x3, y3)
+    p23 = distancia(x2, y2, x3, y3)
+    
+    Print "El perimetro es: ", p12 + p13 + p23
+End</code></pre>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>El dominio de las subrutinas y las funciones marca el límite entre un script desordenado y una aplicación profesional modular. Al separar los bloques de código, podemos construir programas donde la lógica matemática o el cálculo de fórmulas actúan como pequeñas "fábricas" de datos independientes. Esto es vital cuando estructuramos prácticas completas que manejan múltiples módulos en Gambas, permitiéndonos reutilizar la lógica y mantener un control total sobre el alcance de nuestro código.</p>
+        </section>
+
+        <div class="next-chapter">
+            <a href="./CapituloExtraGambas06.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

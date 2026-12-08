@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ordenamiento por selección en GAMBAS.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="./GrimorioProgramacionParaGentePractica.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-OrdenamientoSeleccion / Noviembre-27-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>En este capítulo estudiamos uno de los algoritmos clásicos más intuitivos para organizar arreglos: el <span class="keyword">Ordenamiento por Selección (Selection Sort)</span>. Analizaremos su lógica paso a paso, su complejidad computacional y programaremos en Gambas 3 tanto su versión clásica como un algoritmo capaz de ordenar a partir del número exacto que seleccione el usuario.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: ¿Por qué ordenar a mano si existe .Sort()?
+                <br><span class="keyword">2.- </span> Teoría: Cómo funciona el Ordenamiento por Selección
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> La lógica de dos zonas (Ordenada vs Desordenada)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Traza paso a paso en memoria
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Complejidad Temporal y Espacial (Big O)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ordenamiento parcial: Empezar desde un número seleccionado
+                <br><span class="keyword">3.- </span> Ejemplos prácticos en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: Ordenamiento por Selección clásico (Arreglo completo)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: Ordenar desde el número que seleccione el usuario
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: Traza de ejecución del ordenamiento parcial
+                <br><span class="keyword">4.- </span> Ejercicios propuestos
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: ¿Por qué programar un ordenamiento a mano?</h4>
+            <p>Si ya has trabajado con arreglos en Gambas 3, sabes que existe el método incorporado <code>datos.Sort()</code> que ordena un vector en una sola línea. Entonces surge la duda lógica: ¿para qué molestarse en escribir bucles anidados e intercambios a mano?</p>
+            <p>Hay dos razones de peso. La primera es académica y de ingeniería: entender cómo se mueven los índices y los datos en memoria es indispensable para dominar estructuras de datos y resolver exámenes de programación. La segunda es práctica: <code>.Sort()</code> ordena <span class="keyword">todo el arreglo completo</span>. En cambio, cuando tú controlas el algoritmo, puedes modificar sus límites para ordenar <span class="keyword">solo una sección específica</span> —por ejemplo, empezar a ordenar exactamente desde el número que seleccione el usuario dejando intactos los datos anteriores.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. La idea central: Buscar el mínimo e intercambiar</h4>
+            <p>El <span class="keyword">Ordenamiento por Selección (Selection Sort)</span> funciona de manera muy parecida a como ordenarías una mano de cartas desordenadas sobre una mesa. El algoritmo divide mentalmente el arreglo en dos mitades:</p>
+            <p>
+                <span class="keyword">Zona izquierda (Ordenada):</span> Al principio está vacía. Crece en un elemento por cada vuelta completa.
+                <br><br>
+                <span class="keyword">Zona derecha (Desordenada):</span> Contiene los elementos que aún faltan por acomodar.
+            </p>
+            <p>En cada iteración del bucle principal (índice <code>i</code>), el algoritmo ejecuta tres pasos estrictos:</p>
+            <p>
+                <span class="keyword">1.- Asumir:</span> Supone temporalmente que el elemento actual <code>datos[i]</code> es el más pequeño (<code>indiceMin = i</code>).
+                <br><br>
+                <span class="keyword">2.- Seleccionar (Buscar):</span> Recorre con un segundo bucle (<code>j</code>) todo el resto de la zona desordenada (desde <code>i + 1</code> hasta el final). Si encuentra un valor menor que <code>datos[indiceMin]</code>, actualiza <code>indiceMin = j</code>.
+                <br><br>
+                <span class="keyword">3.- Intercambiar (Swap):</span> Al terminar el recorrido interno, ya sabemos con certeza dónde está el número más pequeño disponible. Lo intercambiamos con la posición <code>i</code> usando una variable auxiliar <code>aux</code>.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Traza paso a paso en memoria</h4>
+            <p>Observa cómo ordena el arreglo <code>[29, 10, 14, 37, 13]</code> (5 elementos, índices del <code>0</code> al <code>4</code>):</p>
+
+<pre><code>Arreglo inicial:  [ 29, 10, 14, 37, 13 ]
+
+Vuelta i = 0:
+  Busca mínimo entre índices [0..4] -&gt; encuentra 10 (índice 1)
+  Intercambia datos[0] (29) con datos[1] (10)
+  Resultado:      [ 10 | 29, 14, 37, 13 ]
+
+Vuelta i = 1:
+  Busca mínimo entre índices [1..4] -&gt; encuentra 13 (índice 4)
+  Intercambia datos[1] (29) con datos[4] (13)
+  Resultado:      [ 10, 13 | 14, 37, 29 ]
+
+Vuelta i = 2:
+  Busca mínimo entre índices [2..4] -&gt; encuentra 14 (índice 2)
+  Como indiceMin == i, ya está en su lugar (no hace falta intercambiar)
+  Resultado:      [ 10, 13, 14 | 37, 29 ]
+
+Vuelta i = 3:
+  Busca mínimo entre índices [3..4] -&gt; encuentra 29 (índice 4)
+  Intercambia datos[3] (37) con datos[4] (29)
+  Resultado:      [ 10, 13, 14, 29 | 37 ]
+
+Fin: El último elemento (37) queda automáticamente ordenado.</code></pre>
+            <br>
+            <p><em>Detalle clave:</em> El bucle externo solo llega hasta <code>datos.Max - 1</code> (penúltimo índice), porque cuando ya acomodaste los primeros <code>n - 1</code> elementos, el último forzosamente ya es el mayor de todos.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Complejidad Algorítmica (Big O)</h4>
+            <p>Como el algoritmo necesita dos bucles <code>For</code> anidados para comparar cada posición contra todas las que le siguen, su perfil de rendimiento es el siguiente:</p>
+            <table>
+                <tr>
+                    <th>Métrica</th>
+                    <th>Complejidad</th>
+                    <th>Explicación práctica</th>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Peor caso (Tiempo)</span></td>
+                    <td><span class="keyword">O(n²)</span></td>
+                    <td>Hace exactamente <code>n(n - 1) / 2</code> comparaciones aunque el arreglo esté desordenado al revés.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Mejor caso (Tiempo)</span></td>
+                    <td><span class="keyword">O(n²)</span></td>
+                    <td>Incluso si el arreglo ya viene ordenado, igual revisa todo el resto buscando un mínimo menor.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Memoria (Espacio)</span></td>
+                    <td><span class="keyword">O(1)</span></td>
+                    <td>Ordena <em>in-place</em> (en el mismo arreglo). Solo gasta 4 variables extra (<code>i</code>, <code>j</code>, <code>indiceMin</code>, <code>aux</code>).</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Intercambios (Swaps)</span></td>
+                    <td><span class="keyword">O(n)</span></td>
+                    <td>Su gran ventaja sobre el método Burbuja: hace como máximo <span class="keyword">1 intercambio por vuelta</span> (máximo <code>n - 1</code> escrituras en memoria).</td>
+                </tr>
+            </table>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Ordenamiento parcial: Empezar desde un número seleccionado</h4>
+            <p>En la versión estándar, el bucle externo arranca fijo en el índice <code>0</code>: <code>For i = 0 To datos.Max - 1</code>. Sin embargo, para ordenar <span class="keyword">desde el número que seleccione el usuario</span>, solo tenemos que reemplazar ese <code>0</code> por una variable dinámica <code>inicio</code>:</p>
+            <p>
+                <span class="keyword">Paso A (Localizar el punto de arranque):</span> Le mostramos el arreglo al usuario, le pedimos que elija uno de los números presentes y buscamos en qué índice está guardado usando una búsqueda lineal (o <code>datos.Find(numElegido)</code> en Gambas 3).
+                <br><br>
+                <span class="keyword">Paso B (Validar):</span> Si el número no existe en el arreglo (índice <code>-1</code>), avisamos y detenemos el proceso.
+                <br><br>
+                <span class="keyword">Paso C (Ordenar desde ese índice):</span> Arrancamos el Selection Sort en <code>For i = inicio To datos.Max - 1</code>. Todo lo que esté entre <code>0</code> y <code>inicio - 1</code> queda congelado en su posición original, mientras que el bloque desde <code>inicio</code> hasta el final se ordena por completo.
+            </p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: Ordenamiento por Selección clásico en Gambas 3</h4>
+            <p>Primero veamos la subrutina limpia y reutilizable que ordena cualquier arreglo de enteros de menor a mayor:</p>
+
+<pre><code>' Gambas module file (Aplicación de consola)
+
+Public Sub OrdenarSeleccionClasico(datos As Integer[])
+
+    Dim i As Integer
+    Dim j As Integer
+    Dim indiceMin As Integer
+    Dim aux As Integer
+
+    For i = 0 To datos.Max - 1
+        ' 1. Suponemos que el mínimo está en la posición actual i
+        indiceMin = i
+
+        ' 2. Buscamos en el resto del arreglo si existe un valor más pequeño
+        For j = i + 1 To datos.Max
+            If datos[j] &lt; datos[indiceMin] Then
+                indiceMin = j
+            Endif
+        Next
+
+        ' 3. Solo intercambiamos si encontramos un mínimo distinto al actual
+        If indiceMin &lt;&gt; i Then
+            aux = datos[i]
+            datos[i] = datos[indiceMin]
+            datos[indiceMin] = aux
+        Endif
+    Next
+
+End</code></pre>
+            <br>
+            <p><em>Tip exclusivo de Gambas 3:</em> Las tres líneas del intercambio con <code>aux</code> se pueden abreviar en Gambas con la instrucción nativa <code>Swap datos[i], datos[indiceMin]</code>. Aquí dejamos la versión con <code>aux</code> porque funciona en prácticamente cualquier lenguaje (C, Java, Pascal, etc.).</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: Ordenar desde el número que seleccione el usuario (Programa completo)</h4>
+            <p>Este programa de consola en Gambas 3 muestra un arreglo desordenado, le pide al usuario que seleccione uno de los números del arreglo, ubica su posición y ejecuta el <span class="keyword">Ordenamiento por Selección a partir de ese elemento en adelante</span>:</p>
+
+<pre><code>' Gambas module file (Main.module)
+
+Public Sub Main()
+
+    Dim datos As Integer[] = [50, 12, 84, 33, 7, 61, 19]
+    Dim sEntrada As String
+    Dim numElegido As Integer
+    Dim posInicio As Integer
+
+    Print "=== ORDENAMIENTO POR SELECCIÓN PARCIAL ==="
+    Print "Arreglo original:"
+    MostrarArreglo(datos)
+    Print ""
+
+    ' 1. Pedir al usuario desde qué número desea empezar a ordenar
+    Print "Escribe el número del arreglo desde el cual quieres empezar a ordenar:"
+    Input sEntrada
+
+    Try numElegido = CInt(sEntrada)
+    If Error Then
+        Print "Error: Debes ingresar un número entero válido."
+        Return
+    Endif
+
+    ' 2. Buscar en qué índice se encuentra el número seleccionado
+    posInicio = BuscarIndice(datos, numElegido)
+
+    If posInicio = -1 Then
+        Print "El número "; numElegido; " no existe dentro del arreglo."
+        Return
+    Endif
+
+    Print ""
+    Print "Número "; numElegido; " encontrado en el índice ["; posInicio; "]."
+    Print "Los índices [0.."; posInicio - 1; "] quedarán intactos."
+    Print "Ordenando por selección desde el índice ["; posInicio; "] hasta ["; datos.Max; "]..."
+    Print ""
+
+    ' 3. Ejecutar el algoritmo a partir del índice encontrado
+    OrdenarDesdeIndice(datos, posInicio)
+
+    ' 4. Mostrar resultado final
+    Print "Arreglo resultante:"
+    MostrarArreglo(datos)
+
+End
+
+' Busca manualmente la primera aparición del número seleccionado
+Public Function BuscarIndice(datos As Integer[], objetivo As Integer) As Integer
+
+    Dim k As Integer
+
+    For k = 0 To datos.Max
+        If datos[k] = objetivo Then
+            Return k
+        Endif
+    Next
+
+    Return -1
+
+End
+
+' Ordenamiento por selección comenzando desde un índice elegido (inicio)
+Public Sub OrdenarDesdeIndice(datos As Integer[], inicio As Integer)
+
+    Dim i As Integer
+    Dim j As Integer
+    Dim indiceMin As Integer
+    Dim aux As Integer
+
+    ' Si eligió el último elemento, no hay nada a la derecha que ordenar
+    If inicio &gt;= datos.Max Then Return
+
+    For i = inicio To datos.Max - 1
+        indiceMin = i
+
+        ' Busca el mínimo únicamente desde i + 1 hasta el final del vector
+        For j = i + 1 To datos.Max
+            If datos[j] &lt; datos[indiceMin] Then
+                indiceMin = j
+            Endif
+        Next
+
+        ' Intercambio clásico
+        If indiceMin &lt;&gt; i Then
+            aux = datos[i]
+            datos[i] = datos[indiceMin]
+            datos[indiceMin] = aux
+        Endif
+    Next
+
+End
+
+' Subrutina auxiliar para imprimir el arreglo con formato limpio
+Public Sub MostrarArreglo(datos As Integer[])
+
+    Dim k As Integer
+
+    Print "[ ";
+    For k = 0 To datos.Max
+        Print datos[k];
+        If k &lt; datos.Max Then Print ", ";
+    Next
+    Print " ]"
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: ¿Qué imprime en consola si seleccionas el 84?</h4>
+            <p>Siguiendo el programa del Ejemplo 2 con el arreglo <code>[50, 12, 84, 33, 7, 61, 19]</code>, si el usuario teclea <span class="keyword">84</span>, la función <code>BuscarIndice</code> devuelve el índice <code>2</code>. Los valores <code>50</code> y <code>12</code> no se tocan, y el bloque <code>[84, 33, 7, 61, 19]</code> se ordena vuelta por vuelta:</p>
+
+<pre><code>=== ORDENAMIENTO POR SELECCIÓN PARCIAL ===
+Arreglo original:
+[ 50, 12, 84, 33, 7, 61, 19 ]
+
+Escribe el número del arreglo desde el cual quieres empezar a ordenar:
+84
+
+Número 84 encontrado en el índice [2].
+Los índices [0..1] quedarán intactos.
+Ordenando por selección desde el índice [2] hasta [6]...
+
+Arreglo resultante:
+[ 50, 12, 7, 19, 33, 61, 84 ]</code></pre>
+            <br>
+            <p><em>Nota sobre arreglos en Gambas 3:</em> En Gambas, los arreglos (<code>Integer[]</code>) se pasan a las subrutinas <span class="keyword">por referencia</span>. Por eso <code>OrdenarDesdeIndice</code> modifica directamente al arreglo <code>datos</code> de <code>Main()</code> sin tener que devolver una copia nueva.</p>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Ejercicios propuestos de Ordenamiento por Selección</h4>
+            <p>
+                <span class="keyword">Ejercicio 1: Orden descendente (Mayor a menor)</span>
+                <br>Modifica el Ejemplo 2 para que le pregunte al usuario si desea ordenar de menor a mayor (<code>1</code>) o de mayor a menor (<code>2</code>) a partir del número elegido. Pista: para invertir el orden solo cambia un único operador relacional dentro del <code>If</code> del bucle interno (<code>&gt;</code> en lugar de <code>&lt;</code>).
+                <br><br>
+                <span class="keyword">Ejercicio 2: Ordenar un rango completo (Inicio y Fin)</span>
+                <br>Extiende <code>OrdenarDesdeIndice(datos, inicio)</code> para que reciba dos límites: <code>OrdenarRango(datos As Integer[], inicio As Integer, fin As Integer)</code>. El usuario elige dos números dentro del arreglo y tu programa ordena únicamente la sección encerrada entre ambos, dejando intactos tanto el principio como el final.
+                <br><br>
+                <span class="keyword">Ejercicio 3: Contador de comparaciones e intercambios</span>
+                <br>Agrega dos variables contadoras dentro de <code>OrdenarDesdeIndice</code>: <code>comparaciones</code> (aumenta en cada vuelta de <code>j</code>) e <code>intercambios</code> (aumenta cada vez que entra al <code>If indiceMin &lt;&gt; i</code>). Imprime ambos totales al final y comprueba que con <code>m</code> elementos en el tramo seleccionado realiza exactamente <code>m * (m - 1) / 2</code> comparaciones.
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                El <span class="keyword">Ordenamiento por Selección</span> es una puerta de entrada muy clara al mundo de los algoritmos de ordenamiento porque traduce una acción física cotidiana —elegir siempre el elemento más pequeño restante y colocarlo al frente— a dos bucles <code>For</code> limpios y fáciles de rastrear en papel.
+            </p>
+            <p>
+                Aunque su complejidad <span class="keyword">O(n²)</span> lo hace menos veloz que Quick-Sort o Merge-Sort para millones de datos, su bajo costo en memoria (<code>O(1)</code>), su mínimo número de intercambios y la facilidad para adaptar sus límites —como ordenar exactamente desde el número o índice que seleccione el usuario— lo convierten en una herramienta muy útil en tu repertorio de programación en Gambas 3.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./GrimorioProgramacionParaGentePractica.html">← Volver al Menú del Curso</a>
+        </div>
+
+    </main>
+</body>
+</html>

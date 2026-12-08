@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Tipos de datos, tipos de variables.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.virtual{
+        width: 200px;  
+        height: auto; 
+        float: right;
+}
+
+.titulo{
+        width: 599px;  
+        height: auto; 
+        padding: 15px;
+}
+
+.decora{
+        width: 250px;  
+        height: auto; 
+        float: right;
+}
+
+.GNU{
+        width: 950px;  
+        height: auto; 
+}
+
+.Ejemplo3{
+        width: 950px;  
+        height: auto; 
+}
+</style>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./CapituloExtra02/titulo.jpg" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap002 / Agosto-17-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>Este módulo nos introduce al almacenamiento de información en memoria, analizando cómo funcionan las variables, las constantes, los distintos tipos de datos en Gambas y la aplicación de las Leyes de Morgan en la lógica condicional.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> ¿Para qué sirven las variables y constantes?
+                <br><span style="color: yellow;">2.- </span> Tipos de datos en Gambas y tabla de memoria
+                <br><span style="color: yellow;">3.- </span> Leyes de Morgan aplicadas a condicionales
+                <br><span style="color: yellow;">4.- </span> Ejemplos prácticos en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Scripts para cada tipo de dato
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Leyes de Morgan en sentencias If
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Cálculo de potencias con ciclos
+                <br><span style="color: yellow;">5.- </span> Ejercicios propuestos
+                <br><span style="color: yellow;">6.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>Este capitulo trata de albarcar los tipos de datos, el concepto de variable y el de constante, pero ademas darle continuación al capitulo anterior introducciondo las <span style="color: yellow;">Leyes de Morgan</span>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">¿Para qué sirven las variables?</h4>
+            <p>Las variables sirven para almacenar el valor de un dato. Por ejemplo, si la edad de Julio es 39, debemos de crear o definir una variable llamada <span style="color: yellow;">“edad”</span> que almacene el valor 39. Tambien si queremos almacenar el nombre “Julio”, tendremos que definir una variable para ello (por ejemplo <span style="color: yellow;">“nombre”</span>).</p>
+            <p>Vemos que esas dos variables “nombre” y “edad”, almacenan dos tipos de valores o datos distintos: una almacena varias letras (una cadena de caracteres) y otra un número.</p>
+            <p><span style="color: yellow;">¿Y qué es una constante?</span> A diferencia de una variable, una <span style="color: yellow;">constante</span> almacena un valor fijo que no puede cambiar durante la ejecución del programa (por ejemplo, el valor de Pi o la gravedad). En Gambas se declaran usando la palabra reservada <span style="color: yellow;">Const</span> (ej. <code>Public Const PI As Float = 3.14159</code>).</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+            
+        <section>
+            <h4 style="color: yellow;">Tipos de datos y tamaño en memoria</h4>
+            <p>En Gambas existen varios tipos de datos. En la siguiente tabla podéis ver el tipo, la descripción, su valor por defecto y el tamaño que ocupan en la memoria:</p>
+            <br>
+            
+            <table class="tabla-variables">
+                <thead>
+                    <tr>
+                        <th>Tipo de dato</th>
+                        <th>Descripción</th>
+                        <th>Valor por defecto</th>
+                        <th>Tamaño en memoria</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span style="color: yellow;">Boolean</span></td>
+                        <td>Verdadero o falso.</td>
+                        <td>FALSE</td>
+                        <td>1 byte</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color: yellow;">Byte</span></td>
+                        <td>0...255</td>
+                        <td>0</td>
+                        <td>1 byte</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color: yellow;">Short</span></td>
+                        <td>-32.768...+32.767</td>
+                        <td>0</td>
+                        <td>2 bytes</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color: yellow;">Integer</span></td>
+                        <td>-2.147.483.648...+2.147.483.647</td>
+                        <td>0</td>
+                        <td>4 bytes</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color: yellow;">Long</span></td>
+                        <td>-9.223.372.036.854.775.808...+9.223.372.036.854.775.807</td>
+                        <td>0</td>
+                        <td>8 bytes</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color: yellow;">Single</span></td>
+                        <td>Como el tipo float de C.</td>
+                        <td>0.0</td>
+                        <td>4 bytes</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color: yellow;">Float</span></td>
+                        <td>Como el tipo double de C.</td>
+                        <td>0.0</td>
+                        <td>8 bytes</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color: yellow;">Date</span></td>
+                        <td>Fecha y hora, cada una almacenada en un entero.</td>
+                        <td>NULL</td>
+                        <td>8 bytes</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color: yellow;">String</span></td>
+                        <td>Una cadena con un número variable de caracteres.</td>
+                        <td>NULL</td>
+                        <td>4 bytes</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color: yellow;">Variant</span></td>
+                        <td>Cualquier tipo de dato.</td>
+                        <td>NULL</td>
+                        <td>12 bytes</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color: yellow;">Object</span></td>
+                        <td>Referencia anónima a un objeto.</td>
+                        <td>NULL</td>
+                        <td>4 bytes</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color: yellow;">Pointer</span></td>
+                        <td>Una dirección de memoria.</td>
+                        <td>0</td>
+                        <td>4 bytes en 32 bits.<br>8 bytes en 64 bits.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <br><br>
+
+            <span style="color: black;"><strong>NOTA:</strong> <em>(En otros lenguajes de programacion (como mi querdio R) existe el tipo de dato NULL, dato nulo. Sirve para hacer operaciones donde al final queremos que regrese a nada, entre otras cosas.)</em> </span>
+
+            <br><br>
+            <p>
+                Para más información visite este enlace:<br>
+                <a href="http://gambasdoc.org/help/lang/type?en" style="color: yellow;"><em>http://gambasdoc.org/help/lang/type?en</em></a>
+            </p>
+        </section>
+
+        <br>
+
+        <section>
+            <h4 style="color: yellow;">Siguiendo con el ejemplo:</h4>
+            <p>
+                Variable: <span style="color: yellow;">nombre</span><br>
+                Almacena: cadena de caracteres<br>
+                Tipo: <span style="color: yellow;">String</span>
+            </p>
+            <p>
+                Variable: <span style="color: yellow;">edad</span><br>
+                Almacena: números enteros<br>
+                Tipo: <span style="color: yellow;">Integer</span>
+            </p>
+        </section>
+    
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Leyes de Morgan</h4>
+            <p>Como tal el teorema y las leyes de De Morgan se utilizan en el álgebra booleana para encontrar la equivalencia de las funciones NAND y NOR como complementos de AND y OR, es importante aprenderlas ya que el algebra boobleana esta muy relacionada con la programacion.</p>
+            <p>(Estas leyes son muy famosas y practicamente cualquier ciencia las necesita, ya han sido explicadas en otros cursos de esta pagina, como el probailidad y estadistica, esta vez las veremos enfocadas a la programacion.)</p>
+            <p style="color: black;"><strong>NOTA:</strong> <em>(Este tema es un pequeño adelanto mas adelante lo produndizaremos.)</em></p>
+            <br>
+            <p>
+                <span style="color: yellow;">¿Que son?</span>
+                Las Leyes de Morgan son reglas de lógica booleana que permiten transformar y simplificar condiciones matemáticas o condicionales. En Gambas 3, donde utilizas los operadores lógicos NOT, AND y OR, estas leyes son fundamentales para escribir sentencias If más limpias, legibles y libres de errores de lógica invertida.
+            </p>
+            <br>
+
+            <p>
+                <span style="color: yellow;">1.-</span> (A AND B)' = A' OR B' <br>
+                <span style="color: yellow;">2.-</span> (A OR B)' = A' AND B'
+            </p>
+
+            <br><br>
+            <p>
+                <span style="color: yellow;">Primera ley: negacion de un AND</span> La negación de una conjunción (AND) equivale a la disyunción (OR) de las negaciones individuales. Fórmula: NOT (A AND B) = (NOT A) OR (NOT B)
+            </p>
+            <pre><code>
+    ' Condición original (Difícil de procesar mentalmente)
+    If Not (bEsAdmin And bEsTemporal) Then
+        Print "El usuario tiene un perfil válido para esta acción"
+    Endif
+
+    ' Aplicando la Ley de Morgan (Más intuitivo)
+    If (Not bEsAdmin) Or (Not bEsTemporal) Then
+        Print "El usuario tiene un perfil válido para esta acción"
+    Endif
+            </code></pre>
+
+            <br><br>
+            <p>
+                <span style="color: yellow;">Segunda Ley: La negación de un OR</span> La negación de una disyunción (OR) equivale a la conjunción (AND) de las negaciones individuales. Fórmula: NOT (A OR B) = (NOT A) AND (NOT B)
+            </p>
+
+            <pre><code>
+    ' Condición original
+    If Not (bArchivoOculto Or bArchivoSistema) Then
+        Print "Procesando el archivo..."
+    Endif
+
+    ' Aplicando la Ley de Morgan
+    If (Not bArchivoOculto) And (Not bArchivoSistema) Then
+        Print "Procesando el archivo..."
+    Endif            
+            </code></pre>
+        </section>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br>
+
+        <section>
+            <p>Por que este es un capitulo sobre tipos de datos y leyes de morgan, debemos de resolver y entender ejercicios sobre estos temas, pero aun asi es importante hacer "ejercicios generales" para mantener la diciplina y seguir avanzado.</p>
+            <br>
+
+            <h4 style="color: yellow;"><strong>Ejemplo 1</strong> <em>Scripts para cada tipo de dato:</em></h4>
+            <p>En este script declaramos, asignamos e imprimimos los tipos de datos más utilizados en Gambas 3, además de una constante, para observar cómo se comportan en consola:</p>
+
+            <pre><code>
+' Gambas module file
+
+Public Const GRAVEDAD As Float = 9.81
+
+Public Sub Main()
+
+  Dim activo As Boolean = True
+  Dim edad As Byte = 19
+  Dim temperatura As Short = -15
+  Dim poblacion As Integer = 1250000
+  Dim distanciaEstelar As Long = 9460730472580
+  Dim precio As Single = 49.99
+  Dim piPreciso As Float = 3.1415926535
+  Dim fechaHoy As Date = Now()
+  Dim usuario As String = "Andres"
+  Dim comodin As Variant = "Puedo ser texto o numero"
+
+  Print "=== DEMOSTRACION DE TIPOS DE DATOS ==="
+  Print "Boolean: " & activo
+  Print "Byte: " & edad
+  Print "Short: " & temperatura
+  Print "Integer: " & poblacion
+  Print "Long: " & distanciaEstelar
+  Print "Single: " & precio
+  Print "Float: " & piPreciso
+  Print "Date: " & fechaHoy
+  Print "String: " & usuario
+  Print "Variant (texto): " & comodin
+
+  comodin = 2026
+  Print "Variant (ahora entero): " & comodin
+  Print "Constante GRAVEDAD: " & GRAVEDAD
+
+End
+            </code></pre>
+
+            <br><br>
+            <h4 style="color: yellow;"><strong>Ejemplo 2</strong> <em>Usar las leyes de morgan en sentencias IF:</em></h4>
+            <p>Supongamos un sistema de acceso a un laboratorio. Solo se permite entrar si el usuario <span style="color: yellow;">NO</span> está sancionado y <span style="color: yellow;">NO</span> tiene el acceso vencido. Veamos cómo evaluar esto comprobando ambas formas de la Segunda Ley de Morgan:</p>
+
+            <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+  Dim sancionado As Boolean = False
+  Dim accesoVencido As Boolean = False
+
+  Print "=== CONTROL DE ACCESO AL LABORATORIO ==="
+
+  ' Forma 1: Negando el OR completo -> Not (A Or B)
+  If Not (sancionado Or accesoVencido) Then
+    Print "[Forma 1] Acceso permitido."
+  Else
+    Print "[Forma 1] Acceso denegado."
+  Endif
+
+  ' Forma 2: Aplicando Ley de Morgan -> (Not A) And (Not B)
+  If (Not sancionado) And (Not accesoVencido) Then
+    Print "[Forma 2] Acceso permitido (Logica equivalente)."
+  Else
+    Print "[Forma 2] Acceso denegado."
+  Endif
+
+End
+            </code></pre>
+            <p>Ambos bloques arrojan exactamente el mismo resultado, pero la <span style="color: yellow;">Forma 2</span> es mucho más clara al leerla: <em>"Si no está sancionado Y su acceso no está vencido, entonces entra"</em>.</p>
+
+            <br><br>
+            <h4 style="color: yellow;"><strong>Ejemplo 3</strong> <em>Calcular potencias (ejemplo general):</em></h4>
+            <p>Escriba un programa que solicite al usuario dos números: una base (b) y un exponente entero positivo (n). El programa debe calcular el valor de b^n utilizando exclusivamente una estructura repetitiva (Para / For) y multiplicaciones sucesivas, sin emplear funciones ni operadores directos de exponenciación para el cálculo principal.</p>
+            <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+  Dim resultado As Float
+  Dim expo, ciclo, base As Byte
+
+  Print "Este programa calcula base y exponente de numeros enteros positivos"
+
+  Print "Dame tu base: ";
+  Input base
+
+  Print "Dame tu exponente: ";
+  Input expo
+
+  Print "Los valores recibidos son: base = " & base & ", exponente = " & expo
+
+  resultado = 1
+
+  For ciclo = 1 To expo
+    resultado = resultado * base
+  Next
+
+
+  Print "Resultado: " & resultado
+  Print "Verificacion: " & (base ^ expo)
+
+End
+            </code></pre>
+            <br><br>
+
+            <center><img class="marco-morado Ejemplo3" src="./CapituloExtra02/Ejemplo3.png" alt=""></center>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Selección óptima de tipos de datos</h4>
+            <p>Indica qué tipo de dato en Gambas 3 elegirías para optimizar memoria en los siguientes casos y declara las variables correspondientes:</p>
+            <p>
+                <span style="color: yellow;">a)</span> La edad de una persona (rango de 0 a 120).<br>
+                <span style="color: yellow;">b)</span> Si un sensor de temperatura está encendido o apagado.<br>
+                <span style="color: yellow;">c)</span> El saldo de una cuenta bancaria con centavos.<br>
+                <span style="color: yellow;">d)</span> El nombre completo de un alumno.<br>
+                <span style="color: yellow;">e)</span> La velocidad de la luz en m/s como valor fijo que nunca cambia.
+            </p>
+
+            <br>
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Simplificación con Leyes de Morgan</h4>
+            <p>Reescribe las siguientes condiciones de Gambas 3 aplicando las Leyes de Morgan para eliminar el <code>Not</code> externo y comprobarlas en un script pequeño:</p>
+            <p>
+                <span style="color: yellow;">a)</span> <code>If Not (edad &lt; 18 Or tieneMultas) Then</code><br>
+                <span style="color: yellow;">b)</span> <code>If Not (usuarioActivo And claveCorrecta) Then</code><br>
+                <span style="color: yellow;">c)</span> <code>If Not (temperatura &gt; 80 Or presion &gt; 50) Then</code>
+            </p>
+
+            <br>
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Ejercicio general de consola: Calculadora de Factorial</h4>
+            <p>Siguiendo la lógica del <span style="color: yellow;">Ejemplo 3</span>, escribe un programa en Gambas 3 que pida al usuario un número entero positivo (usa el tipo de dato adecuado) y calcule su factorial (n!) utilizando un ciclo <span style="color: yellow;">For...Next</span>. Recuerda que el resultado crece muy rápido, así que elige un tipo de dato numérico con suficiente capacidad en memoria (como <span style="color: yellow;">Long</span> o <span style="color: yellow;">Float</span>) para evitar desbordamientos.</p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>Comprender los tipos de datos es vital, ya que asignar correctamente las variables no solo nos ayuda a estructurar de manera lógica la información (saber diferenciar texto de números enteros o direcciones de memoria), sino que también es fundamental para la optimización y administración de los recursos y la memoria de nuestro sistema operativo. Sumado a las Leyes de Morgan, ahora cuentas con las bases para escribir condiciones limpias y programas eficientes.</p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./CapituloExtraGambas03.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

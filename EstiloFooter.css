@@ -1,0 +1,28 @@
+
+
+/* MUY UTIL PARA CREDITOS O NOTAS DE AUTOR */
+
+
+footer {
+    margin-top: 50px;
+    padding-bottom: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-box {
+    width: 60%;
+    max-width: 700px;
+    padding: 15px;
+    /* Borde amarillo muy delgado */
+    border: 1px solid rgba(255, 255, 0, 0.4); 
+    background-color: #3a3045; /* Color similar a tus filas de tabla */
+    text-align: left;
+}
+
+.footer-box p {
+    margin: 5px 0;
+    font-size: 0.8em;
+    color: #ffff00; /* Texto amarillo para el footer */
+    text-align: center; /* Sobreescribe el justify del main */
+}

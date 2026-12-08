@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ordenamiento con el algoritmo Quick-Sort en un arreglo.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-QuickSort / Noviembre-27-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>En este capítulo damos el salto de los ordenamientos básicos cuadráticos a uno de los algoritmos más rápidos y utilizados en la historia de la computación: <span class="keyword">Quick-Sort (Ordenamiento Rápido)</span>. Entenderemos la filosofía "Divide y Vencerás", el papel del pivote, su trazado en memoria y lo implementaremos paso a paso sobre un arreglo en Gambas 3.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: Rompiendo la barrera del O(n²)
+                <br><span class="keyword">2.- </span> Teoría: Cómo funciona Quick-Sort
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> El enfoque "Divide y Vencerás" y la recursividad
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> El Pivote y la Partición (Esquema de Lomuto)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Traza completa paso a paso en memoria
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Complejidad Temporal y Espacial (Mejor, Promedio y Peor caso)
+                <br><span class="keyword">3.- </span> Ejemplos prácticos en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: Funciones base de Quick-Sort y Partición en un arreglo
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: Programa completo con captura de datos y contador de pasos
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: Comparación con el método nativo .Sort() de Gambas 3
+                <br><span class="keyword">4.- </span> Ejercicios propuestos
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: Rompiendo la barrera del O(n²)</h4>
+            <p>Algoritmos como Burbuja o el Ordenamiento por Selección son muy útiles para aprender a manipular índices en un arreglo, pero tienen un techo muy duro: su complejidad es <span class="keyword">O(n²)</span>. Con 100 elementos funcionan al instante, pero si intentas ordenar un arreglo de 100,000 registros harán cerca de <span class="keyword">5,000 millones de comparaciones</span>.</p>
+            <p>En 1959, el informático británico <span class="keyword">Tony Hoare</span> diseñó una alternativa brillante llamada <span class="keyword">Quick-Sort</span>. En lugar de recorrer todo el arreglo buscando un mínimo cada vez, Quick-Sort parte el problema en pedazos cada vez más pequeños y los ordena por separado. El resultado es un algoritmo de complejidad promedio <span class="keyword">O(n log n)</span> que ordena en la misma memoria del arreglo (<em>in-place</em>) y que, en la práctica, suele ser más rápido que la mayoría de métodos generales.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. La filosofía "Divide y Vencerás"</h4>
+            <p>Quick-Sort se apoya en tres acciones simples que se repiten mediante <span class="keyword">recursividad</span> (una subrutina que se llama a sí misma sobre tramos cada vez más cortos del arreglo):</p>
+            <p>
+                <span class="keyword">1.- Elegir un Pivote:</span> Seleccionamos un elemento del tramo actual del arreglo para usarlo como punto de referencia (por ejemplo, el último elemento del tramo).
+                <br><br>
+                <span class="keyword">2.- Particionar (Reorganizar):</span> Recorremos el arreglo y acomodamos los elementos alrededor del pivote de forma que:
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Todos los números <span class="keyword">menores o iguales</span> al pivote queden a su izquierda.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Todos los números <span class="keyword">mayores</span> al pivote queden a su derecha.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Al terminar este paso, <span class="keyword">el pivote queda en su posición final definitiva</span> y ya no tendrá que moverse.
+                <br><br>
+                <span class="keyword">3.- Recursión (Vencer):</span> Volvemos a aplicar el mismo procedimiento al sub-arreglo de la izquierda (<code>izq</code> hasta <code>posPivote - 1</code>) y al sub-arreglo de la derecha (<code>posPivote + 1</code> hasta <code>der</code>).
+            </p>
+            <p><span class="keyword">Caso base (Condición de paro):</span> Cuando un sub-arreglo tiene 1 solo elemento o está vacío (<code>izq &gt;= der</code>), ya está ordenado por definición y la recursión se detiene.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Cómo funciona la Partición (Esquema de Lomuto)</h4>
+            <p>El corazón de Quick-Sort no es la recursividad —que ocupa apenas 4 líneas—, sino la función <span class="keyword">Particionar</span>. Existen dos formas clásicas de escribirla: el esquema de <em>Hoare</em> y el esquema de <span class="keyword">Lomuto</span>. Usaremos Lomuto porque es directo, limpio y fácil de rastrear en papel:</p>
+            <p>
+                <span class="keyword">- pivote = datos[der]:</span> Tomamos el elemento del extremo derecho como referencia.
+                <br><br>
+                <span class="keyword">- Índice frontera (i = izq - 1):</span> Marca hasta dónde llega la "zona de los menores". Empieza un paso antes del inicio porque al principio no hemos encontrado ningún número menor al pivote.
+                <br><br>
+                <span class="keyword">- Índice explorador (j):</span> Recorre desde <code>izq</code> hasta <code>der - 1</code>. Cada vez que <code>datos[j] &lt;= pivote</code>, avanzamos la frontera (<code>i = i + 1</code>) e intercambiamos <code>datos[i]</code> con <code>datos[j]</code>.
+                <br><br>
+                <span class="keyword">- Colocación final del pivote:</span> Al terminar el bucle, intercambiamos <code>datos[i + 1]</code> con <code>datos[der]</code> (el pivote) y devolvemos <code>i + 1</code> como el índice definitivo del pivote.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Traza paso a paso en memoria</h4>
+            <p>Veamos cómo Quick-Sort ordena el arreglo <code>[24, 9, 31, 14, 5, 19]</code> (índices del <code>0</code> al <code>5</code>):</p>
+
+<pre><code>Arreglo inicial:  [ 24, 9, 31, 14, 5, 19 ]
+
+--- LLAMADA 1: Particionar(0, 5) | pivote = 19 | i = -1 ---
+  j = 0 (24 &lt;= 19? No)  -&gt; [ 24, 9, 31, 14, 5, 19 ]
+  j = 1 ( 9 &lt;= 19? Sí)  -&gt; i = 0, swap(0, 1) -&gt; [ 9, 24, 31, 14, 5, 19 ]
+  j = 2 (31 &lt;= 19? No)  -&gt; [ 9, 24, 31, 14, 5, 19 ]
+  j = 3 (14 &lt;= 19? Sí)  -&gt; i = 1, swap(1, 3) -&gt; [ 9, 14, 31, 24, 5, 19 ]
+  j = 4 ( 5 &lt;= 19? Sí)  -&gt; i = 2, swap(2, 4) -&gt; [ 9, 14, 5, 24, 31, 19 ]
+  Fin de j: swap(i+1, der) =&gt; swap(3, 5)
+  Resultado:      [ 9, 14, 5 | 19 | 31, 24 ]
+- El 19 quedó fijo en índice [3]. Ahora se divide en dos ramas:
+
+--- RAMA IZQUIERDA: QuickSort(0, 2) -&gt; [ 9, 14, 5 ] ---
+  Particionar(0, 2) | pivote = 5 | i = -1
+  Ningún elemento es &lt;= 5 -&gt; swap(0, 2)
+  Resultado:      [ 5 | 14, 9 ]   (El 5 queda fijo en índice [0])
+
+  Sub-rama derecha: QuickSort(1, 2) -&gt; [ 14, 9 ]
+  Particionar(1, 2) | pivote = 9 -&gt; swap(1, 2)
+  Resultado:      [ 5, 9, 14 ]
+
+--- RAMA DERECHA: QuickSort(4, 5) -&gt; [ 31, 24 ] ---
+  Particionar(4, 5) | pivote = 24 -&gt; swap(4, 5)
+  Resultado:      [ 24, 31 ]
+
+ARREGLO FINAL ORDENADO: [ 5, 9, 14, 19, 24, 31 ]</code></pre>
+            <br>
+            <p>Observa lo que ocurrió tras la primera partición: ninguno de los números de la izquierda (<code>9, 14, 5</code>) volverá a compararse contra los números de la derecha (<code>31, 24</code>). Ahí es donde Quick-Sort ahorra millones de operaciones.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Complejidad Algorítmica (Big O) y el riesgo del Peor Caso</h4>
+            <p>El rendimiento de Quick-Sort depende directamente de qué tan balanceadas queden las mitades después de elegir el pivote:</p>
+            <table>
+                <tr>
+                    <th>Escenario</th>
+                    <th>Complejidad</th>
+                    <th>¿Cuándo ocurre?</th>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Mejor caso (Tiempo)</span></td>
+                    <td><span class="keyword">O(n log n)</span></td>
+                    <td>El pivote cae cerca de la mediana y parte el arreglo en dos mitades equilibradas.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Caso promedio (Tiempo)</span></td>
+                    <td><span class="keyword">O(n log n)</span></td>
+                    <td>Con datos aleatorios o desordenados; las particiones son lo bastante equilibradas en promedio.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Peor caso (Tiempo)</span></td>
+                    <td><span class="keyword">O(n²)</span></td>
+                    <td>Si el arreglo <span class="keyword">ya está ordenado</span> (o al revés) y se elige el último elemento como pivote, una mitad queda vacía y la otra con <code>n - 1</code> elementos.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Memoria (Espacio)</span></td>
+                    <td><span class="keyword">O(log n)</span></td>
+                    <td>No crea arreglos copia, pero cada llamada recursiva ocupa espacio en la pila de llamadas (<em>Call Stack</em>). En el peor caso puede crecer a <code>O(n)</code>.</td>
+                </tr>
+            </table>
+            <br>
+            <p><em>¿Cómo evitar el peor caso?</em> Basta con no elegir siempre el último elemento de forma fija: si escoges el pivote al azar (<code>Rand(izq, der)</code>) o usas la mediana de tres (primero, centro y último) y lo mueves al final antes de particionar, el peor caso prácticamente desaparece.</p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: Implementación limpia de Quick-Sort en Gambas 3</h4>
+            <p>Este bloque contiene la lógica pura del algoritmo dividida en dos subrutinas: <code>QuickSort</code> (controla las llamadas recursivas) y <code>Particionar</code> (reacomoda el segmento y devuelve la posición final del pivote).</p>
+
+<pre><code>' Subrutina recursiva principal: ordena el tramo [izq .. der] del arreglo
+Public Sub QuickSort(datos As Integer[], izq As Integer, der As Integer)
+
+    Dim posPivote As Integer
+
+    ' Caso base: solo continuamos si el tramo tiene al menos 2 elementos
+    If izq &lt; der Then
+        ' 1. Particionamos el arreglo y obtenemos la posición definitiva del pivote
+        posPivote = Particionar(datos, izq, der)
+
+        ' 2. Ordenamos recursivamente la mitad izquierda (menores al pivote)
+        QuickSort(datos, izq, posPivote - 1)
+
+        ' 3. Ordenamos recursivamente la mitad derecha (mayores al pivote)
+        QuickSort(datos, posPivote + 1, der)
+    Endif
+
+End
+
+' Esquema de partición de Lomuto
+Public Function Particionar(datos As Integer[], izq As Integer, der As Integer) As Integer
+
+    Dim pivote As Integer
+    Dim i As Integer
+    Dim j As Integer
+    Dim aux As Integer
+
+    ' Elegimos el último elemento del tramo como pivote
+    pivote = datos[der]
+    i = izq - 1
+
+    For j = izq To der - 1
+        ' Si el elemento actual es menor o igual al pivote, lo movemos a la zona izquierda
+        If datos[j] &lt;= pivote Then
+            i = i + 1
+
+            ' Intercambio entre datos[i] y datos[j]
+            aux = datos[i]
+            datos[i] = datos[j]
+            datos[j] = aux
+        Endif
+    Next
+
+    ' Colocamos el pivote en medio de ambas zonas (posición i + 1)
+    aux = datos[i + 1]
+    datos[i + 1] = datos[der]
+    datos[der] = aux
+
+    Return i + 1
+
+End</code></pre>
+            <br>
+            <p><em>Nota de Gambas 3:</em> Igual que en Selection Sort, puedes reemplazar los bloques de intercambio con <code>aux</code> por la instrucción nativa <code>Swap datos[i], datos[j]</code>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: Programa completo en consola con captura de datos y métricas</h4>
+            <p>Ahora armemos un módulo ejecutable completo (<code>Main.module</code>) que permite al usuario ingresar el tamaño del arreglo, captura los datos por teclado, ordena con Quick-Sort e imprime cuántas comparaciones e intercambios necesitó:</p>
+
+<pre><code>' Gambas module file (Main.module)
+
+Private iComparaciones As Long = 0
+Private iIntercambios As Long = 0
+
+Public Sub Main()
+
+    Dim datos As New Integer[]
+    Dim n As Integer
+    Dim k As Integer
+    Dim sEntrada As String
+    Dim valor As Integer
+
+    Print "=== ORDENAMIENTO QUICK-SORT EN GAMBAS 3 ==="
+    Print "¿Cuántos números quieres ingresar en el arreglo?"
+    Input sEntrada
+
+    Try n = CInt(sEntrada)
+    If Error Or n &lt;= 0 Then
+        Print "Error: Ingresa un tamaño entero positivo."
+        Return
+    Endif
+
+    ' 1. Captura de elementos del arreglo dinámico
+    For k = 0 To n - 1
+        Print "Elemento ["; k; "]: ";
+        Input sEntrada
+        Try valor = CInt(sEntrada)
+        If Error Then
+            Print "Valor inválido, se guardará 0 por defecto."
+            valor = 0
+        Endif
+        datos.Add(valor)
+    Next
+
+    Print ""
+    Print "Arreglo original:"
+    MostrarArreglo(datos)
+
+    ' 2. Reiniciamos contadores y lanzamos QuickSort desde 0 hasta datos.Max
+    iComparaciones = 0
+    iIntercambios = 0
+    QuickSort(datos, 0, datos.Max)
+
+    ' 3. Resultados
+    Print ""
+    Print "Arreglo ordenado con Quick-Sort:"
+    MostrarArreglo(datos)
+    Print ""
+    Print "Métricas de ejecución:"
+    Print " - Comparaciones realizadas: "; iComparaciones
+    Print " - Intercambios realizados:  "; iIntercambios
+
+End
+
+Public Sub QuickSort(datos As Integer[], izq As Integer, der As Integer)
+
+    Dim posPivote As Integer
+
+    If izq &lt; der Then
+        posPivote = Particionar(datos, izq, der)
+        QuickSort(datos, izq, posPivote - 1)
+        QuickSort(datos, posPivote + 1, der)
+    Endif
+
+End
+
+Public Function Particionar(datos As Integer[], izq As Integer, der As Integer) As Integer
+
+    Dim pivote As Integer
+    Dim i As Integer
+    Dim j As Integer
+
+    pivote = datos[der]
+    i = izq - 1
+
+    For j = izq To der - 1
+        iComparaciones = iComparaciones + 1
+        If datos[j] &lt;= pivote Then
+            i = i + 1
+            If i &lt;&gt; j Then
+                Swap datos[i], datos[j]
+                iIntercambios = iIntercambios + 1
+            Endif
+        Endif
+    Next
+
+    If (i + 1) &lt;&gt; der Then
+        Swap datos[i + 1], datos[der]
+        iIntercambios = iIntercambios + 1
+    Endif
+
+    Return i + 1
+
+End
+
+Public Sub MostrarArreglo(datos As Integer[])
+
+    Dim k As Integer
+
+    Print "[ ";
+    For k = 0 To datos.Max
+        Print datos[k];
+        If k &lt; datos.Max Then Print ", ";
+    Next
+    Print " ]"
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: ¿Qué usa Gambas 3 por dentro con .Sort()?</h4>
+            <p>Cuando en un proyecto real llamas a <code>datos.Sort()</code>, Gambas 3 ejecuta internamente un algoritmo de ordenamiento compilado en C (una variante optimizada basada en Quick-Sort / TimSort según la versión del intérprete):</p>
+
+<pre><code>Public Sub PruebaNativa()
+
+    Dim datos As Integer[] = [24, 9, 31, 14, 5, 19]
+
+    datos.Sort(gb.Ascent)   ' Orden ascendente (menor a mayor)
+    datos.Sort(gb.Descent)  ' Orden descendente (mayor a menor)
+
+End</code></pre>
+            <br>
+            <p>En producción conviene usar <code>datos.Sort()</code> porque corre a velocidad de código máquina nativo en C. Sin embargo, programar tu propio Quick-Sort te da la capacidad de ordenar <span class="keyword">arreglos paralelos</span> (por ejemplo, ordenar calificaciones moviendo al mismo tiempo el nombre del alumno correspondiente), ordenar sub-rangos específicos o implementar criterios personalizados.</p>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Ejercicios propuestos de Quick-Sort</h4>
+            <p>
+                <span class="keyword">Ejercicio 1: Quick-Sort descendente</span>
+                <br>Modifica el Ejemplo 2 para que el programa ordene el arreglo de <span class="keyword">mayor a menor</span>. Pista: solo necesitas cambiar un único operador de comparación dentro de <code>Particionar</code>.
+                <br><br>
+                <span class="keyword">Ejercicio 2: Blindaje contra el Peor Caso (Pivote Aleatorio)</span>
+                <br>Antes de la línea <code>pivote = datos[der]</code> en <code>Particionar</code> (llamando antes a <code>Randomize</code> en <code>Main()</code>), genera un índice aleatorio con <code>idxAzar = Rand(izq, der)</code> e intercambia <code>Swap datos[idxAzar], datos[der]</code>. Luego prueba tu programa con un arreglo de 2,000 números <span class="keyword">ya ordenados</span> y compara el número de comparaciones con y sin pivote aleatorio.
+                <br><br>
+                <span class="keyword">Ejercicio 3: Carrera real (Selection Sort vs Quick-Sort)</span>
+                <br>Crea un programa en Gambas 3 que llene dos arreglos idénticos con <span class="keyword">10,000 números aleatorios</span> (<code>Rand(1, 50000)</code>). Ordena el primero con Selection Sort y el segundo con <code>QuickSort</code>. Usa la función <code>Timer</code> de Gambas 3 antes y después de cada llamada para medir cuántos segundos tarda cada algoritmo en tu computadora.
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                <span class="keyword">Quick-Sort</span> muestra cómo un buen diseño algorítmico supera por mucho a la fuerza bruta. En lugar de comparar todos contra todos en <code>O(n²)</code>, divide el arreglo alrededor de un <span class="keyword">pivote</span>, fija ese elemento en su lugar definitivo y delega el resto a la recursividad hasta alcanzar un rendimiento promedio de <span class="keyword">O(n log n)</span> sin desperdiciar memoria en copias adicionales.
+            </p>
+            <p>
+                Dominar cómo se particiona un arreglo con dos índices (<code>i</code> y <code>j</code>), entender el caso base de la recursión y saber proteger el algoritmo contra arreglos ya ordenados con un pivote aleatorio te coloca en otro nivel como programador. Haz la carrera del Ejercicio 3 contra el Ordenamiento por Selección para ver con tus propios ojos la diferencia en tiempo real.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./GrimorioProgramacionParaGentePractica.html">← Volver al Menú del Curso</a>
+        </div>
+
+    </main>
+</body>
+</html>

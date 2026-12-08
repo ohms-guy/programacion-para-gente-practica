@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Introducción a los algoritmos de ordenamiento.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-IntroOrdenamiento / Noviembre-27-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Antes de memorizar bucles específicos como Burbuja, Selección o Quick-Sort, necesitamos entender el panorama completo. En este capítulo veremos qué significa formalmente ordenar datos, por qué es una de las operaciones más críticas de la informática, qué criterios técnicos diferencian a un algoritmo de otro y cuáles son las piezas básicas que todos comparten en Gambas 3.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: ¿Por qué ordenar es tan importante?
+                <br><span class="keyword">2.- </span> Teoría: Anatomía de los algoritmos de ordenamiento
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Definición formal, criterio de orden y clave (Key)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Las 3 operaciones primitivas (Comparación, Intercambio y Desplazamiento)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Criterios de clasificación (Complejidad, Memoria In-Place, Estabilidad, Adaptabilidad)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ordenamiento Interno (RAM) vs Externo (Disco)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Tabla comparativa de los algoritmos clásicos
+                <br><span class="keyword">3.- </span> Ejemplos prácticos en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: El intercambio (Swap) y cómo verificar si un arreglo ya está ordenado
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: El poder de tener datos ordenados (Mínimo, Máximo, Mediana y .Sort)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: Estabilidad y clave de ordenamiento en registros
+                <br><span class="keyword">4.- </span> Ejercicios propuestos
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <img class="decora marco-morado" src="./CapituloExtra10/anima.gif" alt="">
+            <h4>Introducción: ¿Por qué ordenar es tan importante?</h4>
+            <p>Imagina que te entregan un diccionario de 50,000 palabras, pero todas las páginas fueron revueltas al azar antes de encuadernarlo. Si quieres buscar la definición de "algoritmo", no tendrías más remedio que leer hoja por hoja desde el principio hasta tener suerte. Ahora imagina el mismo diccionario en orden alfabético: abres a la mitad, descartas lo que no sirve y encuentras la palabra en segundos.</p>
+            <p>En computación ocurre exactamente lo mismo. <span class="keyword">Ordenar datos</span> no sirve únicamente para que una tabla se vea bonita en pantalla; es el paso previo que desbloquea la eficiencia de la mayoría del software moderno:</p>
+            <p>
+                <span class="keyword">- Búsedas ultrarrápidas:</span> Pasar de buscar en un arreglo desordenado en <code>O(n)</code> a usar Búsqueda Binaria en <code>O(log n)</code>.
+                <br><span class="keyword">- Detección de duplicados:</span> En una lista ordenada, todos los elementos repetidos quedan pegados uno al lado del otro.
+                <br><span class="keyword">- Estadística y análisis:</span> Encontrar el mínimo, el máximo, la mediana, los percentiles o el "Top 10" se vuelve directo.
+                <br><span class="keyword">- Uso cotidiano real:</span> Cada vez que ordenas archivos por fecha en Linux, filtras productos por precio, consultas una base de datos con <code>ORDER BY</code> o ves una tabla de puntuaciones en un videojuego, un algoritmo de ordenamiento está trabajando detrás.
+            </p>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Definición formal, dirección y clave de ordenamiento</h4>
+            <p>Formalmente, un <span class="keyword">algoritmo de ordenamiento</span> recibe una secuencia de <code>n</code> elementos <code>[a₀, a₁, a₂, ..., aₙ₋₁]</code> y devuelve una <span class="keyword">permutación</span> (reacomodo exacto de esos mismos elementos, sin perder ni inventar datos) que cumple una regla de orden:</p>
+            <p>
+                <span class="keyword">Orden Ascendente (Menor a mayor):</span> <code>a₀ &lt;= a₁ &lt;= a₂ &lt;= ... &lt;= aₙ₋₁</code> (ejemplo: <code>2, 5, 9, 14</code> o <code>"Ana", "Luis", "Sofía"</code>).
+                <br><br>
+                <span class="keyword">Orden Descendente (Mayor a menor):</span> <code>a₀ &gt;= a₁ &gt;= a₂ &gt;= ... &gt;= aₙ₋₁</code> (ejemplo: <code>100, 85, 70, 42</code>).
+            </p>
+            <p><span class="keyword">¿Qué es la Clave (Key)?</span> Cuando ordenas solo números enteros, el número mismo es el criterio. Pero en sistemas reales ordenas <span class="keyword">registros completos</span> (por ejemplo: un alumno con Nombre, Matrícula, Semestre y Promedio). El campo específico que usas para decidir quién va antes —como el Promedio o el Apellido— se llama <span class="keyword">clave de ordenamiento</span>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Las 3 operaciones primitivas de todo ordenamiento</h4>
+            <p>Aunque existen decenas de algoritmos de ordenamiento distintos, la mayoría de los algoritmos basados en comparaciones se construyen combinando tres movimientos elementales sobre un arreglo:</p>
+            <p>
+                <span class="keyword">1.- Comparación:</span> Evaluar dos posiciones con un operador relacional (<code>datos[i] &gt; datos[j]</code>) para decidir si violan el orden deseado. En texto, las computadoras comparan carácter por carácter usando su valor numérico ASCII/Unicode.
+                <br><br>
+                <span class="keyword">2.- Intercambio (Swap):</span> Permutar el contenido de dos casillas del arreglo. Como sobreescribir una casilla destruye su valor previo, se usa una tercera variable temporal llamada <code>aux</code> (el clásico truco de intercambiar el líquido de dos vasos usando un tercer vaso vacío).
+                <br><br>
+                <span class="keyword">3.- Desplazamiento (Shift):</span> Recorrer un bloque de elementos una casilla hacia la derecha o izquierda para abrir un hueco e insertar un valor en su lugar exacto (es la mecánica principal del Ordenamiento por Inserción).
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. ¿Cómo se clasifican y evalúan estos algoritmos?</h4>
+            <p>Si alguien te pregunta <em>"¿cuál es el mejor algoritmo de ordenamiento?"</em>, la respuesta de ingeniería suele ser: <span class="keyword">depende de tus datos y tus restricciones</span>. Para elegir correctamente se evalúan cinco propiedades:</p>
+            <p>
+                <span class="keyword">1.- Complejidad Temporal (Big O):</span> Divide al mundo en dos grandes familias:
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <span class="keyword">Elementales — O(n²):</span> Bubble-Sort, Selection Sort e Insertion Sort. Son fáciles de programar y rápidos para arreglos pequeños (decenas o pocos cientos de datos), pero se vuelven lentos a gran escala.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <span class="keyword">Eficientes — O(n log n):</span> Quick-Sort, Merge-Sort y Heap-Sort. Usan "Divide y Vencerás" o árboles para ordenar millones de elementos en fracciones de segundo. (Matemáticamente está demostrado que <code>O(n log n)</code> es el límite asintótico inferior para cualquier algoritmo basado únicamente en comparaciones).
+                <br><br>
+                <span class="keyword">2.- Uso de memoria (In-Place vs Out-of-Place):</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <span class="keyword">In-Place (En el sitio):</span> Reordena dentro del mismo arreglo original gastando memoria extra mínima, como <code>O(1)</code> o <code>O(log n)</code> (ejemplos: Bubble, Selection, Insertion, Quick-Sort).
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <span class="keyword">Out-of-Place:</span> Necesita reservar arreglos auxiliares del mismo tamaño que la entrada, <code>O(n)</code> (ejemplo: Merge-Sort clásico).
+                <br><br>
+                <span class="keyword">3.- Estabilidad (Estable vs Inestable):</span>
+                <br>Un algoritmo es <span class="keyword">estable</span> si dos registros que tienen exactamente <span class="keyword">la misma clave</span> conservan el mismo orden relativo que tenían originalmente. Imagina una lista ya ordenada alfabéticamente por nombre donde "Carlos" y "Elena" sacaron ambos <code>9.0</code>. Si reordenas por calificación con un algoritmo estable, Carlos seguirá apareciendo antes que Elena; con uno inestable, podrían intercambiarse.
+                <br><br>
+                <span class="keyword">4.- Adaptabilidad:</span>
+                <br>Un algoritmo es <span class="keyword">adaptable</span> si detecta que los datos ya están parcial o totalmente ordenados y reduce su trabajo automáticamente (por ejemplo, Insertion Sort o Bubble-Sort con bandera bajan hasta <code>O(n)</code> en datos casi ordenados, mientras que Selection Sort realiza <code>O(n²)</code> comparaciones en todos los casos).
+                <br><br>
+                <span class="keyword">5.- Ordenamiento Interno vs Externo:</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <span class="keyword">Interno:</span> Todos los datos caben completos en la memoria RAM (todo lo que hacemos con arreglos en Gambas 3).
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <span class="keyword">Externo:</span> El archivo pesa más que toda la RAM disponible (por ejemplo, 500 GB en disco) y debe ordenarse leyendo bloques desde el almacenamiento y fusionándolos (variantes de Merge-Sort externo).
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Mapa comparativo de los algoritmos clásicos</h4>
+            <p>Guarda esta tabla como acordeón de referencia para comparar los algoritmos que estudiaremos en esta unidad:</p>
+            <table>
+                <tr>
+                    <th>Algoritmo</th>
+                    <th>Mejor caso</th>
+                    <th>Promedio</th>
+                    <th>Peor caso</th>
+                    <th>Memoria</th>
+                    <th>¿Estable?</th>
+                    <th>Idea principal</th>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Bubble-Sort</span></td>
+                    <td>O(n)*</td>
+                    <td>O(n²)</td>
+                    <td>O(n²)</td>
+                    <td>O(1)</td>
+                    <td><span class="keyword">Sí</span></td>
+                    <td>Intercambia vecinos pegados hasta que los mayores flotan al final.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Selection Sort</span></td>
+                    <td>O(n²)</td>
+                    <td>O(n²)</td>
+                    <td>O(n²)</td>
+                    <td>O(1)</td>
+                    <td>No</td>
+                    <td>Busca el mínimo restante y hace un solo swap por vuelta.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Insertion Sort</span></td>
+                    <td>O(n)</td>
+                    <td>O(n²)</td>
+                    <td>O(n²)</td>
+                    <td>O(1)</td>
+                    <td><span class="keyword">Sí</span></td>
+                    <td>Inserta cada carta nueva en su lugar exacto desplazando las mayores.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Merge-Sort</span></td>
+                    <td>O(n log n)</td>
+                    <td>O(n log n)</td>
+                    <td>O(n log n)</td>
+                    <td>O(n)</td>
+                    <td><span class="keyword">Sí</span></td>
+                    <td>Divide a la mitad recursivamente y mezcla dos mitades ordenadas.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Quick-Sort</span></td>
+                    <td>O(n log n)</td>
+                    <td>O(n log n)</td>
+                    <td>O(n²)</td>
+                    <td>O(log n)</td>
+                    <td>No</td>
+                    <td>Elige un pivote, particiona menores/mayores y repite recursivamente.</td>
+                </tr>
+            </table>
+            <br>
+            <p><em>*Nota:</em> Bubble-Sort logra <code>O(n)</code> en el mejor caso únicamente cuando se implementa con bandera booleana de salida anticipada.</p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: El intercambio (Swap) y verificar si un arreglo ya está ordenado</h4>
+            <p>Antes de construir cualquier algoritmo de ordenamiento en Gambas 3, debes dominar las dos piezas más básicas: intercambiar dos elementos sin perder datos y escribir un verificador lineal <code>O(n)</code> que confirme si el orden se cumplió.</p>
+
+<pre><code>' Gambas module file (Main.module)
+
+Public Sub Main()
+
+    Dim datos As Integer[] = [10, 45, 22, 80]
+
+    Print "Antes del intercambio: "; datos[1]; " y "; datos[2]
+    Print "¿Está ordenado ascendentemente? "; EstaOrdenadoAsc(datos)
+
+    ' Intercambiamos índice 1 (45) con índice 2 (22)
+    Intercambiar(datos, 1, 2)
+
+    Print "Después del intercambio: "; datos[1]; " y "; datos[2]
+    Print "¿Está ordenado ascendentemente ahora? "; EstaOrdenadoAsc(datos)
+
+End
+
+' Operación primitiva SWAP con variable temporal
+Public Sub Intercambiar(datos As Integer[], posA As Integer, posB As Integer)
+
+    Dim aux As Integer
+
+    aux = datos[posA]
+    datos[posA] = datos[posB]
+    datos[posB] = aux
+
+    ' Nota: En Gambas 3 también puedes escribir en una sola línea:
+    ' Swap datos[posA], datos[posB]
+
+End
+
+' Verificador en O(n): recorre parejas adyacentes buscando una violación del orden
+Public Function EstaOrdenadoAsc(datos As Integer[]) As Boolean
+
+    Dim i As Integer
+
+    For i = 0 To datos.Max - 1
+        If datos[i] &gt; datos[i + 1] Then
+            Return False ' Encontró un par desordenado, no hace falta seguir
+        Endif
+    Next
+
+    Return True
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: Qué se vuelve directo cuando el arreglo está ordenado</h4>
+            <p>Mira todo lo que puedes calcular sin esfuerzo sobre una lista de calificaciones una vez que pasa por un ordenamiento (aquí usando el método incorporado <code>.Sort()</code> de Gambas 3 antes de programar nuestros propios algoritmos):</p>
+
+<pre><code>' Gambas module file
+
+Public Sub Main()
+
+    Dim calificaciones As Float[] = [8.5, 6.0, 9.5, 7.0, 10.0, 8.5, 5.5]
+    Dim copia As Float[]
+    Dim n As Integer
+    Dim mediana As Float
+
+    ' Buena práctica: .Copy() evita destruir el orden original si aún lo necesitas
+    copia = calificaciones.Copy()
+
+    ' Ordenamos de menor a mayor (ascendente)
+    copia.Sort(gb.Ascent)
+
+    n = copia.Count
+
+    ' 1. Mínimo y máximo en O(1) (están en los extremos)
+    Print "Calificación más baja (Mínimo): "; copia[0]
+    Print "Calificación más alta (Máximo): "; copia[copia.Max]
+
+    ' 2. Mediana en O(1) (el elemento justo al centro)
+    If n Mod 2 = 1 Then
+        mediana = copia[n \ 2]
+    Else
+        mediana = (copia[(n \ 2) - 1] + copia[n \ 2]) / 2
+    Endif
+    Print "Mediana del grupo: "; mediana
+
+    ' 3. Orden descendente para sacar el podio (Top 3)
+    copia.Sort(gb.Descent)
+    Print "Top 3 del grupo: "; copia[0]; ", "; copia[1]; ", "; copia[2]
+
+End</code></pre>
+            <br>
+            <p>Sin ordenar el arreglo, calcular la mediana o el Top 3 requeriría varios recorridos adicionales. Con el arreglo ordenado, el mínimo está en <code>copia[0]</code>, el máximo en <code>copia[copia.Max]</code> y la mediana cae directo en <code>n \ 2</code>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: Entendiendo la Estabilidad con un ejemplo visual</h4>
+            <p>Para que el concepto de <span class="keyword">estabilidad</span> quede claro, observa esta tabla de alumnos originalmente ordenada por orden de llegada (ID):</p>
+
+<pre><code>Lista original (ordenada por llegada):
+  (1) Ana     - 9.0
+  (2) Beto    - 7.5
+  (3) Carlos  - 9.0
+  (4) Diana   - 10.0
+
+Si ordenamos por CALIFICACIÓN (clave) de mayor a menor:
+
+  Resultado con algoritmo ESTABLE (ej. Bubble-Sort o Merge-Sort):
+    (4) Diana   - 10.0
+    (1) Ana     - 9.0    &lt;-- Ana sigue ANTES que Carlos
+    (3) Carlos  - 9.0
+    (2) Beto    - 7.5
+
+  Posible resultado con algoritmo INESTABLE (ej. Selection Sort o Quick-Sort):
+    (4) Diana   - 10.0
+    (3) Carlos  - 9.0    &lt;-- Se invirtió el orden de empate
+    (1) Ana     - 9.0
+    (2) Beto    - 7.5</code></pre>
+            <br>
+            <p>Si solo ordenas números sueltos (como <code>9</code> y <code>9</code>), la estabilidad no importa porque dos nueves son indistinguibles. Pero cuando ordenas tablas con múltiples columnas (como un reporte de hoja de cálculo o una base de datos de usuarios), preservar el orden previo en los empates es fundamental.</p>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Ejercicios propuestos de fundamentos de ordenamiento</h4>
+            <p>
+                <span class="keyword">Ejercicio 1: Detector inteligente de dirección</span>
+                <br>Escribe un programa en Gambas 3 que reciba un arreglo de enteros e imprima uno de estos cuatro diagnósticos: <code>"Ordenado Ascendente"</code>, <code>"Ordenado Descendente"</code>, <code>"Todos los elementos son iguales"</code> o <code>"Desordenado"</code>.
+                <br><br>
+                <span class="keyword">Ejercicio 2: Swap seguro con validación de fronteras</span>
+                <br>Mejora la subrutina <code>Intercambiar(datos, posA, posB)</code> del Ejemplo 1 para que verifique antes de tocar el arreglo que tanto <code>posA</code> como <code>posB</code> estén dentro del rango válido (<code>0</code> hasta <code>datos.Max</code>) y que no sean iguales entre sí. Si recibe un índice inválido, imprime un mensaje de error en lugar de colgar el programa.
+                <br><br>
+                <span class="keyword">Ejercicio 3: Contador de elementos únicos tras ordenar</span>
+                <br>Crea un arreglo con números repetidos (por ejemplo: <code>[4, 9, 2, 4, 7, 2, 9, 9, 1]</code>). Ordénalo con <code>.Sort()</code> y escribe un solo bucle <code>For</code> (complejidad <code>O(n)</code>) que imprima únicamente los valores sin repetir aprovechando que ahora los duplicados están pegados.
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Los <span class="keyword">algoritmos de ordenamiento</span> son la columna vertebral de la organización de datos en informática. Comprender que parten de tres operaciones mínimas —<span class="keyword">comparar</span>, <span class="keyword">intercambiar</span> y <span class="keyword">desplazar</span>— y aprender a juzgarlos por su <span class="keyword">complejidad Big O</span>, su uso de memoria <span class="keyword">In-Place</span>, su <span class="keyword">estabilidad</span> y su <span class="keyword">adaptabilidad</span> te da el criterio técnico para no aplicar recetas a ciegas.
+            </p>
+            <p>
+                No existe un algoritmo único que gane en todos los escenarios: algunos destacan por su simplicidad y pocos intercambios, otros por preservar empates y otros por escalar a millones de registros en <code>O(n log n)</code>. Con este mapa conceptual claro, ahora estás listo para estudiar e implementar uno por uno los algoritmos clásicos en los siguientes capítulos.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./GrimorioProgramacionParaGentePractica.html">← Volver al Menú del Curso</a>
+        </div>
+
+    </main>
+</body>
+</html>

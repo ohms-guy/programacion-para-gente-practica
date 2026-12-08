@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Programar usando Módulos y Subrutinas.</title>
+    
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;
+            height: auto;
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b;
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap022 / Diciembre-08-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+        
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Cuando un programa crece más allá de cien líneas, meter toda la lógica dentro de un solo <code>Main()</code> convierte el código en un bloque difícil de leer y depurar. En este capítulo aprenderemos a dividir un proyecto de Gambas 3 en archivos independientes llamados <span class="keyword">módulos</span> y a encapsular tareas repetitivas dentro de <span class="keyword">subrutinas</span>.</p>
+            <p>
+                <span class="keyword">1.- </span> ¿Por qué modularizar? (Divide y vencerás)
+                <br><span class="keyword">2.- </span> Subrutinas en Gambas 3: <code>Public Sub</code> vs <code>Private Sub</code>
+                <br><span class="keyword">3.- </span> Parámetros y paso por referencia (<code>ByRef</code>)
+                <br><span class="keyword">4.- </span> Módulos (<code>.module</code>): organizar el proyecto en varios archivos
+                <br><span class="keyword">5.- </span> Ejemplo práctico: Proyecto multi-módulo en consola
+                <br><span class="keyword">6.- </span> Ejercicios propuestos
+                <br><span class="keyword">7.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. ¿Por qué modularizar? (Divide y vencerás)</h4>
+            <p>Imagina que estás diseñando una máquina o un circuito electrónico: no sueldas todos los cables en una sola bola caótica; separas la fuente de poder, la etapa de sensores y la etapa de control en placas distintas. Si algo falla, sabes exactamente qué bloque revisar.</p>
+            <p>En programación ocurre lo mismo. La <span class="keyword">programación modular</span> consiste en dividir un problema grande en piezas pequeñas e independientes. En Gambas 3 esto se logra en dos niveles:</p>
+            <p>
+                <span class="keyword">- Subrutinas:</span> Bloques de código con nombre propio dentro de un archivo que ejecutan una tarea específica cada vez que los llamas.<br>
+                <span class="keyword">- Módulos:</span> Archivos separados (<code>.module</code>) que agrupan subrutinas, funciones y variables relacionadas con un mismo tema (por ejemplo: un módulo para cálculos, otro para menús y otro para validaciones).
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>2. Subrutinas en Gambas 3: Public Sub vs Private Sub</h4>
+            <p>Una <span class="keyword">subrutina</span> (declarada con <code>Sub</code>) es un procedimiento que ejecuta un conjunto de instrucciones pero <span class="keyword">no devuelve un valor</span> (a diferencia de una <code>Function</code>). Su visibilidad depende del modificador que pongas al principio:</p>
+
+            <table>
+                <tr><th>Modificador</th><th>Alcance (Scope)</th><th>Cuándo usarlo</th></tr>
+                <tr><td><span class="keyword">Public Sub</span></td><td>Visible desde cualquier módulo del proyecto.</td><td>Para el punto de entrada <code>Main()</code> o tareas que otros archivos necesiten invocar.</td></tr>
+                <tr><td><span class="keyword">Private Sub</span></td><td>Visible únicamente dentro del mismo archivo donde se declaró.</td><td>Para tareas internas auxiliares que no deben ser llamadas desde afuera.</td></tr>
+            </table>
+
+            <br>
+            <p>Sintaxis básica de una subrutina:</p>
+            <pre><code>Private Sub MostrarSeparador(titulo As String)
+    Print "=============================="
+    Print "  " &amp; titulo
+    Print "=============================="
+End</code></pre>
+
+            <p><em>Nota:</em> Puedes usar la instrucción <code>Return</code> sin ningún valor dentro de una subrutina si necesitas salir de ella antes de llegar al <code>End</code> (por ejemplo, cuando detectas un dato inválido).</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Parámetros por valor y por referencia (ByRef)</h4>
+            <p>Cuando llamas a una subrutina y le pasas variables entre paréntesis, por defecto Gambas 3 envía una <span class="keyword">copia</span> del dato (<span class="keyword">paso por valor</span>). Si la subrutina modifica ese parámetro internamente, la variable original no cambia.</p>
+            <p>Si necesitas que la subrutina modifique directamente la variable original en memoria, antepones la palabra reservada <span class="keyword">ByRef</span> (<span class="keyword">paso por referencia</span>):</p>
+
+            <pre><code>' Modifica directamente la variable que recibe
+Private Sub ReiniciarContador(ByRef contador As Integer)
+    contador = 0
+End
+
+Public Sub Main()
+    Dim intentos As Integer = 5
+
+    ReiniciarContador(ByRef intentos)
+    Print "Intentos despues de reiniciar: " &amp; intentos ' Imprime 0
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Módulos (.module): organizar el proyecto en varios archivos</h4>
+            <p>Un <span class="keyword">módulo</span> en Gambas 3 es un archivo de código estático que no necesita instanciarse como un objeto. Para crear uno en el IDE de Gambas, haz clic derecho en la carpeta <span class="keyword">Fuentes (Sources)</span> del árbol de proyecto y selecciona <span class="keyword">Nuevo -&gt; Módulo</span>.</p>
+            <p>Para llamar a una subrutina pública que vive en otro módulo, utilizas la <span class="keyword">notación de punto</span>:</p>
+            <pre><code>NombreDelModulo.NombreDeLaSubrutina(parametros)</code></pre>
+            <p>Una buena práctica en Gambas 3 es nombrar tus módulos con el prefijo <span class="keyword">M</span> o un nombre descriptivo en PascalCase (por ejemplo: <code>MMain</code>, <code>MCalculos</code>, <code>MMenu</code>) y dejar en <code>MMain</code> únicamente el control principal del flujo.</p>
+        </section>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>5. Ejemplo práctico: Proyecto multi-módulo en consola</h4>
+            <p>Supongamos que queremos crear una pequeña utilidad de taller con dos archivos: <span class="keyword">MMain.module</span> (encargado del menú y flujo) y <span class="keyword">MElectronica.module</span> (encargado de los cálculos).</p>
+
+            <br>
+            <h4>Archivo 1: MElectronica.module</h4>
+            <pre><code>' Gambas module file
+
+' Subrutina auxiliar privada: solo se usa dentro de MElectronica
+Private Sub ImprimirLinea()
+    Print "----------------------------------------"
+End
+
+' Subrutina publica: calcula voltaje con Ley de Ohm
+Public Sub CalcularVoltaje()
+    Dim corriente As Float
+    Dim resistencia As Float
+    Dim voltaje As Float
+
+    ImprimirLinea()
+    Print "Corriente (Amperes): ";
+    Input corriente
+    Print "Resistencia (Ohms): ";
+    Input resistencia
+
+    voltaje = corriente * resistencia
+    Print "Voltaje resultante: " &amp; Round(voltaje, -2) &amp; " V"
+    ImprimirLinea()
+End
+
+' Subrutina publica: calcula potencia electrica
+Public Sub CalcularPotencia()
+    Dim voltaje As Float
+    Dim corriente As Float
+
+    ImprimirLinea()
+    Print "Voltaje (Volts): ";
+    Input voltaje
+    Print "Corriente (Amperes): ";
+    Input corriente
+
+    Print "Potencia resultante: " &amp; Round(voltaje * corriente, -2) &amp; " W"
+    ImprimirLinea()
+End</code></pre>
+
+            <br>
+            <h4>Archivo 2: MMain.module</h4>
+            <pre><code>' Gambas module file
+
+Public Sub Main()
+    Dim opcion As Integer = -1
+
+    While opcion &lt;&gt; 0
+        Print ""
+        Print "=== UTILIDADES DE ELECTRONICA ==="
+        Print "1. Calcular Voltaje (V = I * R)"
+        Print "2. Calcular Potencia (P = V * I)"
+        Print "0. Salir"
+        Print "Elige una opcion: ";
+        Input opcion
+
+        Select Case opcion
+            Case 1
+                MElectronica.CalcularVoltaje()
+            Case 2
+                MElectronica.CalcularPotencia()
+            Case 0
+                Print "Saliendo del programa..."
+            Case Else
+                Print "Opcion no valida."
+        End Select
+    Wend
+End</code></pre>
+            <p>Observa lo limpio que queda <code>MMain.module</code>: si mañana necesitas corregir una fórmula o agregar un nuevo cálculo, vas directo a <code>MElectronica.module</code> sin tocar el menú principal.</p>
+        </section>
+
+        <!-- ================= MARCADOR EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Subrutina de cabecera reutilizable</h4>
+            <p>Crea un módulo llamado <code>MFormato.module</code> con una subrutina pública <code>MostrarTitulo(texto As String, ancho As Integer)</code> que imprima una línea de asteriscos del tamaño indicado por <code>ancho</code>, el texto en el renglón siguiente y otra línea de asteriscos abajo. Llámala tres veces desde <code>MMain.module</code> con distintos títulos.</p>
+
+            <br><br>
+
+            <h4><span style="color: orangered;">[2]</span> Intercambio de variables con ByRef</h4>
+            <p>Escribe una subrutina llamada <code>Intercambiar(ByRef a As Integer, ByRef b As Integer)</code> que intercambie los valores de dos variables usando una tercera variable auxiliar temporal. Comprueba en <code>Main()</code> imprimiendo ambos valores antes y después de llamar a la subrutina.</p>
+
+            <br><br>
+
+            <h4><span style="color: orangered;">[3]</span> Conversor de unidades multi-módulo</h4>
+            <p>Divide un proyecto en dos archivos: <code>MMain.module</code> (con un menú en bucle <code>While...Wend</code> y <code>Select Case</code>) y <code>MUnidades.module</code> con tres subrutinas públicas: <code>CelsiusAFahrenheit()</code>, <code>MetrosAPulgadas()</code> y <code>KilogramosALibras()</code>. Incluye una subrutina privada dentro de <code>MUnidades</code> para formatear el resultado redondeado a 2 decimales.</p>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>Separar tu código en módulos y subrutinas es el paso definitivo para dejar de escribir scripts desechables y empezar a construir software mantenible. Al encapsular tareas con <code>Public Sub</code> y <code>Private Sub</code>, y repartir responsabilidades en distintos archivos <code>.module</code>, puedes reutilizar código entre proyectos, encontrar errores en segundos y escalar tus aplicaciones sin perder el control de la estructura.</p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo023ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+        
+    </main>
+</body>
+</html>

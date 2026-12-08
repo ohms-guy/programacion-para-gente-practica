@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Introducción a GAMBAS</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+
+        .consola{
+            width: 650px;  
+            height: auto; 
+        }
+
+        .titulo{
+            width: 750px;  
+            height: auto; 
+        }
+
+        .Gambaaass{
+            width: 550px;  
+            height: auto; 
+        }
+
+        .gambas{
+            width: 400px;  
+            height: auto; 
+            float: right;
+        }
+
+        .gambas2{
+            width: 750px;  
+            height: auto; 
+        }
+
+        .escriorio{
+            width: 250px;  
+            height: auto; 
+            float: right;
+        }
+
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo007/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap007 / Septiembre-24-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+        <center><img class="gambas" src="./Capitulo007/Gambas.png" alt="Marcador Temario"></center>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>En este capítulo abandonamos el pseudocódigo para presentar nuestro entorno real de desarrollo: Gambas3. Todavía no escribiremos código; nos enfocaremos en conocer qué podemos construir con él, cómo instalarlo correctamente y cómo movernos dentro de su interfaz.</p>
+
+            <p>
+                <span class="keyword">1.- </span> Introducción a Gambas y qué podemos hacer con él
+                <br><span class="keyword">2.- </span> Cómo instalar Gambas3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Instalación en GNU/Linux
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> ¿Qué hacer si usas Windows?
+                <br><span class="keyword">3.- </span> Crear un proyecto paso a paso
+                <br><span class="keyword">4.- </span> Anatomía del IDE de Gambas
+                <br><span class="keyword">5.- </span> Compartir nuestro código fuente (.tar.gz)
+                <br><span class="keyword">6.- </span> Crear un ejecutable (.gambas)
+                <br><span class="keyword">7.- </span> Conclusión
+            </p>
+        </section>
+
+        <br>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción a GAMBAS:</h4>
+            <p>Gambas es un entorno de desarrollo integrado (IDE) y un lenguaje de programación derivado de BASIC (<span style="color: yellow;">Gambas Almost Means Basic</span>). A diferencia de PSeInt que usábamos para entrenar la lógica, Gambas es una herramienta profesional real diseñada para entornos GNU/Linux.</p>
+
+            <center><h4 style="color: yellow;">Gambaszilla!</h4></center>
+            <center><img class="Gambaaass marco-morado" src="./Capitulo007/Gambazilla.png" alt=""></center>
+
+            <br><br>
+            <h4>¿Qué podemos hacer con Gambas3?</h4>
+            <p>Aunque su sintaxis es amigable y fácil de leer, Gambas3 no es un lenguaje de juguete. Al ser un entorno completo y rápido de prototipar, nos permite construir todo tipo de software real:</p>
+
+            <p>
+                <span style="color: yellow;">Aplicaciones de consola (Terminal):</span> Herramientas ligeras de texto para automatizar tareas, hacer cálculos matemáticos, procesar archivos y practicar lógica pura (por aquí empezaremos).<br>
+                <span style="color: yellow;">Aplicaciones de escritorio con interfaz gráfica (GUI):</span> Ventanas completas con botones, menús, cuadros de texto e imágenes usando motores nativos de Linux como Qt y GTK, muy al estilo del clásico Visual Basic.<br>
+                <span style="color: yellow;">Sistemas con bases de datos:</span> Programas administrativos, inventarios o gestores personales conectados directamente a SQLite, MySQL o PostgreSQL.<br>
+                <span style="color: yellow;">Herramientas de red y web:</span> Clientes sencillos, utilidades de red y hasta pequeños servidores o scripts CGI.<br>
+                <span style="color: yellow;">Gráficos y juegos 2D:</span> Gracias a sus componentes integrados para manejar gráficos, audio y temporizadores (como SDL o OpenGL), también permite crear simulaciones y videojuegos sencillos.
+            </p>
+
+            <br><br>
+            <img class="escriorio marco-morado" src="./Capitulo007/Gambas.png" alt="">
+
+            <p>En este momento ya debemos de instalar el IDE, aún no escribiremos ningún programa ya que aquí nos enfocaremos en tenerlo listo y configurado. 
+            Además de poner un lindo acceso directo en el escritorio para admirar la belleza del logo.</p>
+            <br>
+            <p style="color: black;"><strong>NOTA: </strong><em>(Si tienes problemas para instalarlo, revisa los pasos de la siguiente sección o consulta la documentación oficial de Gambas.)</em></p>
+
+        </section>
+
+        <!-- ================= TEORÍA Y USO DEL ENTORNO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Cómo instalar Gambas3</h4>
+            <p>Gambas 3 es software libre diseñado de forma nativa para sistemas <span style="color: yellow;">GNU/LINUX</span>. La ventaja es que se encuentra directamente en los repositorios oficiales de casi todas las distribuciones ya que es muy popular, por lo que instalarlo toma apenas un par de minutos, aunque estoy consciente de que, al parecer, el sistema operativo del pingüino les da miedo a muchos. En caso de que uses Windows y quieras usar Gambas, la única manera, además de conectarse a un servidor, es utilizando una máquina virtual con alguna distribución en la que tengas instalado su IDE.</p>
+            <br>
+            <center><img class="marco-morado consola" src="./Capitulo007/CONSOLA.png" alt=""></center>
+            <br>
+            <p>
+                <span style="color: yellow;">En Ubuntu, Xubuntu, Linux Mint, Debian y derivados:</span><br>
+                Abre tu terminal y actualiza la lista de paquetes e instala el entorno completo con:
+            </p>
+            <pre><code>sudo apt update &amp;&amp; sudo apt install gambas3</code></pre>
+
+            <p><span style="color: yellow;">En Fedora:</span></p>
+            <pre><code>sudo dnf install gambas3-ide gambas3-runtime</code></pre>
+
+            <p><span style="color: yellow;">En Arch Linux y derivados (Manjaro, EndeavourOS):</span></p>
+            <pre><code>sudo pacman -S gambas3-ide</code></pre>
+
+            <p>
+                <span style="color: yellow;">Sin usar terminal (Tienda de Software):</span><br>
+                También puedes abrir el gestor de software de tu distribución (Discover, GNOME Software, Synaptic, etc.), buscar <span style="color: yellow;">Gambas3</span> y darle al botón de instalar.
+            </p>
+
+            <p>
+                <span style="color: yellow;">¿Y si uso Windows?</span><br>
+                Gambas3 no tiene una versión nativa para Windows. Si trabajas en Windows, la forma recomendada de usarlo es instalar una distribución ligera de Linux (como Xubuntu o Linux Mint) dentro de una <span style="color: yellow;">Máquina Virtual</span> (usando VirtualBox o VMware) o mediante <span style="color: yellow;">WSL2</span> con soporte gráfico (WSLg), y desde ahí instalarlo con el comando de Ubuntu.
+            </p>
+
+            <p><span style="color: yellow;">Verificar instalación:</span> Una vez que termine el proceso, ejecuta el siguiente comando en tu terminal (o búscalo en el menú de aplicaciones, en la categoría de Desarrollo / Programación). Si abre la ventana de bienvenida, ya quedó listo:</p>
+            <pre><code>gambas3</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Crear un proyecto</h4>
+            <p>Para crear un proyecto en el IDE de Gambas, tenemos que seguir estos pasos:</p>
+
+            <center><img class="gambas2" src="./Capitulo007/Archivo.png" alt=""></center>
+
+            <p><span class="keyword">1) Iniciar gambas3.</span><br>
+            Por ejemplo, en la terminal escribiremos:</p>
+            <pre><code>gambas3</code></pre>
+            <p>Este método siempre funciona. También se puede ejecutar con los iconos que salen en las barras de los gestores de sistema (gnome, kde, unity, cinnamon, mate, xfce, etc...).</p>
+
+            <p><span class="keyword">2) La pantalla de bienvenida:</span><br>
+            Una vez que se inicia, verás una ventana con varias opciones:<br>
+- <span class="keyword">"Nuevo proyecto..."</span>: Donde podemos crear nuestros proyectos desde cero.<br>
+- <span class="keyword">"Abrir proyecto..."</span>: Donde abriremos proyectos ya creados.<br>
+- <span class="keyword">"Proyectos recientes..."</span>: Para abrir rápidamente en lo que estábamos trabajando.<br>
+- <span class="keyword">"Ejemplos"</span>: Donde podemos ver y estudiar los ejemplos que trae Gambas3.<br>
+- <span class="keyword">"Salir"</span>: Salimos de la aplicación.</p>
+
+            <p><span class="keyword">3) Nuevo proyecto:</span><br>
+            Si le damos a "Nuevo proyecto", normalmente elegiremos entre crear una <em>aplicación gráfica</em> o de <em>consola</em> (opciones 1 y 2). El paso de internalización es opcional (para traducir el programa a otros idiomas). Le damos al botón "siguiente".</p>
+
+            <p><span class="keyword">4) Elegir el directorio:</span><br>
+            Nos sale ahora elegir la carpeta donde se creará el proyecto. Os recomiendo crear una carpeta general (ej. <code>Proyectos_Gambas</code>) donde tener y trabajar con todo. Esto se hace desde la terminal con el comando:</p>
+            <pre><code>mkdir {nombre_carpeta}</code></pre>
+            <p>Le damos a "siguiente".</p>
+
+            <p><span class="keyword">5) Información del proyecto:</span><br>
+            En este paso pondremos el <em>nombre del directorio</em> del proyecto y el <em>título</em> del proyecto. Le damos a continuar.</p>
+
+            <p><span class="keyword">6) Consejos:</span><br>
+            Nos sale la ventana de consejos. Podéis leer todos los consejos (son útiles) o darle al botón "cerrar".</p>
+
+            <p><span class="keyword">7) ¡Listo!</span><br>
+            Ya entramos en el IDE de Gambas, con nuestro proyecto creado y listo para empezar a trabajar en los próximos capítulos.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. El IDE de Gambas</h4>
+            <p>El entorno de trabajo (IDE) está dividido en varias zonas clave que debemos identificar para trabajar cómodamente:</p>
+
+            <center><img class="gambas2" src="./Capitulo007/IDE.png" alt=""></center>
+
+            <p>
+                <span style="color: yellow;">Punto 1: Barra de Menú.</span> El mapa de menús y submenús (Archivo, Proyecto, Depurar, etc).<br>
+                <span style="color: yellow;">Punto 2: Barra de Herramientas.</span> Las opciones más comunes del menú anterior, accesibles por botones rápidos (Ejecutar, Detener).<br>
+                <span style="color: yellow;">Punto 3: Árbol de nuestro proyecto.</span> Panel lateral donde podremos añadir, editar o borrar los ficheros de nuestro proyecto (Módulos, Formularios, Clases).<br>
+                <span style="color: yellow;">Punto 4: Panel inferior.</span> Consola / Puntos de Interrupción / Lista de Búsquedas. Aquí veremos los errores y salidas de consola.<br>
+                <span style="color: yellow;">Punto 5: Propiedades.</span> Propiedades de los controles que seleccionemos en el formulario activo y caja de controles (Toolbox) que podremos añadir al formulario (solo disponible en modo gráfico).<br>
+                <span style="color: yellow;">Punto 6: Pestañas.</span> Pestañas de los ficheros que componen el proyecto, donde podemos modificar formularios o editar el código fuente.<br>
+                <span style="color: yellow;">Punto 7: Barra de herramientas del editor.</span> Podremos ordenar los controles, guardar, indentar el código automáticamente, etc.<br>
+                <span style="color: yellow;">Punto 8: Área de trabajo principal.</span> Zona central donde veremos el diseño visual del formulario o el editor de texto puro con el código fuente.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Compartir nuestro código fuente (.tar.gz)</h4>
+            <p>Una de las cosas más importantes a la hora de programar es hacer copias de seguridad, y poder enviar nuestros programas a otras personas (o profesores) para que lo estudien, califiquen o prueben.</p>
+            
+            <p>Para ello, la forma más simple que nos proporciona el IDE es crear un archivo comprimido nativo. Esta opción está en <span class="keyword">Proyecto... -&gt; Crear... -&gt; Archivo Fuente</span>, o pulsando directamente las teclas <code>Ctrl+Alt+A</code>.</p>
+
+            <p>Haciendo esto, se abre un nuevo cuadro de diálogo donde aparece el nombre del proyecto, número de versión y extensión <code>.tar.gz</code>. Elegimos el directorio donde guardar el archivo y ya tenemos nuestro proyecto con todo su contenido (imágenes, código, formularios) en un solo archivo empaquetado.</p>
+
+            <p>Si enviamos este archivo a otro usuario, lo tendrá que descomprimir (normalmente el administrador de archivos de Linux da esa opción con clic derecho) y ya lo podrá abrir en su IDE de Gambas3.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>5. Crear un ejecutable .gambas</h4>
+            <p>Una vez que tengamos nuestro programa finalizado, es posible ejecutarlo fuera del entorno IDE, como un archivo normal en la consola o sistema. Así podemos evitar que los usuarios finales modifiquen nuestro código fuente.</p>
+
+            <p>Para ello nos vamos a: <span class="keyword">Proyecto -&gt; Crear -&gt; Ejecutable</span>, o directamente usamos las teclas <code>Ctrl+Alt+X</code>.</p>
+
+            <p>Nos sale un cuadro de diálogo donde podemos cambiar el nombre o la ruta donde se va a crear el fichero. Lo normal es guardarlo en una carpeta de distribución. <strong>¡Ojo!</strong> GNU/Linux es sensible a mayúsculas y minúsculas; <code>Like.gambas</code> no es lo mismo que <code>like.gambas</code>.</p>
+
+            <h4>¿Cómo ejecutarlo?</h4>
+            <p>Para ejecutarlo, nos iremos a la consola de Linux, navegamos al directorio donde se ha creado y tecleamos:</p>
+            <pre><code>$ ./Like.gambas</code></pre>
+
+            <p>Si le pasamos el programa a otra persona, la otra persona le tiene que dar <strong>permisos de ejecución</strong> al archivo desde su terminal antes de correrlo:</p>
+            <pre><code>$ chmod +x Like.gambas</code></pre>
+
+            <h4>Notas Técnicas:</h4>
+            <p>
+                <span style="color: yellow;">Rutas Absolutas:</span> En algunos proyectos que contengan ficheros multimedia (música, vídeo), el código debe copiar estos ficheros a una carpeta temporal para que el ejecutable acceda correctamente a ellos sin depender de la ruta original del desarrollador.<br>
+                <span style="color: yellow;">El concepto Bytecode:</span> Los archivos <code>.gambas</code> no son código máquina nativo (binario puro). Son archivos especiales de <em>Bytecode</em> interpretados por la máquina virtual de Gambas. Por eso, cualquier ordenador que desee ejecutar tu programa necesita tener instalado el paquete base de Gambas3.
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Dar el salto del pseudocódigo a un IDE real es un hito importante. Con Gambas3 instalado y configurado, ya conoces el potencial que tiene esta herramienta, cómo crear proyectos, dónde está cada panel de la interfaz y cómo empaquetar o distribuir tus futuros programas. Ahora que el taller está listo, en los siguientes capítulos comenzaremos a escribir código de verdad.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./CapituloExtraGambas01.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

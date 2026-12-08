@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Algoritmo explicado paso a paso en PSeInt..</title>
+
+<link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+        <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+
+
+
+
+
+
+</head>
+
+<style>
+
+.decora{
+
+        width: 250px;  
+        height: auto; 
+        float: right;
+        padding: 15px;
+
+}
+
+.titulo{
+
+        width: 550px;  
+        height: auto; 
+	
+}
+
+</style>
+
+
+<body>
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+			<img class="titulo" src="../GrimorioPrograParaGentePractica/CapituloExtra02/titulo.png" alt="">
+			<h5 style="color: black;">CCT / ProgramacionPractica-Extra02 / Septiembre-05-26</h5>
+        </center>
+
+        <br><br><br>
+
+        <section>
+
+        <br>
+
+                    <h4 style="color: yellow;">Introduccion</h4>
+					<p>Este algoritmo recopila todas las instucciones basicas de PSeInt, copialo y pegalo.
+					<br>Modificalo y juega con el, no es nada muy complicado es hasta algo simplon pero es muy explicativo.
+					</p>
+
+
+        </section>
+ 
+        <br><br>
+
+        <pre class="pre-grande"><code>
+
+            //Proceso principal
+Proceso ComienzaAqui
+	// "Escribir" sirve para esribir/imprimir/mostrar en pantalla un texto o valores de variables
+	// "Escribir" funciona para indicar al usuario que haga algo
+	Escribir "Di hola en frances" //Bonjour
+	// "Leer" funciona para leer/almacenar/guardar un valor dado por el usuario en una variable
+	Leer saludo
+	// "Escribir" sirve también para escribir/imprimir/mostrar valores de variables y texto/valores adicionales
+	// Concatenar, permite unir valores almacenados en variables con textos u otros valores
+	Escribir saludo, " :)"
+	// "Asignar"  <-  sirve para almacenar o sobreescribir una valor en una variable
+	saludo <- "Hallo" // Saludamos en Aleman
+	Escribir saludo, " :("
+	// Peguntamos al usuario su edad
+	Escribir "Cuantos años tiene?"
+	Leer edad 
+	Si edad >= 18 Entonces //Si la edad es mayor o igual que 18
+		Escribir "Usted es mayor de edad"
+		//Permitir el acceso
+		EsMayor //Llamo al subproceso
+	SiNo //Si la edad es menor o igual a 18
+		Escribir "Usted es menor de edad, regrese en unos años"
+	FinSi
+FinProceso
+//Subproceso
+SubProceso EsMayor
+	Escribir "¿Qué desea comprar?"
+	Escribir "Seleccione del menu"
+	Escribir "A.Pan"
+	Escribir "B.Leche"
+	Escribir "C.Caramelos"
+	Leer compra
+	Segun compra Hacer
+		"A":
+			Escribir "Ya no hay pan"
+		"B":
+			Escribir "Ya no hay leche"
+		"C":
+			Escribir "Ya no hay caramelos"
+		De Otro Modo:
+			Escribir "Ese articulo no esta en el menu, pero si lo tenemos!"
+			//se tienen 10 cajones
+			cajon <- 1 //Se simula una búsqueda en 10 cajones
+			Mientras cajon <= 10 Hacer
+				Escribir "Buscando en el cajon " cajon
+				cajon <- cajon + 1 //Incremento el valor en uno para pasar al siguiente cajón
+			Fin Mientras
+			Escribir "Disculpe, ya no tenemos el producto " compra
+			//Entra el supervisor
+			cajon <- 1 //Se simula una búsqueda en 10 cajones
+			Repetir
+				Escribir "Buscando gerencialmente en el cajon " cajon
+				cajon <- cajon +1 //Incremento el valor en uno para pasar al siguiente cajón
+			Hasta Que cajon > 10
+			Escribir "Disculpe, ya no tenemos gerencialmente el producto " compra
+			//Interviene un cliente y ve las 3 vitrinas 
+			Para vitrina <- 1 Hasta 3 Con Paso 1 Hacer
+				Escribir "Veo ese producto en la vitrina " vitrina
+			Fin Para
+	Fin Segun
+Fin SubProceso
+        </code></pre>
+
+
+
+
+        <div class="next-chapter">
+            <a href="./Capitulo007ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+            <a href="./CapituloExtra03ProgramacionParaGente.html">Capítulo EXTRA 3 →</a>
+
+        </div>
+
+
+
+    </main>
+</body>
+</html>

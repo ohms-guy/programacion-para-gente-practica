@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Operadores logicos.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+
+        .titulo{
+            width: 800px;
+        }
+
+        .EjemploAnd{
+            width: 800px;
+        }
+
+        .Operadorlogicos1{
+            width: 900px;
+        }
+
+        .ANDOR{
+            width: 700px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./CapituloExtra08/título.png" alt="">  
+          <h5 style="color: black;">CCT / ProgramacionPractica-Cap008 / Agosto-17-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Análisis exhaustivo de los operadores booleanos fundamentales desde el álgebra formal, la intuición cotidiana, el conexionado físico de circuitos y su implementación algorítmica.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción
+                <br><span class="keyword">2.- </span> Teoría Formal y Circuitos
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> La explicación formal (Álgebra Booleana y Tablas de Verdad)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> La explicación física (Interruptores y Circuitos en Serie/Paralelo)
+                <br><span class="keyword">3.- </span> Ejemplos y Práctica
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> La explicación cotidiana (Casos reales: AND, OR, NOT, XOR)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> La explicación en algoritmos (Evaluación en diagramas y código)
+                <br><span class="keyword">4.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción:</h4>
+            <p>En el mundo de los algoritmos y la programación, las computadoras no entienden de "quizás", "un poco" o "tal vez". El procesador en su nivel más bajo solo entiende dos estados: <span class="keyword">Verdadero (1)</span> o <span class="keyword">Falso (0)</span>.</p>
+            <p>Los <span class="keyword">operadores lógicos</span> son el puente entre preguntas simples ("¿Es mayor de edad?") y decisiones complejas ("¿Es mayor de edad, tiene licencia y el semáforo está en verde?"). Para que estos conceptos se queden grabados definitivamente, vamos a analizarlos desde cuatro perspectivas completamente diferentes: la matemática, la vida cotidiana, la mecánica de circuitos y la programación.</p>
+            <center><img class="Operadorlogicos1" src="./Capitulo008/Operadorlogicos1.jpg" alt=""></center>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Álgebra Booleana</h4>
+            <p>Estas cuatro cosas las conocemos como puertas lógicas, son lo más fundamental para armar una computadora moderna, 
+            y son la base del <span class="keyword">álgebra booleana</span>, principalmente se ven en interruptores eléctricos que dejan o no dejan pasar corriente, pero también son muy utilizados en la programación.</p>
+
+            <center><img class="ANDOR" src="./Capitulo008/Operadorlogicos2.jpg" alt=""></center>
+
+            <table>
+                <tr><th>Operador</th><th>Símbolo</th><th>Lógica</th><th>Tabla de Verdad</th></tr>
+                <tr><td><h4>AND (Conjunción)</h4></td><td>x · y</td><td><p><span class="keyword">Ambos</span> deben ser 1 para que la salida sea 1. Si hay un solo 0, todo es 0.</p></td><td>(0,0=0) (0,1=0) (1,0=0) (1,1=1)</td></tr>
+                <tr><td><h4>OR (Disyunción)</h4></td><td>x + y</td><td><p><span class="keyword">Con que uno</span> sea 1, la salida es 1. Solo es 0 si ambos son 0.</p></td><td>(0,0=0) (0,1=1) (1,0=1) (1,1=1)</td></tr>
+                <tr><td><h4>NOT (Negación)</h4></td><td>x'</td><td><p><span class="keyword">Invierte</span> el valor. Lo que era 1 pasa a 0, y viceversa.</p></td><td>(0=1) (1=0)</td></tr>
+                <tr><td><h4>XOR (OR Exclusivo)</h4></td><td>x ⊕ y</td><td><p><span class="keyword">Solo uno</span> debe ser 1. Si ambos son iguales (0,0 o 1,1), la salida es 0.</p></td><td>(0,0=0) (0,1=1) (1,0=1) (1,1=0)</td></tr>
+            </table>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>AND = Interruptores en serie</h4>
+            <p>Tienes un cable con dos interruptores (A y B) colocados uno detrás de otro, conectados a un foco. Para que el foco se encienda, la corriente debe atravesar A y luego B. Si <span class="keyword">cualquiera de los dos</span> está abierto (apagado), la corriente se detiene.</p>
+
+            <h4>OR = Interruptores en paralelo</h4>
+            <p>Tienes un cable que se divide en dos caminos, A y B. En cada camino hay un interruptor, y luego los caminos se vuelven a unir para llegar al foco. Si cierras A, la corriente pasa por arriba. Si cierras B, pasa por abajo. <span class="keyword">Con uno solo</span> que cierres, el foco enciende.</p>
+
+            <h4>NOT = El relé normalmente cerrado</h4>
+            <p>Es un interruptor que, por defecto, deja pasar la corriente. Pero cuando tú lo presionas (le mandas señal de 1), un electroimán separa los contactos y <span class="keyword">corta la corriente</span> (salida 0).</p>
+
+            <h4>XOR = Interruptores de escalera</h4>
+            <p>Es la típica luz de un pasillo largo que tiene un apagador al inicio y otro al final. Si ambos están hacia abajo (0,0) o ambos hacia arriba (1,1), la luz está apagada. <span class="keyword">Solo cuando están en posiciones diferentes</span> (0,1 o 1,0), la luz se enciende.</p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br>
+
+        <section>
+            <h4>El operador AND (solo uno)</h4>
+            <p>También representado como &amp;&amp; (doble ampersand), en otros lenguajes de programación.
+            El operador AND representa la multiplicación lógica y devuelve un valor verdadero si los dos miembros de la expresión son verdaderos.</p>
+            <center><img class="EjemploAnd" src="./Capitulo008/and.png" alt=""></center>
+
+            <p>El operador AND es una operación lógica que toma dos entradas booleanas
+            <br>Y devuelve verdadero sólo si ambas entradas son verdaderas.</p>
+            <br>
+            <p><span style="color: yellow;">Ejemplo usando AND:</span> También se pueden combinar varios operadores AND con múltiples expresiones. Para que el resultado de la operación lógica sea verdadero, deberán ser verdaderos todos los miembros.
+             En este script usamos 3 AND seguidos, si es mayor de edad si tiene membresía, 
+            <br>Y también que cuotaAlDia sea también verdadero.</p>
+            <center><img class="EjemploAnd2" src="./Capitulo008/and2.png" alt=""></center>
+
+            <p>En <span class="keyword">Gambas 3</span>, <span class="keyword">And</span> evalúa si los operandos izquierdo y derecho son <span class="keyword">True</span>; si alguno es <span class="keyword">False</span>, devuelve <span class="keyword">False</span>. Si ambos cumplen (por ejemplo, <span class="keyword">bHaceSol = True</span> y <span class="keyword">bFinDeSemana = True</span>), la decisión <span class="keyword">bIrALaPlaya = bHaceSol And bFinDeSemana</span> resulta <span class="keyword">True</span>.</p>
+            <pre><code>Print True And True    ' True
+Print True And False   ' False
+Print False And True   ' False
+Print False And False  ' False</code></pre>
+
+            <br><br>
+
+            <h4>El operador OR (El flexible)</h4>
+            <p>Quieres llegar a la universidad. Puedes tomar el transporte público (x) <span class="keyword">OR</span> irte de aventón con un amigo (y). Si tomas el camión, llegas (1). Si te vas con tu amigo, llegas (1). Incluso si ocurren ambos (ves el camión desde el auto de tu amigo), sigues llegando (1). La única forma de no llegar (0) es <span class="keyword">no hacer ninguna</span> de las dos cosas.</p>
+
+            <p>En <span class="keyword">Gambas 3</span>, <span class="keyword">Or</span> regresa <span class="keyword">True</span> cuando al menos uno de los operandos es <span class="keyword">True</span>.</p>
+            <pre><code>Print True Or True    ' True
+Print True Or False   ' True
+Print False Or True   ' True
+Print False Or False  ' False</code></pre>
+
+            <p>Al encadenar varios operadores sin paréntesis, <span class="keyword">Gambas 3</span> evalúa <span class="keyword">And</span> antes que <span class="keyword">Or</span>. Si hay varios <span class="keyword">And</span> consecutivos, se resuelven por parejas de izquierda a derecha arrastrando el resultado parcial: primero <span class="keyword">True And True</span> da <span class="keyword">True</span>, y luego ese <span class="keyword">True And False</span> da <span class="keyword">False</span>.</p>
+            <pre><code>Print True And True And False  ' False (primero True And True -&gt; True, luego True And False -&gt; False)</code></pre>
+
+            <p>También podemos mezclar <span class="keyword">And</span> y <span class="keyword">Or</span> en una misma línea: primero se resuelve <span class="keyword">False And True</span> (<span class="keyword">False</span>), luego <span class="keyword">False Or True</span> (<span class="keyword">True</span>) y por último <span class="keyword">True Or False</span> (<span class="keyword">True</span>).</p>
+            <pre><code>Print False And True Or True Or False  ' True</code></pre>
+            
+            <h4>El operador NOT (El rebelde)</h4>
+            <p>Es el amigo que siempre lleva la contraria. Si dices "vamos" (1), él dice "no vamos" (0). Si el día está soleado (1), aplicar un <span class="keyword">NOT</span> lo convierte en nublado (0).</p>
+
+            <p>En <span class="keyword">Gambas 3</span>, <span class="keyword">Not</span> invierte <span class="keyword">True</span> por <span class="keyword">False</span> y <span class="keyword">False</span> por <span class="keyword">True</span>. Si encadenas varios <span class="keyword">Not</span>, un número par deja el valor igual y un número impar lo invierte.</p>
+            <pre><code>Print Not True                 ' False
+Print Not False                ' True
+Print Not Not Not Not True     ' True</code></pre>
+
+            <p>Aunque usar <span class="keyword">True</span> y <span class="keyword">False</span> es más claro en <span class="keyword">Gambas 3</span>, también puedes emplear valores numéricos enteros como <span class="keyword">1</span> y <span class="keyword">0</span> para representar ambos estados lógicos con el mismo comportamiento booleano.</p>
+            <pre><code>Print Not 0  ' True
+Print Not 1  ' False</code></pre>
+            
+            <h4>El operador XOR (El ultimátum)</h4>
+            <p>Estás en una taquería y el menú incluye "Refresco <span class="keyword">XOR</span> Agua de sabor". Puedes elegir el refresco (1) o el agua (1). Pero si intentas pedir ambos con el mismo menú, el mesero te dirá que no se puede (0). Y si no pides ninguno, tampoco aprovechas la promoción (0). <span class="keyword">Es uno o el otro, nunca ambos.</span></p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. La explicación en algoritmos (El diagrama de flujo)</h4>
+            <p>En programación, los operadores lógicos casi siempre trabajan en equipo con los <span class="keyword">Operadores Relacionales</span> (&gt;, &lt;, ==, !=) dentro de una condición <span class="keyword">IF</span> o un bucle <span class="keyword">WHILE</span>. Sirven para unir varias comparaciones.</p>
+
+            <p>Tomando el ejercicio de clase: <em>"Pedir al usuario un número, si este número es mayor o igual a 20 y menor o igual a 40, mostrar el mensaje: Usted se encuentra en su adultez temprana"</em>.</p>
+            <p>Tu computadora evaluará esto en dos partes y las unirá con un lógico:<br>
+            <span class="keyword">SI (edad &gt;= 20) AND (edad &lt;= 40)</span></p>
+
+            <h4>Cómo lo procesa la máquina si el usuario introduce 25:</h4>
+            <p>1. Evalúa lado izquierdo: ¿25 &gt;= 20? -&gt; <span class="keyword">Verdadero (1)</span><br>
+            2. Evalúa lado derecho: ¿25 &lt;= 40? -&gt; <span class="keyword">Verdadero (1)</span><br>
+            3. Resuelve el operador lógico: (1) AND (1) -&gt; <span class="keyword">1 (Ejecuta el bloque de código)</span></p>
+
+            <h4>Cómo lo procesa la máquina si el usuario introduce 19:</h4>
+            <p>1. Evalúa lado izquierdo: ¿19 &gt;= 20? -&gt; <span class="keyword">Falso (0)</span><br>
+            2. Evalúa lado derecho: ¿19 &lt;= 40? -&gt; <span class="keyword">Verdadero (1)</span><br>
+            3. Resuelve el operador lógico: (0) AND (1) -&gt; <span class="keyword">0 (Ignora el código y muestra "Valor fuera de rango")</span></p>
+
+            <h4>Precedencia y deducción con ejemplos en Gambas 3</h4>
+            <p>El orden en que se aplican los operadores cambia el resultado final. De mayor a menor prioridad, el orden es <span class="keyword">Not</span>, luego <span class="keyword">And</span> y finalmente <span class="keyword">Or</span> (salvo que uses paréntesis para forzar otra agrupación).</p>
+
+            <p>Si probamos con ingeniería inversa la expresión <span class="keyword">False And False Or True</span>, las dos agrupaciones posibles serían <span class="keyword">(False And False) Or True</span> (que da <span class="keyword">True</span>) o <span class="keyword">False And (False Or True)</span> (que da <span class="keyword">False</span>). Como el resultado es <span class="keyword">True</span>, confirmamos que <span class="keyword">And</span> tiene prioridad sobre <span class="keyword">Or</span>.</p>
+            <pre><code>Print False And False Or True  ' True</code></pre>
+
+            <p>Aplicando la misma regla en <span class="keyword">True Or False And False</span>, primero se evalúa <span class="keyword">False And False</span> y luego se aplica <span class="keyword">Or</span> con <span class="keyword">True</span>, obteniendo <span class="keyword">True</span>.</p>
+            <pre><code>Print True Or False And False  ' True</code></pre>
+
+            <p>Al usar <span class="keyword">0</span> y <span class="keyword">1</span> para abreviar <span class="keyword">False</span> y <span class="keyword">True</span> en <span class="keyword">0 And Not 1 Or 1 And Not 0 Or 1 And 0</span>, primero se resuelve <span class="keyword">Not</span> (<span class="keyword">0 And 0 Or 1 And 1 Or 1 And 0</span>), después <span class="keyword">And</span> (<span class="keyword">(0 And 0) Or (1 And 1) Or (1 And 0)</span>, que queda <span class="keyword">0 Or 1 Or 1</span>) y al final <span class="keyword">Or</span>, dando <span class="keyword">True</span>. En una cadena de <span class="keyword">Or</span>, en cuanto un operando resulta <span class="keyword">True</span>, ya sabemos que el resultado final será <span class="keyword">True</span>.</p>
+            <pre><code>Print 0 And Not 1 Or 1 And Not 0 Or 1 And 0  ' True</code></pre>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Los operadores lógicos no son simples símbolos matemáticos: son la física misma del silicio convertida en decisiones. Ya sea que pienses en contactos en serie/paralelo, en compuertas de transistores o en cláusulas booleanas complejas de un <code>IF</code>, dominar el comportamiento de AND, OR, NOT y XOR es lo que te permite construir algoritmos que reaccionen con precisión milimétrica ante cualquier combinación de datos.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./Capitulo009ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

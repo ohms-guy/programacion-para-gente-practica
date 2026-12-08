@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Generar números aleatorios con la función Randomize.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .Ejemplo{
+            width: 950px;  
+            height: auto; 
+        }
+
+        .titulo{
+            width: 450px;  
+            height: auto; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / CapituloExtra05ProgramacionParaGente / Octubre-28-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>Aprenderemos a inicializar el motor de números pseudoaleatorios en Gambas 3 y a generar valores enteros y decimales dentro de rangos controlados para simulaciones y juegos.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> La semilla: Randomize
+                <br><span style="color: yellow;">2.- </span> Números enteros: Rand()
+                <br><span style="color: yellow;">3.- </span> Números decimales: Rnd()
+                <br><span style="color: yellow;">4.- </span> Ejemplo completo estructurado
+                <br><span style="color: yellow;">5.- </span> Ejercicios propuestos
+                <br><span style="color: yellow;">6.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br>    
+
+        <section>
+            <h4 style="color: yellow;">Introducción</h4>
+            <p>En Gambas 3, la generación de números pseudoaleatorios se controla mediante un motor matemático que requiere inicialización (es como cuando en C para usar más funciones llamamos una biblioteca extra hasta arriba). 
+                Si omites el arranque del motor, el lenguaje generará siempre la misma secuencia de números en cada ejecución, lo cual es útil para depurar, pero inútil para generar números aleatorios.</p>
+            <p>En este documento veremos cómo generar números aleatorios desde un límite inferior hasta un límite superior.</p>
+        
+            <p> 
+                <span style="color: yellow;">Randomize [número]:</span> Inicializa el generador de números pseudoaleatorios tomando la fecha y hora actual del sistema. Si se especifica un valor numérico, se inicializa la función <code>Rnd()</code> dándole siempre esa misma semilla.
+                <br><br>
+                <span style="color: yellow;">Rnd():</span> Calcula números de coma flotante (<code>Float</code>) pseudoaleatorios usando el <em style="color: yellow;">algoritmo de Lehmer</em>.
+                <br><br>
+                <span style="color: yellow;">Intervalos de Rnd():</span> <code>Rnd()</code> regresa un número en <code>[0, 1)</code>; <code>Rnd(max)</code> regresa un número en <code>[0, max)</code>; <code>Rnd(min, max)</code> regresa un número en <code>[min, max)</code>.
+            </p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br>    
+        
+        <section>
+            <h4 style="color: yellow;">1. La Semilla: <em>Randomize</em></h4>
+            <p>Esta instrucción usa el reloj del sistema para inicializar el generador de números aleatorios.
+                 Debes llamarla una sola vez en el ciclo de vida de tu programa, generalmente al inicio 
+                 <strong style="color: yellow;">en el Form_Open()</strong> de una interfaz gráfica o al principio del <span style="color: yellow;">Main()</span> en consola.</p>
+
+<pre><code>Public Sub Main()
+  ' Inicializa la semilla. Sin esto, los números no variarán entre ejecuciones.
+  Randomize 
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">2. Números Enteros: <em>Rand()</em></h4>
+            <p>Si necesitas números enteros exactos (para lanzar un dado, seleccionar el índice de un arreglo o tomar una decisión lógica), usas <span style="color: yellow;">Rand(Min, Max)</span>. Devuelve un número entero comprendido entre el valor mínimo y máximo proporcionados, <strong>incluyendo</strong> ambos extremos.</p>
+            <p><em>(Nota: Esta función es nativa a partir de Gambas 3.6, lo cual cubre casi cualquier instalación moderna).</em></p>
+
+<pre><code>Dim tirada As Integer
+
+' Genera un entero entre 1 y 20 (como un d20 en rol)
+tirada = Rand(1, 20)
+Print "El dado de 20 caras cayó en: " &amp; tirada</code></pre>
+
+            <p>Si alguna vez te topas con un entorno de Gambas obsoleto, la equivalencia manual usando <span style="color: yellow;">Rnd</span> es: <span style="color: yellow;">Int(Rnd(1, 21))</span>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">3. Números Decimales: <em>Rnd()</em></h4>
+            <p>Si estás simulando lecturas de sensores analógicos, física, o necesitas fracciones de punto flotante, usas <span style="color: yellow;">Rnd()</span>.</p>
+            <p>
+                <span style="color: yellow;">- Rnd()</span> (sin argumentos): Devuelve un <code>Float</code> mayor o igual a 0.0 y <strong>estrictamente menor</strong> que 1.0.<br>
+                <span style="color: yellow;">- Rnd(Min, Max)</span>: Devuelve un <code>Float</code> mayor o igual a Min y <strong>estrictamente menor</strong> que Max.
+            </p>
+
+<pre><code>Dim voltaje As Float
+
+' Genera un decimal entre 3.3 y (casi) 5.0
+voltaje = Rnd(3.3, 5.0)
+Print "Voltaje actual: " &amp; voltaje</code></pre>
+        </section>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo completo estructurado</h4>
+            <p>Aquí tienes un módulo funcional para consola que demuestra el flujo completo, incluyendo cómo redondear los decimales para que sean legibles.</p>
+
+<pre><code>Public Sub Main()
+  Dim i As Integer
+  Dim aleatorioEntero As Integer
+  Dim aleatorioDecimal As Float
+
+  ' 1. Arrancar el motor
+  Randomize
+
+  Print "--- 5 Enteros Aleatorios (del 1 al 10) ---"
+  For i = 1 To 5
+    aleatorioEntero = Rand(1, 10)
+    Print "Valor " &amp; i &amp; ": " &amp; aleatorioEntero
+  Next
+
+  Print "\n--- 3 Decimales Aleatorios (del 0 al 100) ---"
+  For i = 1 To 3
+    aleatorioDecimal = Rnd(0, 100)
+    ' Round(valor, -2) formatea la salida a máximo 2 posiciones decimales
+    Print "Lectura " &amp; i &amp; ": " &amp; Round(aleatorioDecimal, -2) 
+  Next
+End</code></pre>
+
+            <br><br>
+            <p>Lo que me gusta de este ejemplo es que muestra claramente la diferencia entre generar números enteros (<code>Rand</code>) y generar números aleatorios con decimales (<code>Rnd</code>),
+             y cómo limpiar la salida (<code>Round</code>) para que el usuario final lea resultados amigables, como se puede ver en la consola.</p>
+            <br>
+            <center><img class="marco-morado Ejemplo" src="./CapituloExtra08/Ejemplo.png" alt=""></center>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Daño base y daño crítico</h4>
+            <p><strong>Objetivo:</strong> Usar <code>Randomize</code> correctamente y generar números enteros.</p>
+            <p><strong>Planteamiento:</strong> Escribe un programa de consola que simule un ataque de espada lanzando un dado de 6 caras (<code>Rand(1, 6)</code>). La espada tiene un daño base de 15:</p>
+            <p>
+                <span style="color: yellow;">-</span> Si el dado cae entre 1 y 5, el daño total es el daño base más lo que salió en el dado.<br>
+                <span style="color: yellow;">-</span> Si el dado cae exactamente en 6, es un "Golpe Crítico" y el daño total (base + dado) se multiplica por 2.
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Monitoreo de motor</h4>
+            <p><strong>Objetivo:</strong> Usar decimales y meterlos en un bucle <code>For</code>.</p>
+            <p><strong>Planteamiento:</strong> Estás probando un motor en tu taller y necesitas simular sus lecturas de temperatura. Haz un ciclo que dé 7 vueltas; en cada vuelta genera una temperatura aleatoria entre 35.0 y 85.0 grados usando <code>Rnd()</code>, redondéala a 2 decimales con <code>Round()</code> e imprímela en consola.</p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>Inicializar la semilla con <code>Randomize</code> al arranque del programa es indispensable para evitar secuencias repetitivas. Distinguir entre <code>Rand(Min, Max)</code> para enteros inclusivos y <code>Rnd(Min, Max)</code> para valores flotantes semiabiertos permite simular desde mecánicas de azar hasta lecturas reales de sensores con precisión.</p>
+        </section>
+
+        <br><br>
+        <div class="next-chapter">
+            <a href="./Capitulo007ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

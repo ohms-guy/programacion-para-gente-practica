@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ejercicios Prácticos: Ciclo Repeat... Until en Gambas.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+
+        .titulo {
+            width: 600px;  
+            height: auto; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo030/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap030 / Septiembre-26-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>La teoría está clara: "ejecuta al menos una vez y evalúa al final". Ahora llevaremos la instrucción <span class="keyword">Repeat... Until</span> a su terreno natural mediante tres ejercicios de programación estructurada. Este ciclo es ideal para construir interfaces de usuario en terminales de texto y validaciones de datos estrictas.</p>
+            <p>
+                <span class="keyword">1.- </span> Ejercicio I: Menú de Opciones Interactivo (El clásico)
+                <br><span class="keyword">2.- </span> Ejercicio II: Validación Estricta de Caracteres (Sí / No)
+                <br><span class="keyword">3.- </span> Ejercicio III: Simulador con Condición de Éxito (Tiro de Dado)
+                <br><span class="keyword">4.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Ejercicio I: Menú de Opciones Interactivo</h4>
+            <p>El uso más extendido del <code>Repeat... Until</code> es la creación de menús de consola. Necesitas imprimir las opciones y leer la respuesta del usuario al menos una vez. El bucle se encargará de reimprimir el menú y pedir otra opción repetidamente, <em>hasta que</em> el usuario seleccione específicamente el número de salida.</p>
+            
+<pre><code>Public Sub Main()
+  Dim opcion As Integer
+  
+  Repeat
+    Print "\n--- PANEL DE CONTROL ---"
+    Print "1. Encender bomba de agua"
+    Print "2. Leer temperatura del sensor"
+    Print "3. Apagar bomba de agua"
+    Print "4. Salir del sistema"
+    Print "Elige una opción:"
+    Input opcion
+    
+    ' Respuestas según la selección
+    If opcion = 1 Then Print "[+] Bomba de agua encendida."
+    If opcion = 2 Then Print "[*] Temperatura actual: 24.5 °C"
+    If opcion = 3 Then Print "[-] Bomba de agua detenida."
+    If opcion &lt; 1 Or opcion &gt; 4 Then Print "[!] Opción no válida."
+    
+  Until (opcion = 4)
+  
+  Print "Desconectando del sistema. ¡Hasta pronto!"
+End</code></pre>
+            <p>Al seleccionar "4", el <code>Until</code> evalúa como verdadero, rompiendo la estructura cíclica y ejecutando la despedida del programa.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Ejercicio II: Validación Estricta de Caracteres</h4>
+            <p>Cuando un proceso es crítico (como borrar un archivo o reiniciar un sistema), no puedes asumir que el usuario tecleó bien a la primera. Este ejercicio bloquea el flujo del programa repitiendo la pregunta <em>hasta que</em> la respuesta sea obligatoriamente 'S' o 'N', ignorando cualquier otra letra o error de dedo.</p>
+
+<pre><code>Public Sub Main()
+  Dim respuesta As String
+  
+  Print "ADVERTENCIA: Está a punto de borrar la base de datos."
+  
+  Repeat
+    Print "Teclea 'S' para confirmar o 'N' para cancelar:"
+    Input respuesta
+    
+    ' Forzamos la entrada a mayúsculas para simplificar la validación
+    respuesta = String.UCase(respuesta)
+  Until (respuesta = "S" Or respuesta = "N")
+  
+  ' Una vez que el bucle nos soltó, sabemos que la variable es segura
+  If respuesta = "S" Then
+    Print "Borrando datos... (Es una simulación)"
+  Else
+    Print "Operación abortada por el usuario. Datos a salvo."
+  Endif
+End</code></pre>
+            <p>El uso del operador lógico <span class="keyword">Or</span> dentro del <code>Until</code> significa que basta con que el usuario atine a una de las dos letras permitidas para que el candado se abra y el bucle finalice.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Ejercicio III: Simulador con Condición de Éxito</h4>
+            <p>Combinaremos la aleatoriedad con la post-verificación. Supongamos que necesitas correr un experimento de probabilidad: tirar un dado múltiples veces y registrar cuántos intentos toma sacar un "6". No puedes usar un bucle <code>For</code> porque no sabes si saldrá a la primera o a la décima, y debes lanzar el dado <em>al menos una vez</em> antes de verificar.</p>
+
+<pre><code>Public Sub Main()
+  Dim dado As Integer
+  Dim lanzamientos As Integer = 0
+  
+  Randomize
+  Print "Vamos a lanzar el dado numérico hasta obtener un 6."
+  Print "Iniciando secuencia..."
+  
+  Repeat
+    ' Generamos un número pseudoaleatorio entre 1 y 6
+    dado = Int(Rnd(1, 7))
+    lanzamientos += 1
+    
+    Print "Lanzamiento #" &amp; lanzamientos &amp; " -&gt; Obtuviste un: " &amp; dado
+  Until (dado = 6)
+  
+  Print "========================================"
+  Print "¡Éxito! Tomó exactamente " &amp; lanzamientos &amp; " intentos lograrlo."
+End</code></pre>
+            <p>Cada vez que compiles y ejecutes este módulo, la consola mostrará un registro diferente. A veces requerirá 2 ciclos, a veces 15. Esa incertidumbre controlada es exactamente donde el ciclo Repeat despliega todo su potencial.</p>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>Los tres ejercicios presentados (menús, filtros de validación y experimentos de probabilidad) comparten un rasgo vital en el diseño de algoritmos: le otorgan prioridad a la <strong>acción</strong> sobre la <strong>condición</strong>. Al asegurar el disparo de las instrucciones iniciales, reduces el código redundante y simplificas el diseño de tu lógica, convirtiendo a <span class="keyword">Repeat... Until</span> en una estructura muy sólida para interactuar con usuarios.</p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo031ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

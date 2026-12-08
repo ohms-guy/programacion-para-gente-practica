@@ -1,0 +1,30 @@
+
+
+.titulo-pixel {
+    /* Tipografía y Color */
+    font-family: 'Press Start 2P', cursive;
+    color: #ff5e91; /* El tono rosado de tu imagen */
+    font-size: 40px;
+    text-transform: uppercase;
+    
+    /* Espaciado */
+    letter-spacing: 2px;
+    line-height: 1.5;
+
+    /* Efecto de Profundidad (Sombra) */
+    text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+    
+    /* Contenedor (Opcional, para el fondo grisáceo) */
+    background-color: #5d4d6d;
+    padding: 20px;
+    display: inline-block;
+    border-radius: 4px;
+}
+
+.subtitulo-pixel {
+    font-family: 'Press Start 2P', cursive;
+    color: #ff5e91;
+    font-size: 14px; /* Más pequeño, como en tu imagen */
+    opacity: 0.8;
+    margin-top: 10px;
+}

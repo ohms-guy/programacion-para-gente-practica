@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Estructuras de control: CHOOSE</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.virtual{
+    width: 200px;  
+    height: auto; 
+    float: right;
+}
+
+.titulo{
+    width: 450px;  
+    height: auto; 
+    padding: 15px;
+}
+
+.decora{
+    width: 250px;  
+    height: auto; 
+    float: right;
+}
+
+.GNU{
+    width: 950px;  
+    height: auto; 
+}
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap010 / Septiembre-25-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>Ya conocemos <code>Select Case</code>, pero a veces escribir tantos "Cases" resulta excesivo para evaluaciones lineales simples. En este módulo estudiaremos <code>CHOOSE</code>, una instrucción directa que nos ahorrará bastantes líneas de código.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> ¿Qué es la orden Choose?
+                <br><span style="color: yellow;">2.- </span> Sintaxis matemática y funcionamiento
+                <br><span style="color: yellow;">3.- </span> Ejemplo de uso: Días de la semana
+                <br><span style="color: yellow;">4.- </span> Comparativa contra Select Case
+                <br><span style="color: yellow;">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">La orden Choose</h4>
+            <p>Esta orden es una <strong>simplificación directa de Select Case</strong>. La podemos usar cuando nuestra evaluación depende de un número entero secuencial (1, 2, 3...) y queremos devolver un valor específico para cada uno de esos índices de forma rápida.</p>
+
+            <br>
+            <h4 style="color: yellow;">Sintaxis:</h4>
+<pre><code>Value = Choose ( Choice , Result1 , Result2 [ , ... ] )</code></pre>
+
+            <br>
+            <h4 style="color: yellow;">Cómo funciona:</h4>
+            <p><code>Choice</code> es una variable numérica (generalmente un Integer). El programa evalúa su valor numérico de la siguiente manera:</p>
+            <p>
+                <span style="color: yellow;">-</span> Si <code>Choice</code> vale 1, la orden devolverá <code>Result1</code>.<br>
+                <span style="color: yellow;">-</span> Si <code>Choice</code> vale 2, devolverá <code>Result2</code>.<br>
+                <span style="color: yellow;">-</span> Si <code>Choice</code> vale 3, devolverá <code>Result3</code>... y así sucesivamente.<br>
+                <span style="color: yellow;">- Importante:</span> Si el valor de <code>Choice</code> supera a la cantidad de resultados que escribimos (o es menor a 1), la función simplemente devuelve <code>NULL</code>.
+            </p>
+        </section>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo de uso: Día de la semana (con Choose)</h4>
+            <p>Aquí pediremos al usuario un número del 1 al 7 y devolveremos el día correspondiente en una sola línea de lógica.</p>
+
+<pre><code>Dim dia_semana As String
+Dim x As Integer
+
+Print "Di un numero entre el 1 y el 7:"
+Input x
+
+' Toda la seleccion se resume a esta unica linea:
+dia_semana = Choose(x, "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo")
+
+Print dia_semana</code></pre>
+            
+            <p>En este ejemplo, al escribir <code>1</code> se imprime "Lunes". Si el usuario escribe <code>8</code>, como solo hay 7 resultados definidos, el programa devuelve <code>NULL</code> (no imprime nada o da error si intentamos operarlo estrictamente como cadena sin preverlo).</p>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Comparativa: El mismo programa con Select Case</h4>
+            <p>Para apreciar cuánto código nos ahorra <code>Choose</code>, veamos exactamente el mismo algoritmo programado con la estructura tradicional <code>Select Case</code>:</p>
+
+<pre><code>Dim dia_semana As String
+Dim x As Integer
+
+Print "Di un numero entre el 1 y el 7:"
+Input x
+
+Select x
+    Case 1
+        dia_semana = "Lunes"
+    Case 2
+        dia_semana = "Martes"
+    Case 3
+        dia_semana = "Miercoles"
+    Case 4
+        dia_semana = "Jueves"
+    Case 5
+        dia_semana = "Viernes"
+    Case 6
+        dia_semana = "Sabado"
+    Case 7
+        dia_semana = "Domingo"
+    Case Else
+        Print Null
+End Select
+
+Print dia_semana</code></pre>
+            
+            <p>Para más información sobre los límites y alcances de esta función, visite la wiki de Gambas: <br><a href="http://gambaswiki.org/wiki/lang/choose?l=es" style="color: yellow;"><em>http://gambaswiki.org/wiki/lang/choose?l=es</em></a></p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>La orden <code>Choose</code> es una herramienta fantástica de optimización visual para el programador. En lugar de gastar 20 líneas estructurando un <code>Select Case</code> para una matriz predecible, lo resolvemos en una sola asignación. En proyectos técnicos o de automatización (como asignar rápidamente el estado descriptivo de un actuador dependiendo del índice numérico que devuelva un sensor), <code>Choose</code> permite mapear resultados instantáneamente sin sobrecargar la lectura del código fuente.</p>
+        </section>
+
+        <div class="next-chapter">
+            <a href="./Capitulo011ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

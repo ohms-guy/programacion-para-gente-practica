@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Estructuras de control: SELECT CASE</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.virtual{
+    width: 200px;  
+    height: auto; 
+    float: right;
+}
+
+.titulo{
+    width: 450px;  
+    height: auto; 
+    padding: 15px;
+}
+
+.decora{
+    width: 250px;  
+    height: auto; 
+    float: right;
+}
+
+.GNU{
+    width: 950px;  
+    height: auto; 
+}
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img src="./capit" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap009 / Septiembre-25-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>En el capítulo anterior vimos cómo el anidamiento excesivo de sentencias <code>IF</code> puede volverse caótico. En este módulo aprenderemos la solución elegante para escenarios de múltiples alternativas: la orden <code>SELECT CASE</code>.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> ¿Qué es y cómo funciona SELECT CASE?
+                <br><span style="color: yellow;">2.- </span> Sintaxis y estructura
+                <br><span style="color: yellow;">3.- </span> Ejemplos con números y letras (Menús)
+                <br><span style="color: yellow;">4.- </span> Uso de cadenas de texto e intervalos (TO)
+                <br><span style="color: yellow;">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Estructura SELECT CASE</h4>
+            <p>Esta orden se utiliza para seleccionar una de entre múltiples alternativas. Es especialmente útil cuando la selección se basa en el valor de una <strong>variable simple o de una expresión simple</strong>, denominada expresión de control o selector.</p>
+            <p>Consiste en una serie de etiquetas <code>CASE</code> y un caso por omisión llamado <code>CASE ELSE</code> (o <code>DEFAULT</code>).</p>
+            
+            <br>
+            <h4 style="color: yellow;">Formato y Sintaxis:</h4>
+<pre><code>SELECT [ CASE ] Expression
+  [ CASE [ Expression ] [ TO Expression #2 ] [ , ... ]
+    ... ]
+  [ CASE [ Expression ] [ TO Expression #2 ] [ , ... ]
+    ... ]
+  [ CASE LIKE Expression [ , ... ]
+    ... ]
+  [ { CASE ELSE | DEFAULT }
+    ... ]
+END SELECT</code></pre>
+
+            <br>
+            <h4 style="color: yellow;">Explicación Lógica:</h4>
+<pre><code>Select variable 
+  case valor1 
+    accion1 
+  case valor2 
+    accion2
+......
+   case valorN 
+     accionN 
+  case else 
+    accionD
+End Select</code></pre>
+            
+            <p>La <strong>acción 1</strong> se ejecuta si la variable adquiere el <em>valor1</em>. La <strong>acción 2</strong> se ejecuta si la variable adquiere el <em>valor2</em>. Cualquier otro valor no registrado conduce a la realización de la <strong>acciónD</strong>, indicada por la palabra reservada <code>CASE ELSE</code>.</p>
+            <p><em>Nota: La secuencia <code>CASE ELSE</code> puede omitirse si no es necesaria.</em></p>
+        </section>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo 1: Menú en modo consola (usando números)</h4>
+            <p>Un caso clásico para interfaces de terminal donde el usuario debe elegir una opción digitando un número.</p>
+<pre><code>Dim opcionN As Integer
+
+Print "Ejemplo de uso de Select Case: Menu"
+Print ""
+Print ".....Menu......"
+Print "1) Escribir \"hola\""
+Print "2) Escribir \"adios\""
+Print "3) Escribir \"Gambas\""
+Print ""
+
+Print "Escriba la opcion: 1/2/3:";
+Input opcionN
+Print "La opcion elegida es..."; opcionN
+
+Select opcionN
+    Case 1
+        Print "hola"
+    Case 2
+        Print "adios"
+    Case 3
+        Print "Gambas"
+    Case Else
+        Print "La opcion es desconocida"
+End Select</code></pre>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo 2: Menú en modo consola (usando letras)</h4>
+            <p>Exactamente la misma lógica, pero evaluando cadenas de caracteres (Strings) en lugar de enteros.</p>
+<pre><code>Dim opcion As String
+
+Print "Ejemplo de uso de Select Case: Menu"
+Print ""
+Print ".....Menu......"
+Print "a) Escribir \"hola\""
+Print "b) Escribir \"adios\""
+Print "c) Escribir \"Gambas\""
+Print ""
+
+Print "Escriba la opcion: a/b/c:";
+Input opcion
+Print "La opcion elegida es..."; opcion
+
+Select opcion
+    Case "a"
+        Print "hola"
+    Case "b"
+        Print "adios"
+    Case "c"
+        Print "Gambas"
+    Case Else
+        Print "La opcion es desconocida"
+End Select</code></pre>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo 3: Traducir Palabras</h4>
+            <p>El estatuto <code>Select Case</code> puede utilizarse para evaluar palabras completas y funcionar como un pequeño diccionario de traducción en tiempo de ejecución.</p>
+<pre><code>Dim opcion As String
+
+Print "Ejemplo 3: Traductor"
+Print "-------------"
+Print "rojo"
+Print "verde"
+Print "azul"
+Print "-------------"
+
+Print "Escriba un color (rojo/verde/azul): ";
+Input opcion
+
+Select opcion
+    Case "rojo"
+        Print "en ingles es RED"
+    Case "AZUL" ' Cuidado con las mayusculas, Gambas evaluara exactamente este string
+        Print "en ingles es BLUE"
+    Case "verde"
+        Print "en ingles es GREEN"
+    Case Else
+        Print "No se traducir la palabra "; opcion
+End Select</code></pre>
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Ejemplo 4: Intervalos Numéricos (TO)</h4>
+            <p>Una característica muy potente de <code>Select Case</code> en Gambas es la posibilidad de evaluar rangos usando la palabra clave <code>TO</code>.</p>
+<pre><code>Dim opcion As Integer
+
+Print ""
+Print "Introduzca un numero entre el 1 al 10:"
+Input opcion
+
+Select opcion
+    Case 1 To 5
+        Print "Esta entre el 1 al 5"
+    Case 6 To 10
+        Print "Esta entre el 6 al 10"
+    Case Else
+        Print "fuera del intervalo..."
+End Select</code></pre>
+            
+            <p>Para más información visite la documentación de Gambas: <br>
+            <a href="http://gambaswiki.org/wiki/lang/select?l=es" style="color: yellow;"><em>http://gambaswiki.org/wiki/lang/select?l=es</em></a></p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>El uso de <code>SELECT CASE</code> resulta vital para mantener un código limpio y legible cuando nuestro software depende de selecciones múltiples (como interfaces de consola, calculadoras de menús, o estados de máquinas). Especialmente en mecatrónica y robótica básica, evaluar estados fijos (como modos de operación 1, 2, 3) con esta estructura nos ahorra problemas de rendimiento y legibilidad frente a los anidamientos de <code>IF...THEN</code>.</p>
+        </section>
+
+        <div class="next-chapter">
+            <a href="./Capitulo010ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

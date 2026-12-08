@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Condiciones: IF...ELSE...</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.virtual{
+    width: 200px;  
+    height: auto; 
+    float: right;
+}
+
+.titulo{
+    width: 550px;  
+    height: auto; 
+    padding: 15px;
+}
+
+.decora{
+    width: 250px;  
+    height: auto; 
+    float: right;
+}
+
+.GNU{
+    width: 950px;  
+    height: auto; 
+}
+</style>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./CapituloExtra07/título.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-CapExtra07 / Septiembre-25-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>Las estructuras de control manejan el flujo de un programa o función. Permiten combinar instrucciones o sentencias individuales en una simple unidad lógica con un punto de entrada y un punto de salida. Aquí abordaremos la bifurcación condicional.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> El estatuto IF... THEN... ELSE
+                <br><span style="color: yellow;">2.- </span> Condiciones anidadas
+                <br><span style="color: yellow;">3.- </span> Ejemplos prácticos
+                <br><span style="color: yellow;">4.- </span> Ejercicios propuestos
+                <br><span style="color: yellow;">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">El Estatuto IF en Gambas</h4>
+            <p>En Gambas, la estructura de control de selección principal es un estatuto <strong>IF</strong>. El estatuto if tiene el siguiente formato:</p>
+<pre><code>IF Expression [ { AND IF | OR IF } Expression ... ] [ THEN ] 
+  ...
+[ ELSE IF Expression [ { AND IF | OR IF } Expression ... ] [ THEN ] 
+  ... ]
+[ ELSE 
+  ... ]
+ENDIF</code></pre>
+            
+            <p>De forma simplificada para evaluaciones directas:</p>
+<pre><code>IF Expression [ { AND IF | OR IF } Expression ... ] THEN ...</code></pre>
+            
+            <br>
+            <h4 style="color: yellow;">Forma en que se ejecuta:</h4>
+            <p>Traducido a lenguaje humano sería como sigue:</p>
+            <p><em>Si ...expresion... Y Si | O Si ... expresion Entonces ... Sino Si ... expresion ... Entonces ... Sino ... FinSi</em></p>
+            
+            <p>La orden se ejecuta de la siguiente manera: Cuando se alcanza la estructura IF dentro de un programa, se evalúa la condición (o condiciones). Si la condición es <strong>verdadera</strong>, se ejecutan las órdenes que sigan al <code>THEN</code>, en caso de que no se cumpla, se ejecutarán las órdenes que sigan al <code>ELSE</code>, y si no las hay, no se ejecuta nada.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Condiciones Anidadas</h4>
+            <p>Las órdenes IF implementan decisiones que implican una o dos alternativas. Una orden IF es anidada cuando la sentencia de la rama verdadera o la rama falsa es a su vez una nueva sentencia IF.</p>
+            <p>Una orden IF anidada se puede utilizar para implementar decisiones con varias alternativas o multi-alternativas.</p>
+        </section>
+
+        <!-- ================= EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Uso: If..then..endif</h4>
+<pre><code>Dim num As Integer
+
+Print "Introduce un numero para comprobar que sea divisible entre 3:"
+Input num
+
+If (num % 3) = 0 Then
+    Print "Es divisible entre 3"
+Endif</code></pre>
+
+            <br>
+            <h4 style="color: yellow;">Uso: If ... then ... else ... endif</h4>
+<pre><code>Dim nota As Float
+
+Print "Introduce la nota del alumno:"
+Input nota
+
+If nota >= 5 Then
+    Print "Aprobado"
+Else
+    Print "Suspenso"
+Endif</code></pre>
+
+            <br><br>
+            <h4 style="color: yellow;">Ejemplo 1: Comparativa de 2 números</h4>
+            <p>Este programa pide 2 números al usuario y te dice cuál es mayor. En caso de que sean iguales, también te lo dice usando un anidamiento.</p>
+<pre><code>' Gambas module file
+Public Sub Main()
+    Dim a, b As Integer ' Definimos las variables locales, que vamos a usar
+    
+    Print "Programa para mostrar el uso del If...Then..."
+    Print "Este programa compara dos numeros introducidos por el usuario, y te dice cual es el mayor"
+    
+    Print "Introduce el 1º numero:"
+    Input a
+    Print "Introduce el 2º numero:"
+    Input b
+    
+    If (a > b) Then
+        Print "El mayor es: "; a
+    Else
+        If a = b Then
+            Print "Son iguales"
+        Else
+            Print "El mayor es: "; b
+        Endif
+    Endif
+    
+    Print "Fin del programa"
+End</code></pre>
+
+            <br><br>
+            <h4 style="color: yellow;">Ejemplo 2: Ordenar 3 números de mayor a menor</h4>
+            <p>Pedir 3 números y ordenarlos lógicamente:</p>
+<pre><code>Dim a, b, c As Float
+
+Print "Dame los 3 numeros "
+Input a
+Input b
+Input c
+
+If (a > b) Then
+    If (b > c) Then
+        Print a; " "; b; " "; c
+    Else
+        Print a; " "; c; " "; b
+    Endif
+Else
+    If (a > c) Then
+        Print b; " "; a; " "; c
+    ElseIf (b > c) Then
+        Print b; " "; c; " "; a
+    Else
+        Print c; " "; b; " "; a
+    Endif
+Endif</code></pre>
+
+            <br>
+            <p><strong>Nota importante:</strong> No es bueno abusar de este tipo de anidamientos (por ejemplo hacer este mismo problema pero con 5 números), ya que nos podemos perder con tanto anidamiento, y es muy difícil encontrar errores.</p>
+            <p>Para esos casos es mejor usar la orden <code>Select...Case</code> o <code>Choose</code>, o algoritmos de ordenamiento específicos, que veremos en los próximos posts.</p>
+            
+            <p>Para más información visite la pagina de documentación de gambas: <br>
+            <a href="http://gambaswiki.org/wiki/lang/if?l=es" style="color: yellow;"><em>http://gambaswiki.org/wiki/lang/if?l=es</em></a></p>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Mayor de edad y acceso</h4>
+            <p>Pide al usuario su edad (<span style="color: yellow;">Integer</span>) y evalúa con <code>If...ElseIf...Else</code>: si es menor a 0 muestra <span style="color: yellow;">"Edad inválida"</span>, si es mayor o igual a 18 muestra <span style="color: yellow;">"Acceso permitido"</span>, y en caso contrario muestra <span style="color: yellow;">"Acceso denegado"</span>.</p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Clasificador de temperatura</h4>
+            <p>Solicita la temperatura actual en grados Celsius (<span style="color: yellow;">Float</span>) e imprime <span style="color: yellow;">"Frío"</span> si es menor a 15, <span style="color: yellow;">"Templado"</span> si está entre 15 y 28 inclusive, y <span style="color: yellow;">"Caluroso"</span> si supera los 28.</p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> División segura entre dos números</h4>
+            <p>Pide dos números (<span style="color: yellow;">a</span> y <span style="color: yellow;">b</span>) al usuario. Utiliza un <code>If</code> para verificar que el divisor <span style="color: yellow;">b</span> no sea igual a cero antes de dividir; si es cero, muestra un mensaje de error en lugar de dejar que el programa falle.</p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>El estatuto IF es la base de la toma de decisiones en la programación estructurada. Dominar su sintaxis y saber cuándo utilizar el <code>ELSE</code> nos permite ramificar las posibilidades de nuestro software. Sin embargo, como ingenieros, debemos aprender a identificar cuándo un bloque anidado se vuelve ineficiente para optar por estructuras de control más avanzadas.</p>
+        </section>
+
+        <div class="next-chapter">
+            <a href="./CapituloExtraGambas08.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ejercicios For... Next en Gambas.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img src="./Capitulo025/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap025 / Septiembre-26-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Una vez dominada la teoría de la iteración, es momento de transcribir la lógica pura a código ejecutable. La estructura <span class="keyword">For... Next</span> es la herramienta por excelencia para la resolución de series matemáticas y acumulaciones secuenciales donde el límite es conocido de antemano.</p>
+            <p>
+                <span class="keyword">1.- </span> Repaso Rápido: Sintaxis y Funcionamiento
+                <br><span class="keyword">2.- </span> Ejercicio I: La Serie de Fibonacci
+                <br><span class="keyword">3.- </span> Ejercicio II: Sumatoria de Números Impares (Nones)
+                <br><span class="keyword">4.- </span> Ejercicio III: Sumatoria de Números Pares
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Repaso Rápido: Sintaxis y Funcionamiento</h4>
+            <p>El ciclo <span class="keyword">For... Next</span> es un método directo para ejecutar un bloque de sentencias un número fijo de veces. A diferencia del ciclo <code>While</code> (donde la condición de salida depende de variables externas que pueden cambiar en cualquier parte del código), en un ciclo <code>For</code> el control operativo se concentra exclusivamente en la cabecera de la orden.</p>
+            
+            <p><strong>Estructura general en Gambas:</strong></p>
+<pre><code>FOR Variable = ExpresionInicial { TO | DOWNTO } ExpresionFinal [ STEP TamañoPaso ]
+  ...
+  {ordenes a repetir}
+  ...
+NEXT</code></pre>
+
+            <br>
+            <p><span style="color: yellow;">Dinámica de ejecución en 3 pasos:</span></p>
+            <p>
+                <span class="keyword">1.- Evaluación y Entrada:</span> El programa evalúa la condición de los límites. Si la variable aún no ha superado la expresión final, entra al ciclo asignando el valor correspondiente.<br>
+                <span class="keyword">2.- Ejecución:</span> Se compilan y ejecutan las instrucciones (<em>{ordenes}</em>) que conforman el bloque interno.<br>
+                <span class="keyword">3.- Incremento/Decremento:</span> Dependiendo del valor declarado en <code>Step</code> (por defecto 1), se modifica el valor de la variable contador y el motor regresa al punto 1.
+            </p>
+            <p><em>Nota: Puedes consultar más detalles sobre esta directiva directamente en la documentación oficial de Gambas.</em></p>
+        </section>
+
+        <br><br>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>2. Ejercicio I: La Serie de Fibonacci</h4>
+            <p>La sucesión de Fibonacci es un clásico del diseño algorítmico. Es una secuencia matemática donde cada número es el resultado de la suma de los dos anteriores (1, 1, 2, 3, 5, 8, 13...). Este ejercicio es fundamental para entender cómo reasignar valores de variables temporales ("a" y "b") dentro de un bucle.</p>
+            
+<pre><code>Public Sub Main()
+  ' Mostrar los 30 primeros números de la serie de Fibonacci.
+  Dim a As Integer = 1
+  Dim b As Integer = 1
+  Dim i As Integer
+  Dim fibo As Integer
+
+  Print "Mostrar los 30 primeros números de la serie de Fibonacci."
+  
+  ' Imprimimos los dos primeros valores estáticos
+  Print a
+  Print b
+  
+  ' El ciclo se encarga de los 28 números restantes
+  For i = 3 To 30
+    fibo = a + b
+    Print fibo
+    
+    ' Desplazamos los valores para la siguiente iteración
+    a = b
+    b = fibo
+  Next
+End</code></pre>
+
+            <p>Al pasar la estafeta matemática (haciendo que <code>a</code> tome el valor de <code>b</code>, y <code>b</code> tome el nuevo total <code>fibo</code>), preparamos la memoria para la siguiente vuelta del reloj iterativo.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Ejercicio II: Sumatoria de Números Impares (Nones)</h4>
+            <p>En este módulo, utilizaremos el bucle para filtrar un rango específico de números valiéndose del parámetro <span class="keyword">Step</span>. Si empezamos en el número 1 y damos "saltos" de 2 en 2, forzamos matemáticamente a la variable a tocar exclusivamente números impares (1, 3, 5, 7...). Al mismo tiempo, usamos el operador de acumulación <code>+=</code>.</p>
+            
+<pre><code>Public Sub Main()
+  ' Sumar todos los números nones desde 1 hasta 30
+  Dim num As Integer
+  Dim suma As Integer = 0
+  
+  Print "Sumar todos los números impares, del 1 al 30"
+  
+  For num = 1 To 30 Step 2
+    suma += num
+    Print "Suma parcial de nones actual: "; suma
+  Next
+  
+  Print "---"
+  Print "Resultado final de la sumatoria: "; suma
+End</code></pre>
+
+            <p>Este bloque imprime el progreso acumulativo en cada vuelta, permitiendo monitorear el comportamiento de la memoria en tiempo real, hasta entregar el total definitivo fuera del ciclo.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Ejercicio III: Sumatoria de Números Pares</h4>
+            <p>Con un ligero ajuste en la condición inicial de la cabecera, podemos invertir el comportamiento del ejercicio anterior. Al arrancar desde el 2 y mantener el <span class="keyword">Step 2</span>, aislamos estrictamente los números divisibles entre dos (2, 4, 6, 8...).</p>
+
+<pre><code>Public Sub Main()
+  ' Sumar todos los numeros pares desde el 2 al 40
+  Dim num As Integer
+  Dim suma As Integer = 0
+  
+  Print "Sumar todos los números pares, del 2 al 40"
+  
+  For num = 2 To 40 Step 2
+    suma += num
+    Print "Suma acumulada de pares: "; suma
+  Next
+End</code></pre>
+            
+            <p>Este tipo de operaciones de sumatoria y escalonamiento paramétrico son piezas fundamentales para el desarrollo de lógicas más pesadas, desde procesamiento de arreglos de datos hasta algoritmos de ordenamiento.</p>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>Los algoritmos vistos en este capítulo (sumatorias selectivas y progresiones matemáticas) ilustran de forma perfecta la transición de un diagrama de flujo en papel hacia un ejecutable empaquetado. El dominio sobre el <code>Step</code> y la gestión paralela de variables acumuladoras asegura que puedas automatizar el procesamiento de datos repetitivos con el menor costo de líneas de código posible.</p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo026ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

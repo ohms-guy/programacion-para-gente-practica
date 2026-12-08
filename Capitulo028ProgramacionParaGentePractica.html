@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ejercicios Prácticos: Ciclo While... Wend en Gambas.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+
+        .titulo {
+            width: 550px;  
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo028/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap028 / Septiembre-26-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Hacemos la teoría a un lado. En este módulo nos enfocaremos 100% en la práctica. El ciclo <span class="keyword">While... Wend</span> brilla en escenarios donde no sabemos cuándo terminará la ejecución, dependiendo completamente de las respuestas del usuario o de valores "centinela" (condiciones de ruptura).</p>
+            <p>
+                <span class="keyword">1.- </span> Ejercicio I: Verificación de Contraseña (Centinela Lógico)
+                <br><span class="keyword">2.- </span> Ejercicio II: Sumatoria Indefinida (Ruptura por número negativo)
+                <br><span class="keyword">3.- </span> Ejercicio III: Juego Interactivo "Adivina el Número"
+                <br><span class="keyword">4.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Ejercicio I: Verificación de Contraseña (Centinela Lógico)</h4>
+            <p>El uso más clásico del ciclo While es mantener un programa bloqueado hasta que el usuario ingrese la credencial correcta. La condición evalúa si el texto ingresado es diferente (<code>&lt;&gt;</code>) a la contraseña maestra. Mientras sea diferente, el bucle seguirá atrapando al usuario en la pantalla de <em>Input</em>.</p>
+            
+<pre><code>Public Sub Main()
+  Dim pass As String = ""
+  
+  Print "--- SISTEMA DE SEGURIDAD INICIADO ---"
+  
+  ' El ciclo corre MIENTRAS la contraseña no sea "CCT2026"
+  While (pass &lt;&gt; "CCT2026")
+    Print "Por favor, ingrese la contraseña maestra:"
+    Input pass
+    
+    If pass &lt;&gt; "CCT2026" Then
+      Print "[!] Contraseña incorrecta. Acceso denegado.\n"
+    Endif
+  Wend
+  
+  ' Si el programa llega aquí, es porque la condición del bucle se volvió falsa (sí era la contraseña)
+  Print "\n¡Acceso concedido! Bienvenido al sistema."
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Ejercicio II: Sumatoria Indefinida (Ruptura por negativo)</h4>
+            <p>¿Qué pasa si quieres hacer una caja registradora o un acumulador, pero no sabes cuántos artículos va a procesar el usuario? Usamos un valor "centinela". Le diremos al programa que siga pidiendo y sumando números <em>mientras</em> el valor ingresado sea mayor o igual a cero. Un número negativo funcionará como botón de salida automático.</p>
+
+<pre><code>Public Sub Main()
+  Dim numero As Integer = 0
+  Dim suma As Integer = 0
+  
+  Print "Calculadora Libre. (Ingresa un número negativo para finalizar)"
+  
+  ' La preverificación asume que el primer número inicializado es 0 (mayor o igual a cero)
+  While (numero &gt;= 0)
+    Print "Ingresa un número para añadir a la suma:"
+    Input numero
+    
+    ' Un If de seguridad para no sumar el número negativo que cierra el ciclo
+    If numero &gt;= 0 Then
+      suma += numero
+      Print " -&gt; Suma actual: "; suma
+    Endif
+  Wend
+  
+  Print "---"
+  Print "Bucle terminado por el usuario. Suma definitiva: "; suma
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Ejercicio III: Juego Interactivo "Adivina el Número"</h4>
+            <p>Combinando el concepto de la semilla aleatoria del capítulo de operador Módulo, este bucle <span class="keyword">While</span> crea un juego que te dará retroalimentación infinita ("más alto" o "más bajo") hasta que logres atinarle al número guardado en la memoria.</p>
+
+<pre><code>Public Sub Main()
+  Dim secreto As Integer
+  Dim intento As Integer = 0
+  Dim intentosTotales As Integer = 0
+  
+  ' Inicializamos el generador y creamos un número del 1 al 100
+  Randomize
+  secreto = Int(Rnd(1, 101))
+  
+  Print "He pensado en un número del 1 al 100."
+  Print "¡Adivina cuál es!"
+  
+  ' El bucle corre mientras el jugador no acierte
+  While (intento &lt;&gt; secreto)
+    Print "\nIngresa tu número:"
+    Input intento
+    intentosTotales += 1
+    
+    If intento &lt; secreto Then
+      Print "Demasiado bajo. Intenta de nuevo."
+    Else If intento &gt; secreto Then
+      Print "Demasiado alto. Intenta de nuevo."
+    Endif
+  Wend
+  
+  Print "================================="
+  Print "¡CORRECTO! El número era: "; secreto
+  Print "Te tomó "; intentosTotales; " intentos lograrlo."
+End</code></pre>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>Como pudiste notar a través de estos tres módulos prácticos, la estructura <span class="keyword">While... Wend</span> pasa de ser un simple contador aritmético a convertirse en una <strong>máquina de estados</strong>. Te permite mantener un programa vivo e interactivo, respondiendo a las pulsaciones y decisiones del usuario sin tener una fecha de caducidad escrita en el código de antemano.</p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo029ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

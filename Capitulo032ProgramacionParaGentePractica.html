@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ejercicios Prácticos: Ciclos Anidados en Gambas.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+
+        .titulo {
+            width: 600px;  
+            height: auto; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo032/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap032 / Septiembre-27-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>La teoría de la anidación puede sonar abstracta, pero en la práctica es la base del renderizado de gráficos y el procesamiento de matrices. En este módulo dejaremos de lado los conceptos y trabajaremos directamente con código por terminal, utilizando el ciclo <span class="keyword">For... Next</span> para manipular estructuras en dos y tres dimensiones.</p>
+            <p>
+                <span class="keyword">1.- </span> Ejemplo 1: La Cuadrícula Constante (Matriz 2D Simple)
+                <br><span class="keyword">2.- </span> Ejemplo 2: El Triángulo (Límites Dinámicos)
+                <br><span class="keyword">3.- </span> Ejemplo 3: Simulador de Reloj (Triple Anidación)
+                <br><span class="keyword">4.- </span> Ejercicios propuestos
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: La Cuadrícula Constante (Matriz 2D Simple)</h4>
+            <p>Empezaremos "dibujando" en la terminal. El objetivo es imprimir un cuadrado perfecto de 5x5 asteriscos. Para lograrlo, el bucle externo controlará los renglones (el salto de línea o eje Y), y el bucle interno controlará los caracteres impresos de izquierda a derecha (eje X).</p>
+            
+<pre><code>Public Sub Main()
+  Dim fila As Integer
+  Dim columna As Integer
+  
+  Print "--- Generando Matriz de 5x5 ---"
+  
+  For fila = 1 To 5
+    For columna = 1 To 5
+      ' En Gambas 3 el punto y coma (;) al final evita el salto de linea automatico
+      Print "* ";
+    Next
+    
+    ' Al terminar las 5 columnas, el bucle externo imprime un salto de linea
+    Print ""
+  Next
+End</code></pre>
+
+            <p>Como ambos bucles tienen límites fijos (<code>To 5</code>), el resultado visual será un bloque cuadrado. La terminal se rellenará exactamente con 25 caracteres impresos.</p>
+        </section>
+
+        <br>
+
+        <section>
+            <h4 style="color: yellow;">Análisis del ejemplo:</h4>
+            <p>Observa el orden en que ocurren las operaciones en memoria: el bucle exterior (<code>fila</code>) arranca en <code>1</code> y queda en espera mientras el bucle interior (<code>columna</code>) da sus 5 vueltas completas imprimiendo <code>* * * * * </code> en el mismo renglón gracias al punto y coma (<code>;</code>). Cuando <code>columna</code> termina en 5, se ejecuta <code>Print ""</code> para bajar de línea y recién entonces <code>fila</code> avanza a <code>2</code>.</p>
+            <p><span style="color: yellow;">Regla clave:</span> El total de iteraciones del bloque interno es igual al producto de ambos límites (<code>5 × 5 = 25</code> impresiones de asterisco), mientras que el salto de línea solo se ejecuta <code>5</code> veces.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: El Triángulo (Límites Dinámicos)</h4>
+            <p>Subamos el nivel lógico. ¿Qué pasa si queremos imprimir un triángulo rectángulo escalonado? No podemos usar un límite fijo en el bucle interno. La solución es hacer que el límite de la <code>columna</code> dependa directamente del valor actual de la <code>fila</code>.</p>
+
+<pre><code>Public Sub Main()
+  Dim fila As Integer
+  Dim columna As Integer
+  
+  Print "--- Dibujando un Triángulo ---"
+  
+  For fila = 1 To 6
+    ' Aqui esta la clave: el bucle interno cuenta hasta donde va el externo
+    For columna = 1 To fila
+      Print "* ";
+    Next
+    
+    Print ""
+  Next
+End</code></pre>
+            
+            <p>Analiza el comportamiento en memoria: en la vuelta 1, la <code>fila</code> vale 1, por lo que la <code>columna</code> va del 1 al 1 (imprime un asterisco). En la vuelta 4, la <code>fila</code> vale 4, por lo que la <code>columna</code> va del 1 al 4 (imprime cuatro asteriscos). Esta dependencia entre variables es la base de muchos algoritmos de ordenamiento y recorrido triangular de matrices.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: Simulador de Reloj (Triple Anidación)</h4>
+            <p>La anidación no se limita a dos niveles. En simulaciones físicas y temporales, a menudo usamos tres dimensiones (X, Y, Z) o, en este caso, horas, minutos y segundos. Vamos a crear la lógica de un reloj digital.</p>
+
+<pre><code>Public Sub Main()
+  Dim hora As Integer
+  Dim minuto As Integer
+  Dim segundo As Integer
+  
+  Print "Simulador de Reloj (Formato Corto 00:00:00 a 02:03:05):"
+  
+  ' Nivel 1: Horas (Bucle mas lento)
+  For hora = 0 To 2
+    ' Nivel 2: Minutos (Bucle intermedio)
+    For minuto = 0 To 3
+      ' Nivel 3: Segundos (Bucle mas rapido)
+      For segundo = 0 To 5
+        Print hora &amp; ":" &amp; minuto &amp; ":" &amp; segundo
+        ' (En la vida real aqui iria un comando Wait 1)
+      Next
+    Next
+  Next
+End</code></pre>
+            <p>El código imprimirá "0:0:0", "0:0:1", "0:0:2"... hasta llegar al "0:0:5". En ese punto, el bucle de segundos termina, devuelve el control al bucle de minutos que suma uno, y reinicia el bucle de segundos: "0:1:0". Es una representación directa de los engranajes mecánicos de una caja de transmisión, donde la rueda más rápida debe girar completamente para avanzar un solo "diente" de la rueda superior.</p>
+        </section>
+
+        <!-- ================= MARCADOR EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Marco hueco de asteriscos</h4>
+            <p>Solicita al usuario un tamaño entero <code>n</code> (por ejemplo, <code>n = 6</code>) y dibuja un cuadrado de <code>n × n</code> donde únicamente los bordes (primera fila, última fila, primera columna y última columna) se impriman con <code>* </code> y el interior quede vacío con espacios <code>  </code>. Usa ciclos <code>For...Next</code> anidados y un condicional <code>If...Or</code> interno.</p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Triángulo invertido de números</h4>
+            <p>Escribe un programa que pida un número entero positivo <code>n</code> y utilice dos ciclos <code>For...Next</code> anidados para imprimir un triángulo invertido como el siguiente (para <code>n = 5</code>):</p>
+<pre><code>5 4 3 2 1
+4 3 2 1
+3 2 1
+2 1
+1</code></pre>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Combinaciones de candado de 3 dígitos</h4>
+            <p>Utiliza tres ciclos <code>For...Next</code> anidados (cada uno del <code>0</code> al <code>9</code>) para generar todas las combinaciones posibles de un candado numérico de tres ruedas (de <code>0-0-0</code> a <code>9-9-9</code>), llevando un contador total que imprima al final cuántas combinaciones distintas existen (<code>1000</code>).</p>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>Con estos ejercicios pasamos de entender la sintaxis a moldear la salida visual y tridimensional. Has manipulado dos dimensiones constantes (cuadrícula), dimensiones interconectadas (triángulo) y hasta el conteo temporal con triple profundidad (reloj). Los bucles anidados incrementan la cantidad de operaciones por ciclo, pero resultan indispensables para procesar matrices, rejillas y simulaciones.</p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo033ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Arreglos tipo vector en GAMBAS.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-ArreglosVector / Noviembre-27-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>En este capítulo introducimos la primera estructura de datos compuesta del curso: los <span class="keyword">arreglos tipo vector</span> (arreglos unidimensionales). Veremos qué son, cómo se organizan físicamente en la memoria RAM, cuáles son las formas válidas de declararlos en Gambas 3, cómo manipularlos con sus métodos nativos y qué cuidados exige su manejo por referencia.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: El límite de las variables sueltas
+                <br><span class="keyword">2.- </span> Teoría: Fundamentos de los arreglos tipo vector
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> ¿Qué es un vector? Elementos, longitud e índices base cero
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Bajo el capó: Memoria contigua y acceso directo O(1)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Declaración en Gambas 3 (Tamaño fijo, Dinámicos y Literales)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Los dos errores clásicos: Arreglos incrustados y Out of Bounds
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Propiedades y métodos nativos esenciales (.Count, .Max, .Add, .Find, .Copy)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Referencia en memoria: Copiar un vector sin romper el original
+                <br><span class="keyword">3.- </span> Ejemplos prácticos en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: Declaración, escritura manual y lectura de un vector
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: Llenado y recorrido con bucle For (usando .Max)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: Vectores dinámicos en acción (.Add, .Find, .Remove y .Sort)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 4: Trampa de referencia vs .Copy() y paso a subrutinas
+                <br><span class="keyword">4.- </span> Ejercicios propuestos de arranque
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: El límite de las variables sueltas</h4>
+            <p>Hasta ahora, cada vez que necesitabas guardar un dato en tu programa creabas una variable individual con <code>Dim</code>: una caja para la edad, otra para el precio y otra para el resultado. Ese esquema funciona de maravilla cuando manejas tres o cuatro valores.</p>
+            <p>El muro aparece en cuanto necesitas trabajar con una <span class="keyword">colección</span>: las 30 calificaciones de un grupo, las lecturas de un sensor cada segundo durante un minuto o los nombres de 100 usuarios. Declarar <code>dato1</code>, <code>dato2</code>, <code>dato3</code>... hasta <code>dato100</code> haría imposible usar bucles, buscar valores o calcular promedios sin escribir cientos de líneas repetidas.</p>
+            <p>Para resolver ese problema existen los <span class="keyword">arreglos tipo vector</span> (o arreglos unidimensionales): una sola variable que reserva una fila ordenada de casillas del mismo tipo, donde cada casilla se identifica por un número de posición llamado <span class="keyword">índice</span>.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. ¿Qué es un vector? Elementos, longitud e índices base cero</h4>
+            <p>Un <span class="keyword">vector</span> es una estructura de datos <span class="keyword">lineal</span> (una sola dimensión), <span class="keyword">ordenada</span> y <span class="keyword">homogénea</span>: todas sus casillas deben almacenar exactamente el mismo tipo de dato (todos <code>Integer</code>, todos <code>Float</code>, todos <code>String</code> o todos <code>Boolean</code>).</p>
+            <p>Piensa en un vector como una fila de casilleros numerados pegados uno al lado del otro. En Gambas 3 —al igual que en C, Java y Python— la numeración siempre arranca en <span class="keyword">0</span> (indexado base cero):</p>
+
+<pre><code>Vector "edades" de longitud 5 (índices válidos: 0 hasta 4)
+
+  Índice:     [ 0 ]   [ 1 ]   [ 2 ]   [ 3 ]   [ 4 ]
+            +-------+-------+-------+-------+-------+
+  Valor:    |  18   |  21   |  19   |  25   |  20   |
+            +-------+-------+-------+-------+-------+
+               ^                                 ^
+         Primer elemento                   Último elemento
+           edades[0]                      edades[edades.Max]</code></pre>
+            <br>
+            <p>Distingue siempre estos tres términos sin confundirlos:</p>
+            <p>
+                <span class="keyword">Longitud / Tamaño (Count):</span> Cuántas casillas tiene en total el vector (en el dibujo, <code>5</code>).
+                <br><br>
+                <span class="keyword">Índice (Subíndice):</span> El número entero entre corchetes que indica la posición exacta (del <code>0</code> al <code>4</code>). El último índice válido siempre es <code>Longitud - 1</code>.
+                <br><br>
+                <span class="keyword">Elemento (Valor):</span> El dato real guardado adentro de esa casilla (por ejemplo, en el índice <code>1</code> el elemento vale <code>21</code>).
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Bajo el capó: Memoria contigua y acceso directo O(1)</h4>
+            <p>¿Por qué los vectores son tan rápidos? Porque cuando declaras un vector, el sistema operativo reserva un <span class="keyword">bloque continuo e ininterrumpido</span> de bytes en la memoria RAM.</p>
+            <p>Si un vector de enteros (donde cada <code>Integer</code> ocupa <span class="keyword">4 bytes</span>) empieza en la dirección de memoria <code>1000</code>, la computadora no tiene que recorrer casilla por casilla para leer <code>edades[3]</code>; calcula su dirección exacta con una sola suma y multiplicación:</p>
+
+<pre><code>Direccion(i) = Direccion_Base + (i * Tamaño_Del_Tipo)
+Direccion(3) = 1000 + (3 * 4) = 1012</code></pre>
+            <br>
+            <p>Por eso leer o escribir cualquier posición <code>v[i]</code> de un vector tiene complejidad constante <span class="keyword">O(1)</span>: tarda exactamente lo mismo acceder al elemento <code>v[0]</code> que al elemento <code>v[999999]</code>. Además, esta fórmula explica por qué los índices empiezan en <code>0</code>: porque el primer elemento tiene un desplazamiento (<em>offset</em>) de <code>0</code> bytes respecto a la dirección base.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Cómo declarar vectores en Gambas 3</h4>
+            <p>Gambas 3 ofrece tres formas principales de crear un vector dentro de tus subrutinas, dependiendo de si conoces su tamaño desde el principio o si crecerá sobre la marcha:</p>
+            <table>
+                <tr>
+                    <th>Modalidad</th>
+                    <th>Sintaxis en Gambas 3</th>
+                    <th>Cuándo usarla</th>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Tamaño inicial fijo</span></td>
+                    <td><code>Dim v As New Integer[5]</code></td>
+                    <td>Cuando ya sabes cuántas casillas necesitas (crea índices del <code>0</code> al <code>4</code> llenos de <code>0</code>).</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Vector dinámico vacío</span></td>
+                    <td><code>Dim v As New String[]</code></td>
+                    <td>Cuando no sabes cuántos datos capturará el usuario; crece conforme llamas a <code>v.Add()</code>.</td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Lista literal directa</span></td>
+                    <td><code>Dim v As Float[] = [9.5, 8.0, 7.5]</code></td>
+                    <td>Cuando ya tienes los valores fijos definidos al escribir el código.</td>
+                </tr>
+            </table>
+            <br>
+            <p><span class="keyword">Valores por defecto al usar <code>New Tipo[n]</code>:</span> Gambas limpia la memoria automáticamente: los vectores numéricos (<code>Integer</code>, <code>Long</code>, <code>Float</code>) nacen en <span class="keyword">0</span>, los de <code>Boolean</code> nacen en <span class="keyword">False</span> y los de <code>String</code> nacen como texto vacío <code>""</code>.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Los dos errores clásicos que debes evitar desde el día uno</h4>
+            <p>Antes de picar código, memoriza estas dos trampas para no perder tiempo buscando fallos:</p>
+            <p>
+                <span class="keyword">Error 1 — "Las matrices incrustadas están prohibidas aquí":</span>
+                <br>En Gambas 3, la sintaxis <code>Dim v[5] As Integer</code> (con los corchetes pegados al nombre) define un arreglo incrustado que <span class="keyword">solo</span> se permite a nivel de módulo/clase, nunca adentro de <code>Main()</code> ni de otra subrutina. Adentro de tus funciones usa siempre <code>Dim v As New Integer[5]</code>.
+                <br><br>
+                <span class="keyword">Error 2 — "Out of bounds" (Índice fuera de rango):</span>
+                <br>Ocurre cuando intentas acceder a un índice negativo (<code>v[-1]</code>) o igual/mayor al tamaño del vector (por ejemplo, leer <code>v[5]</code> en un vector de 5 elementos). Respeta siempre el límite seguro: de <code>0</code> hasta <code>v.Max</code> (o <code>v.Count - 1</code>).
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>5. Propiedades y métodos esenciales de un vector en Gambas 3</h4>
+            <p>En Gambas 3, los vectores son objetos con herramientas integradas que te ahorran muchísimo trabajo:</p>
+            <p>
+                <span class="keyword">v.Count</span> (o <code>v.Length</code>): Devuelve cuántos elementos tiene el vector actualmente.
+                <br><span class="keyword">v.Max</span>: Devuelve el índice de la última casilla (<code>v.Count - 1</code>). Si está vacío devuelve <code>-1</code>.
+                <br><span class="keyword">v.Add(valor)</span>: Agrega un nuevo elemento al final del vector dinámico.
+                <br><span class="keyword">v.Remove(indice)</span>: Elimina el elemento en esa posición y recorre los demás hacia la izquierda.
+                <br><span class="keyword">v.Pop()</span>: Quita y devuelve el último elemento del vector.
+                <br><span class="keyword">v.Find(valor)</span>: Busca el valor y devuelve su primer índice (o <code>-1</code> si no existe).
+                <br><span class="keyword">v.Fill(valor)</span>: Rellena todas las casillas existentes con un mismo dato.
+                <br><span class="keyword">v.Sort() / v.Reverse()</span>: Ordena o invierte el vector directamente en su sitio.
+                <br><span class="keyword">v.Clear()</span>: Vacía el vector dejando su tamaño en <code>0</code>.
+                <br><span class="keyword">v.Copy()</span>: Crea una copia independiente en otra zona de memoria.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>6. Referencia en memoria: ¿Por qué <code>b = a</code> NO copia un vector?</h4>
+            <p>Este detalle es crucial en Gambas 3. Una variable de vector no guarda los números dentro de sí misma; guarda la <span class="keyword">dirección de memoria</span> donde vive el vector.</p>
+            <p>Si escribes <code>b = a</code>, no estás duplicando las casillas: estás haciendo que <span class="keyword">ambos nombres apunten al mismo bloque de memoria</span>. Si luego cambias <code>b[0] = 999</code>, también habrás cambiado <code>a[0]</code>. Lo mismo ocurre cuando pasas un vector como parámetro a una subrutina: se pasa <span class="keyword">por referencia</span>, así que cualquier cambio hecho adentro afecta al vector original. Si necesitas un duplicado independiente, usa siempre <span class="keyword">b = a.Copy()</span>.</p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: Declaración, escritura manual y lectura básica</h4>
+            <p>Empecemos sin bucles para observar exactamente cómo se llena y se consulta cada casilla de un vector de 4 enteros:</p>
+
+<pre><code>' Gambas module file (Main.module)
+
+Public Sub Main()
+
+    ' Declaramos un vector de 4 casillas (índices 0, 1, 2 y 3)
+    Dim puntajes As New Integer[4]
+
+    ' Guardamos datos manualmente en cada índice
+    puntajes[0] = 85
+    puntajes[1] = 92
+    puntajes[2] = 74
+    puntajes[3] = 100
+
+    ' Lectura de casillas y propiedades básicas
+    Print "Primer puntaje  [0]: "; puntajes[0]
+    Print "Último puntaje  [3]: "; puntajes[puntajes.Max]
+    Print "Cantidad de elementos: "; puntajes.Count
+    Print "Índice máximo válido:  "; puntajes.Max
+
+    ' También podemos modificar un valor ya existente
+    puntajes[2] = puntajes[2] + 6
+    Print "Puntaje [2] actualizado: "; puntajes[2]
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: Captura y recorrido con bucle For</h4>
+            <p>Aquí aprovechamos la verdadera fuerza de los vectores: capturar 5 calificaciones por teclado, almacenarlas y calcular su promedio usando un bucle <code>For</code> controlado de forma segura con <code>notas.Max</code>:</p>
+
+<pre><code>Public Sub CapturaConBucle()
+
+    Dim notas As New Float[5]
+    Dim i As Integer
+    Dim sEntrada As String
+    Dim suma As Float = 0
+
+    Print "=== CAPTURA DE 5 CALIFICACIONES ==="
+    For i = 0 To notas.Max
+        Print "Ingresa la calificación #"; (i + 1); ": ";
+        Input sEntrada
+
+        Try notas[i] = CFloat(sEntrada)
+        If Error Then
+            Print "Dato inválido, se guardará 0.0"
+            notas[i] = 0.0
+        Endif
+
+        suma = suma + notas[i]
+    Next
+
+    Print ""
+    Print "=== CONTENIDO DEL VECTOR ==="
+    For i = 0 To notas.Max
+        Print "Índice ["; i; "] -&gt; "; Format(notas[i], "0.0")
+    Next
+
+    Print ""
+    Print "Promedio general: "; Format(suma / notas.Count, "0.00")
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: Vectores dinámicos (.Add, .Find, .Remove y .Sort)</h4>
+            <p>Mira qué cómodo es administrar una lista de herramientas cuyo tamaño cambia durante la ejecución usando un vector dinámico vacío (<code>New String[]</code>):</p>
+
+<pre><code>Public Sub VectorDinamico()
+
+    Dim herramientas As New String[]
+    Dim pos As Integer
+    Dim i As Integer
+
+    ' 1. Agregamos elementos dinámicamente (el tamaño crece solo)
+    herramientas.Add("Cautín")
+    herramientas.Add("Multímetro")
+    herramientas.Add("Pinzas")
+    herramientas.Add("Osciloscopio")
+
+    Print "Total inicial: "; herramientas.Count
+
+    ' 2. Buscamos la posición de un elemento con .Find()
+    pos = herramientas.Find("Pinzas")
+    If pos &lt;&gt; -1 Then
+        Print "'Pinzas' encontrada en el índice ["; pos; "]. Eliminando..."
+        herramientas.Remove(pos)
+    Endif
+
+    ' 3. Ordenamos alfabéticamente el vector restante
+    herramientas.Sort(gb.Ascent)
+
+    ' 4. Imprimimos el resultado final
+    Print ""
+    Print "Lista final ordenada (" &amp; herramientas.Count &amp; " elementos):"
+    For i = 0 To herramientas.Max
+        Print "  ["; i; "] "; herramientas[i]
+    Next
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 4: Referencia vs .Copy() y paso a subrutinas</h4>
+            <p>Ejecuta este ejemplo en Gambas 3 para comprobar en vivo la diferencia entre asignar una referencia (<code>alias = original</code>) y crear un duplicado real (<code>clon = original.Copy()</code>):</p>
+
+<pre><code>Public Sub ProbarReferencias()
+
+    Dim original As Integer[] = [10, 20, 30]
+    Dim alias As Integer[]
+    Dim clon As Integer[]
+
+    ' Asignación directa: ambos apuntan al MISMO vector en RAM
+    alias = original
+
+    ' Copia real: crea un vector nuevo e independiente
+    clon = original.Copy()
+
+    ' Modificamos alias[0] y clon[0]
+    alias[0] = 999
+    clon[0] = 555
+
+    Print "original[0]: "; original[0]  ' Imprime 999 (¡fue afectado por alias!)
+    Print "alias[0]:    "; alias[0]     ' Imprime 999
+    Print "clon[0]:     "; clon[0]      ' Imprime 555 (intacto e independiente)
+
+    ' Al pasar original a una Sub, también se modifica por referencia
+    DuplicarValores(original)
+    Print "original[1] tras DuplicarValores: "; original[1]  ' Imprime 40
+
+End
+
+Public Sub DuplicarValores(vec As Integer[])
+
+    Dim i As Integer
+
+    For i = 0 To vec.Max
+        vec[i] = vec[i] * 2
+    Next
+
+End</code></pre>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Ejercicios propuestos de arranque</h4>
+            <p>Antes de pasar a la batería avanzada de ejercicios de vectores, resuelve estos tres problemas cortos para afianzar la sintaxis en Gambas 3:</p>
+            <br>
+            <p>
+                <span class="keyword">Ejercicio 1: Vector de cuadrados</span>
+                <br>Declara un vector de tamaño fijo de <code>10</code> enteros (<code>New Integer[10]</code>). Usa un bucle <code>For</code> para guardar en cada casilla <code>i</code> el cuadrado de <code>i + 1</code> (<code>1, 4, 9, 16, ..., 100</code>). Luego imprímelo al revés (del índice <code>9</code> al <code>0</code> con <code>Step -1</code>) sin usar <code>.Reverse()</code>.
+                <br><br>
+                <span class="keyword">Ejercicio 2: Lista dinámica de compras con buscador</span>
+                <br>Crea un vector dinámico <code>lista As New String[]</code>. Permite al usuario agregar artículos en un bucle hasta que escriba la palabra <code>"fin"</code>. Al terminar, muestra cuántos artículos guardó, ordénalos alfabéticamente y pídele un artículo a buscar usando <code>.Find()</code> para indicarle si está o no en su lista.
+                <br><br>
+                <span class="keyword">Ejercicio 3: Suma de dos vectores elemento a elemento</span>
+                <br>Declara tres vectores de <code>5</code> enteros: <code>vecA</code>, <code>vecB</code> y <code>vecC</code>. Llena <code>vecA</code> y <code>vecB</code> con números aleatorios entre <code>1</code> y <code>50</code>. Calcula <code>vecC[i] = vecA[i] + vecB[i]</code> en cada índice e imprime los tres vectores en columnas paralelas para comprobar la suma.
+            </p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Un <span class="keyword">arreglo tipo vector</span> transforma decenas o miles de datos del mismo tipo en una sola estructura ordenada, contigua en memoria y accesible en tiempo constante <span class="keyword">O(1)</span> mediante índices base cero.
+            </p>
+            <p>
+                Recordar las reglas propias de Gambas 3 —declarar siempre con <code>New Tipo[n]</code> o <code>New Tipo[]</code> dentro de subrutinas, controlar los límites con <code>.Max</code> y <code>.Count</code> para evitar errores <em>Out of bounds</em>, y usar <code>.Copy()</code> cuando necesites duplicar datos sin compartir referencias— te deja preparado para resolver ejercicios avanzados, implementar algoritmos de ordenamiento y dar el salto a los arreglos tipo matriz.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./GrimorioProgramacionParaGentePractica.html">← Volver al Menú del Curso</a>
+        </div>
+
+    </main>
+</body>
+</html>

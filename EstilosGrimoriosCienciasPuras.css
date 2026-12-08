@@ -1,0 +1,122 @@
+/* 1. FUENTES Y CONFIGURACIÓN GLOBAL */
+@font-face {
+    font-family: "DOS";
+    src: url("../font/Perfect DOS VGA 437 Win.ttf");
+}
+
+body {
+    background-color: #5a5065;
+    zoom: 0.5;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. BARRA LATERAL (SIDEBAR) */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 220px;
+    background-color: #846f3477;
+    border-right: 6px solid rgba(0, 0, 0, 0.574);
+    outline: 4px solid black;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "DOS", monospace;
+    z-index: 1000;
+}
+
+.sidebar img {
+    max-width: 120px;
+    margin-bottom: 20px;
+}
+
+.sidebar a {
+    display: block;
+    margin: 8px 0;
+    padding: 8px;
+    text-decoration: none;
+    color: white;
+    border: 3px solid white;
+    background-color: black;
+    width: 90%;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.sidebar a:hover {
+    background-color: black;
+    color: black;
+}
+
+/* 3. CONTENEDOR Y COLUMNAS */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 15px; /* Espacio entre las columnas */
+}
+
+.column {
+    flex: 1;
+    min-width: 200px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    background-color: #a19c9c;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+/* Variantes de columna */
+.column.la-base {
+    background-color: #f08080;
+}
+
+.column a {
+    display: inline-block;
+    text-align: left;
+    color: blue;
+    text-decoration: none;
+}
+
+.column p {
+    margin: 5px 0;
+    text-align: left;
+}
+
+.column .que-rico {
+    margin-top: auto; /* Empuja el botón al fondo */
+    text-align: center;
+}
+
+/* 4. CONTENIDO PRINCIPAL (MAIN) */
+main {
+    margin-left: 240px;
+    padding: 20px;
+    font-family: "DOS", monospace;
+    color: white;
+    width: calc(100% - 240px);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 5. UTILIDADES E IMÁGENES */
+.img-pequeña {
+    float: left;
+    width: 200px;
+    margin-right: 15px;
+}
+
+.reduced-margin {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}

@@ -1,0 +1,223 @@
+
+
+/*puto el que lo lea*/
+
+
+
+
+
+
+
+
+body {
+    zoom: 0.6;
+}
+
+
+
+
+
+
+
+
+/* ==== FUENTE RETRO ==== */
+@font-face {
+    font-family: "DOS";
+    src: url("https://raw.githubusercontent.com/ZoneF1/TesisGrimorios/master/font/Perfect%20DOS%20VGA%20437%20Win.ttf");
+}
+
+
+    /* ==== BOTÓN SIGUIENTE CAPÍTULO ==== */
+.next-chapter {
+    width: 100%;
+    text-align: center;
+    margin: 40px 0 20px 0;
+    font-family: "DOS", monospace;
+}
+
+.next-chapter a {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: black;
+    color: white;
+    text-decoration: none;
+    border: 3px solid rgb(255, 166, 0);
+    transition: all 0.2s ease;
+}
+
+.next-chapter a:hover {
+    background-color: rgb(255, 255, 0);
+    color: black;
+}
+
+.float-right {
+    float: right;
+    margin-left: 20px; 
+    margin-bottom: 10px;
+    width: 200px;
+}
+
+
+
+/* ==== ESTILOS GENERALES ==== */
+body {
+    background-color: #5a5065;
+    font-family: "DOS", monospace;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    color: yellow;
+    text-decoration: none;
+}
+
+h1 {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+p {
+    line-height: 1.6;
+    margin: 1em 0;
+    color: lightgray;
+    text-align: justify;
+}
+
+/* ==== CONTENIDO PRINCIPAL ==== */
+main {
+    margin: 20px auto;
+    padding: 20px;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+}
+
+/* ==== BOTÓN MENÚ SUPERIOR ==== */
+.top-menu-button {
+    text-align: left;
+    padding: 20px;
+}
+
+.top-menu-button a {
+    display: inline-block;
+    padding: 8px 16px;
+    text-decoration: none;
+    color: white;
+    background-color: black;
+    border: 3px solid yellow;
+    transition: background 0.2s;
+}
+
+.top-menu-button a:hover {
+    background-color: rgb(0, 0, 0);
+    color: black;
+}
+
+/* ==== BOTÓN SIGUIENTE CAPÍTULO ==== */
+.next-chapter {
+    width: 100%;
+    text-align: center;
+    margin: 40px 0 20px 0;
+    font-family: "DOS", monospace;
+}
+
+.next-chapter a {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: black;
+    color: white;
+    text-decoration: none;
+    border: 3px  rgb(255, 166, 0);
+    transition: all 0.2s ease;
+}
+
+.next-chapter a:hover {
+    background-color: 255, 166, 0;
+    color: black;
+}
+
+/* ==== IMÁGENES Y FLOTADOS ==== */
+.float-right {
+    float: right;
+    margin-left: 20px;
+    max-width: 300px;
+}
+
+.image-container {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.image-container img {
+    width: 90%;
+    max-width: 900px;
+    height: auto;
+    border: 3px solid cadetblue;
+    padding: 5px;
+    background: black;
+}
+
+.caption {
+    color: cadetblue;
+    font-size: 0.9em;
+    margin-top: 8px;
+}
+/* ==== TABLAS ==== */
+table {
+  /* Ancho fijo para evitar que sea responsiva */
+  min-width: 800px; 
+  /* Color extraído de imagen.png aplicado a toda la tabla */
+  background-color: #261E30 !important; 
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid rgba(255, 191, 0, 0.323);
+  color: white !important; 
+}
+
+/* Se eliminaron los colores de fondo de 'th' y de las filas pares 
+   para que el fondo general (#261E30) domine toda la tabla */
+
+/* Se eliminó la regla tr:hover para que no cambie de color al pasar el cursor */
+
+       /*PARA PODER ENSEÑAR CODIGOOOOOOOO*/
+
+                pre {
+                    background-color: #3a3045;
+                    border: 2px solid white;
+                    padding: 15px;
+                    overflow-x: auto;
+                    margin: 20px 0;
+                }
+
+                code {
+                    font-family: "DOS", monospace !important; 
+                    color: red; 
+                    font-size: 1.1em;
+                }
+
+
+       /*Marco*/
+
+        
+        .marco-morado {
+        border: 10px solid #2d114d;
+        border-radius: 4px;
+        padding: 0;
+        margin-left: 20px;
+        margin-bottom: 15px;
+        }
+
+
+
+
+

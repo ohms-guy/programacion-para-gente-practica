@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Arreglos Tridimensionales: Introducción Teórica</title>
+
+<link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+        <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Arreglos3D / Noviembre-27-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Este capítulo es una introducción puramente teórica y conceptual a los <span class="keyword">arreglos tridimensionales (3D)</span>. Antes de intentar recorrer cubos de datos con tres bucles anidados, vamos a construir la intuición geométrica, entender cómo se organizan sus coordenadas, descubrir qué ocurre realmente dentro de la memoria RAM y conocer dónde se usan en el mundo real.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: Saltando fuera de la hoja plana
+                <br><span class="keyword">2.- </span> Teoría: Fundamentos de los Arreglos Tridimensionales
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> La escalera de dimensiones (0D, 1D, 2D y 3D)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Anatomía de un arreglo 3D: Capas, Filas y Columnas
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Tres modelos mentales para visualizarlos sin marearse
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> La verdad oculta: En la RAM no existen los cubos
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> El costo computacional: Explosión de memoria y O(n³)
+                <br><span class="keyword">3.- </span> Ejemplos conceptuales (El 3D en la vida real)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: Un edificio de departamentos (Coordenadas exactas)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: Imágenes digitales, videojuegos (Vóxeles) y hojas de cálculo
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: Vistazo simbólico a su sintaxis en Gambas3
+                <br><span class="keyword">4.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: Saltando fuera de la hoja plana</h4>
+            <p>Cuando aprendiste <span class="keyword">vectores</span>, pensabas en una sola fila de casillas numeradas, como una regla o un renglón de cuaderno. Cuando pasaste a <span class="keyword">matrices</span>, ganaste una segunda dimensión: filas y columnas formando una tabla plana, exactamente como una hoja de cálculo.</p>
+            <p>Pero el mundo real rara vez cabe en una sola hoja plana. ¿Qué pasa si tienes la tabla de calificaciones de un grupo (alumnos × materias), pero necesitas guardar esa misma tabla para <span class="keyword">4 semestres distintos</span>? O ¿qué pasa si quieres representar un espacio físico con <span class="keyword">largo, ancho y alto</span>?</p>
+            <p>Ahí nacen los <span class="keyword">arreglos tridimensionales</span>. Aunque el nombre suena intimidante, no introducen ninguna regla mágica nueva: un arreglo 3D es simplemente <span class="keyword">una pila ordenada de matrices del mismo tamaño</span>. En lugar de tener una sola hoja de papel, ahora tienes un <span class="keyword">libro completo</span> lleno de hojas idénticas.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. La escalera de dimensiones (0D, 1D, 2D y 3D)</h4>
+            <p>La forma más limpia de entender una estructura multidimensional es ver cómo evoluciona cada vez que agregamos un nuevo índice (una nueva coordenada necesaria para localizar un dato único):</p>
+            <table>
+                <tr>
+                    <th>Dimensión</th>
+                    <th>Nombre común</th>
+                    <th>Analogía geométrica</th>
+                    <th>Coordenadas</th>
+                    <th>Bucles para recorrerlo</th>
+                </tr>
+                <tr>
+                    <td><h4>0D</h4></td>
+                    <td>Variable escalar</td>
+                    <td>Un solo punto / caja</td>
+                    <td><code>x</code> (0 índices)</td>
+                    <td>Ninguno</td>
+                </tr>
+                <tr>
+                    <td><h4>1D</h4></td>
+                    <td>Vector / Lista</td>
+                    <td>Una línea recta</td>
+                    <td><code>v[i]</code> (1 índice)</td>
+                    <td>1 bucle</td>
+                </tr>
+                <tr>
+                    <td><h4>2D</h4></td>
+                    <td>Matriz / Tabla</td>
+                    <td>Un plano / hoja</td>
+                    <td><code>m[f, c]</code> (2 índices)</td>
+                    <td>2 bucles anidados</td>
+                </tr>
+                <tr>
+                    <td><h4>3D</h4></td>
+                    <td>Arreglo 3D / Cubo</td>
+                    <td>Un volumen / libro</td>
+                    <td><code>a[p, f, c]</code> (3 índices)</td>
+                    <td>3 bucles anidados</td>
+                </tr>
+            </table>
+            <br>
+            <p><em>Dato extra de matemáticas y computación:</em> Aunque aquí nos detenemos en 3 dimensiones, en teoría los lenguajes de programación permiten arreglos de 4, 5 o <code>N</code> dimensiones (en ciencia de datos e inteligencia artificial, a cualquier arreglo general de múltiples dimensiones se le llama <span class="keyword">tensor</span>).</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Anatomía de un arreglo 3D: Capas, Filas y Columnas</h4>
+            <p>Para señalar una casilla exacta dentro de un arreglo tridimensional, la computadora necesita obligatoriamente <span class="keyword">tres números enteros</span> llamados índices. Por convención, al igual que en vectores y matrices, todos comienzan en <span class="keyword">0</span>:</p>
+            <p>
+                <span class="keyword">1.- Primer índice — Profundidad / Capa / Página (z o p):</span>
+                <br>Selecciona <em>en cuál de todas las matrices</em> estamos trabajando (como elegir el número de página de un libro o el piso de un edificio).
+                <br><br>
+                <span class="keyword">2.- Segundo índice — Fila (f o y):</span>
+                <br>Una vez elegida la capa, selecciona el renglón horizontal dentro de esa tabla específica.
+                <br><br>
+                <span class="keyword">3.- Tercer índice — Columna (c o x):</span>
+                <br>Finalmente, señala la casilla vertical exacta dentro de ese renglón.
+            </p>
+            <p><span class="keyword">Regla de homogeneidad:</span> Igual que cualquier arreglo clásico, un arreglo tridimensional es <span class="keyword">homogéneo</span> y <span class="keyword">rectangular</span>. Todas sus casillas deben guardar exactamente el mismo tipo de dato (todos enteros, todos decimales o todas cadenas de texto), y todas sus capas tienen exactamente el mismo número de filas y columnas.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Tres modelos mentales para visualizarlo sin marearse</h4>
+            <p>Intentar dibujar un cubo lleno de números en tu cabeza suele ser confuso. En la práctica, los programadores usan alguna de estas tres metáforas según el problema:</p>
+            <p>
+                <span class="keyword">1.- El Libro de Tablas (La más fácil):</span>
+                <br>Piensa en un libro de Excel con varias pestañas abajo. Cada pestaña es una matriz 2D (filas y columnas). El primer índice solo te dice en qué pestaña o página estás parado: <code>libro[pagina, renglon, columna]</code>.
+                <br><br>
+                <span class="keyword">2.- El Cubo de Rubik (Espacial):</span>
+                <br>Un cubo de 3×3×3 tiene 27 cubitos totales organizados en ancho, alto y profundidad. Es la metáfora ideal cuando trabajas con física, simulaciones de temperatura en un cuarto o mapas 3D: <code>espacio[x, y, z]</code>.
+                <br><br>
+                <span class="keyword">3.- La Línea de Tiempo de Matrices (Secuencial):</span>
+                <br>Imagina una matriz 2D que guarda un mapa de sensores, pero necesitas tomar una "foto" cada hora. Cada capa nueva representa un instante distinto en el tiempo: <code>registro[hora, fila, columna]</code>.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. La verdad oculta: En la RAM no existen los cubos</h4>
+            <p>Este es uno de los conceptos más importantes de la arquitectura de computadoras: <span class="keyword">físicamente, la memoria RAM de tu PC NO es tridimensional</span>. La RAM es una gigantesca cinta unidimensional de bytes numerados uno tras otro (dirección 0, 1, 2, 3...).</p>
+            <p>Entonces, ¿cómo guarda tu computadora un cubo de datos en una cinta plana? <span class="keyword">Aplanándolo capa por capa y fila por fila</span> (orden llamado <em>Row-Major</em>). El lenguaje de programación te ofrece la ilusión cómoda de escribir <code>cubo[p, f, c]</code>, pero por debajo calcula la dirección lineal exacta con una sola fórmula aritmética en <code>O(1)</code>:</p>
+
+            <pre><code>
+Posicion_Lineal = (p * Total_Filas * Total_Columnas) + (f * Total_Columnas) + c
+            </code></pre>
+            <br>
+            <p>Piénsalo así: para llegar a la página <code>p</code>, primero te saltas todas las casillas completas de las <code>p</code> páginas anteriores (<code>p * Filas * Columnas</code>); luego te saltas las <code>f</code> filas anteriores de esa página (<code>f * Columnas</code>); y por último avanzas <code>c</code> pasos hasta tu casilla exacta. Gracias a esa simple multiplicación, leer cualquier punto de un cubo gigante es igual de instantáneo que leer una variable suelta.</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>5. El costo real: Explosión de memoria y O(n³)</h4>
+            <p>Agregar una tercera dimensión tiene un precio enorme que todo ingeniero debe calcular antes de declarar un arreglo 3D. El total de celdas se obtiene <span class="keyword">multiplicando las tres dimensiones</span>: <code>Total = Capas × Filas × Columnas</code>.</p>
+            <p>Observa qué rápido crece el consumo de memoria RAM suponiendo enteros estándar de <span class="keyword">4 bytes</span> por celda:</p>
+            <table>
+                <tr>
+                    <th>Tamaño del Cubo</th>
+                    <th>Total de celdas</th>
+                    <th>Memoria RAM aproximada</th>
+                    <th>Impacto</th>
+                </tr>
+                <tr>
+                    <td><h4>10 × 10 × 10</h4></td>
+                    <td>1,000</td>
+                    <td>~4 KB</td>
+                    <td><span class="keyword">Despreciable</span></td>
+                </tr>
+                <tr>
+                    <td><h4>100 × 100 × 100</h4></td>
+                    <td>1,000,000</td>
+                    <td>~4 MB</td>
+                    <td><span class="keyword">Ligero</span></td>
+                </tr>
+                <tr>
+                    <td><h4>500 × 500 × 500</h4></td>
+                    <td>125,000,000</td>
+                    <td>~500 MB</td>
+                    <td><span class="keyword">Pesado</span></td>
+                </tr>
+                <tr>
+                    <td><h4>1000 × 1000 × 1000</h4></td>
+                    <td>1,000,000,000</td>
+                    <td>~4 GB</td>
+                    <td><span class="keyword">Puede agotar la RAM</span></td>
+                </tr>
+            </table>
+            <br>
+            <p>Lo mismo pasa con el tiempo de ejecución: recorrer por completo un arreglo cúbico de tamaño <code>n × n × n</code> exige <span class="keyword">tres bucles anidados</span> (uno por cada dimensión), lo que produce una complejidad temporal cúbica de <span class="keyword">O(n³)</span>. Multiplicar el tamaño de cada lado por 10 multiplica el trabajo del procesador por <span class="keyword">1,000</span>.</p>
+        </section>
+
+        <!-- ================= EJEMPLOS CONCEPTUALES ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: El edificio de departamentos (Visualización de coordenadas)</h4>
+            <p>Imagina un pequeño edificio de <span class="keyword">2 pisos</span> (capas 0 y 1). Cada piso tiene <span class="keyword">2 pasillos</span> (filas 0 y 1) y <span class="keyword">3 puertas</span> por pasillo (columnas 0, 1 y 2). En total son <code>2 × 2 × 3 = 12</code> departamentos, y en cada celda guardamos cuántas personas viven ahí:</p>
+
+            <pre><code>
+PISO 0 (Planta Baja):                PISO 1 (Primer Nivel):
+       Col 0  Col 1  Col 2                  Col 0  Col 1  Col 2
+Fil 0 [  2  ][  4  ][  1  ]          Fil 0 [  3  ][  0  ][  5  ]
+Fil 1 [  1  ][  3  ][  2  ]          Fil 1 [  2  ][  4  ][  1  ]
+            </code></pre>
+            <br>
+            <p>Ahora lee cómo las tres coordenadas apuntan sin ambigüedad a un único departamento:</p>
+            <p>
+                <span class="keyword">- edificio[0, 0, 1]</span> → Piso 0, Pasillo 0, Puerta 1 → contiene <span class="keyword">4</span> personas.
+                <br><span class="keyword">- edificio[1, 0, 2]</span> → Piso 1, Pasillo 0, Puerta 2 → contiene <span class="keyword">5</span> personas.
+                <br><span class="keyword">- edificio[1, 0, 1]</span> → Piso 1, Pasillo 0, Puerta 1 → contiene <span class="keyword">0</span> personas (desocupado).
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: ¿Dónde viven los arreglos 3D en el mundo real?</h4>
+            <p>Aunque rara vez necesites más de dos dimensiones en ejercicios básicos de consola, los arreglos tridimensionales sostienen tecnologías que usas todos los días:</p>
+            <p>
+                <span class="keyword">1.- Fotografías e Imágenes Digitales (RGB):</span>
+                <br>Una foto a color en memoria es un arreglo 3D de tamaño <code>[Alto, Ancho, 3]</code>. El plano 2D son las coordenadas <code>(y, x)</code> de cada píxel, y la tercera dimensión tiene exactamente 3 capas: la intensidad de <span class="keyword">Rojo (0)</span>, <span class="keyword">Verde (1)</span> y <span class="keyword">Azul (2)</span>.
+                <br><br>
+                <span class="keyword">2.- Videojuegos de bloques / Vóxeles (Tipo Minecraft):</span>
+                <br>Un mundo de bloques se divide en regiones llamadas <em>chunks</em> que son literalmente arreglos 3D de <code>[X, Y, Z]</code> (por ejemplo, <code>16 × 256 × 16</code>). Cada casilla guarda un número entero que indica qué bloque ocupa ese metro cúbico del espacio (<code>0</code> = aire, <code>1</code> = piedra, <code>2</code> = tierra, etc.).
+                <br><br>
+                <span class="keyword">3.- Medicina e Ingeniería (Tomografías y Simulaciones):</span>
+                <br>Una tomografía computarizada (TAC) apila cientos de radiografías 2D una encima de otra formando un volumen 3D del cuerpo humano. En ingeniería mecánica y física, se usan mallas 3D para simular cómo se distribuye el calor o la presión del aire alrededor de un objeto.
+                <br><br>
+                <span class="keyword">4.- Libros de Hojas de Cálculo:</span>
+                <br>Un archivo de Excel con varias hojas mensuales idénticas (Enero, Febrero, Marzo... Diciembre) es conceptualmente un arreglo 3D de <code>[12 meses, filas, columnas]</code>.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: Vistazo simbólico en Gambas3 (Solo para perderle el miedo)</h4>
+            <p>Aunque este capítulo es teórico, vale la pena ver en 10 líneas que la sintaxis en Gambas3 sigue exactamente la misma regla que aprendiste en matrices, solo agregando una tercera dimensión separada por coma:</p>
+
+            <pre><code>
+' Declaración del edificio del Ejemplo 1: 2 pisos, 2 pasillos, 3 puertas
+Dim edificio As New Integer[2, 2, 3]
+
+' Escritura en una coordenada exacta: [piso, pasillo, puerta]
+edificio[1, 0, 2] = 5
+
+' Estructura conceptual de 3 bucles anidados para recorrerlo por completo
+For p = 0 To 1              ' Recorre cada PISO (capa)
+    For f = 0 To 1          ' Recorre cada PASILLO (fila)
+        For c = 0 To 2      ' Recorre cada PUERTA (columna)
+            ' Aquí se procesa edificio[p, f, c]
+        Next
+    Next
+Next
+            </code></pre>
+            <br>
+            <p>No hay ninguna palabra reservada nueva ni operadores raros: solo una coma adicional en la declaración y un nivel extra de anidación cuando necesitas visitar todas las celdas.</p>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Un <span class="keyword">arreglo tridimensional</span> no es un concepto alienígena ni más difícil que una matriz: es simplemente una colección ordenada de matrices apiladas donde necesitas tres índices —<span class="keyword">[capa, fila, columna]</span>— para señalar un dato único. Visualizarlo como un <span class="keyword">libro de tablas</span> o un <span class="keyword">edificio por pisos</span> elimina cualquier confusión geométrica.
+            </p>
+            <p>
+                Recordar que bajo el capó la RAM sigue siendo lineal, y respetar el crecimiento cúbico tanto en memoria como en tiempo (<code>O(n³)</code>), te da la base teórica exacta para entender desde cómo una computadora almacena una imagen RGB o un mapa de vóxeles hasta cuándo realmente conviene usar una estructura 3D en tus propios proyectos.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./GrimorioProgramacionParaGentePractica.html">← Volver al Menú del Curso</a>
+        </div>
+
+    </main>
+</body>
+</html>

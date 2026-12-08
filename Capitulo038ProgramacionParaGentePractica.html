@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ejercicios de convertir bucles en GAMBAS.</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-ConversionBucles / Noviembre-27-26</h5>
+        </center>
+
+        <!-- ================= TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Cualquier programa que escribas con un bucle <code>For</code> se puede reescribir exactamente igual con un <code>While...Wend</code> o un <code>Repeat...Until</code>. En este capítulo aprenderás las reglas exactas de traducción entre los tres ciclos de Gambas 3, los errores clásicos que causan bucles infinitos al convertirlos y una batería de scripts listos para transformar a mano.</p>
+            <p>
+                <span class="keyword">1.- </span> Introducción: Todos los bucles son la misma bestia
+                <br><span class="keyword">2.- </span> Teoría: Reglas de traducción entre bucles en Gambas 3
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Los 3 engranajes obligatorios (Inicialización, Condición, Paso)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Tabla de equivalencia directa (For vs While vs Repeat)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> La trampa de Repeat...Until (Negación lógica y ejecución mínima)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Regla de oro en bucles anidados (Matrices)
+                <br><span class="keyword">3.- </span> Ejemplos resueltos paso a paso
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 1: De For con Step a While...Wend
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 2: De For sobre un arreglo a Repeat...Until (con guarda)
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 3: De While con centinela a Repeat...Until
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Ejemplo 4: De For anidados (Matriz 3×3) a While...Wend anidados
+                <br><span class="keyword">4.- </span> Ejercicios propuestos (Scripts para convertir)
+                <br><span class="keyword">5.- </span> Conclusión
+            </p>
+        </section>
+
+        <!-- ================= INTRODUCCIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Introducción: Todos los bucles son la misma bestia</h4>
+            <p>Uno de los retos más clásicos en exámenes de programación —y una de las mejores pruebas para comprobar si de verdad entiendes el flujo de control— es que te den un algoritmo funcionando con <code>For...Next</code> y te pidan reescribirlo usando únicamente <code>While...Wend</code> o <code>Repeat...Until</code> (y muchas veces con la regla extra de <span class="keyword">no usar Break</span>).</p>
+            <p>A nivel de procesador y lenguaje ensamblador no existen "tres tipos de bucles": solo existe una comparación seguida de un salto hacia atrás. <code>For</code>, <code>While</code> y <code>Repeat</code> son únicamente distintas formas de empaquetar esa misma lógica. Si sabes desmontar un bucle en sus piezas fundamentales, puedes traducir cualquier código al ciclo que te exijan sin problema.</p>
+        </section>
+
+        <!-- ================= TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Los 3 engranajes obligatorios de cualquier bucle contador</h4>
+            <p>El bucle <code>For</code> es cómodo porque esconde toda la mecánica en una sola línea: <code>For i = inicio To fin Step paso</code>. Cuando lo conviertes a <code>While</code> o <code>Repeat</code>, esa línea automática desaparece y <span class="keyword">tú te vuelves responsable de colocar manualmente los 3 engranajes</span>:</p>
+            <p>
+                <span class="keyword">1.- Inicialización:</span> Darle su valor inicial al contador <span class="keyword">antes</span> de entrar al bucle (<code>i = inicio</code>).
+                <br><br>
+                <span class="keyword">2.- Condición de permanencia o salida:</span> Evaluar si el contador ya alcanzó el límite.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Si el paso es <span class="keyword">positivo</span> (sube), el ciclo continúa mientras <code>i &lt;= fin</code>.
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> Si el paso es <span class="keyword">negativo</span> (baja), el ciclo continúa mientras <code>i &gt;= fin</code>.
+                <br><br>
+                <span class="keyword">3.- Actualización (Paso):</span> Modificar el contador <span class="keyword">al final del cuerpo del bucle</span> (<code>i = i + paso</code>). Si olvidas esta línea, acabas de fabricar un <span class="keyword">bucle infinito</span>.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>2. Tabla de equivalencia directa en Gambas 3</h4>
+            <p>Usa esta tabla como plantilla maestra para traducir un ciclo ascendente que va desde <code>inicio</code> hasta <code>fin</code> avanzando de <code>paso</code> en <code>paso</code>:</p>
+            <table>
+                <tr>
+                    <th>Estructura</th>
+                    <th>¿Cuándo evalúa?</th>
+                    <th>Lógica de condición</th>
+                    <th>Plantilla en Gambas 3</th>
+                </tr>
+                <tr>
+                    <td><span class="keyword">For...Next</span></td>
+                    <td>Al inicio</td>
+                    <td>Automática (<code>To</code>)</td>
+                    <td><code>For i = inicio To fin Step paso<br>&nbsp;&nbsp;' cuerpo<br>Next</code></td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">While...Wend</span></td>
+                    <td>Al inicio (0 o más veces)</td>
+                    <td>Repite <span class="keyword">MIENTRAS</span> sea <code>True</code></td>
+                    <td><code>i = inicio<br>While i &lt;= fin<br>&nbsp;&nbsp;' cuerpo<br>&nbsp;&nbsp;i = i + paso<br>Wend</code></td>
+                </tr>
+                <tr>
+                    <td><span class="keyword">Repeat...Until</span></td>
+                    <td>Al final (1 o más veces)</td>
+                    <td>Se detiene <span class="keyword">HASTA QUE</span> sea <code>True</code></td>
+                    <td><code>i = inicio<br>If i &lt;= fin Then<br>&nbsp;&nbsp;Repeat<br>&nbsp;&nbsp;&nbsp;&nbsp;' cuerpo<br>&nbsp;&nbsp;&nbsp;&nbsp;i = i + paso<br>&nbsp;&nbsp;Until i &gt; fin<br>Endif</code></td>
+                </tr>
+            </table>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>3. Las dos trampas mortales de Repeat...Until</h4>
+            <p>Pasar de <code>For</code> a <code>While</code> es casi directo, pero pasar de <code>While</code> a <code>Repeat...Until</code> tiene dos trampas que suelen causar errores en los exámenes:</p>
+            <p>
+                <span class="keyword">Trampa A — Invertir la condición (Negación lógica):</span>
+                <br><code>While</code> sigue girando mientras la condición es <span class="keyword">Verdadera</span>. En cambio, <code>Repeat...Until</code> en Gambas 3 se detiene cuando la condición se vuelve <span class="keyword">Verdadera</span> (es decir, gira mientras es <span class="keyword">Falsa</span>). Por lo tanto, al convertir de <code>While</code> a <code>Repeat...Until</code> (o viceversa), <span class="keyword">debes negar la condición</span>:
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <code>&lt;=</code> se convierte en <code>&gt;</code>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <code>&lt;</code> se convierte en <code>&gt;=</code>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <code>=</code> se convierte en <code>&lt;&gt;</code>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <span class="keyword">Leyes de De Morgan para condiciones compuestas:</span>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <code>While A And B</code> → <code>Until (Not A) Or (Not B)</code>
+                <br><span style="color: #5a5065;">.......</span><span class="keyword">-</span> <code>While A Or B</code> → <code>Until (Not A) And (Not B)</code>
+                <br><br>
+                <span class="keyword">Trampa B — La ejecución mínima de 1 vez:</span>
+                <br>Un <code>For</code> o un <code>While</code> puede ejecutarse <span class="keyword">0 veces</span> si la condición inicial ya es falsa (por ejemplo, un arreglo vacío donde <code>datos.Max = -1</code>). Un <code>Repeat...Until</code> entra al cuerpo al menos una vez antes de preguntar. Para que la conversión sea equivalente en casos borde, envuelve el <code>Repeat</code> dentro de un <code>If</code> protector (guarda) cuando exista riesgo de que el conjunto esté vacío.
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Regla de oro en bucles anidados (Matrices)</h4>
+            <p>Cuando conviertes dos bucles <code>For</code> anidados (por ejemplo, filas <code>f</code> y columnas <code>c</code> de una matriz) a <code>While...Wend</code>, el error más frecuente es inicializar <code>c = 0</code> <span class="keyword">afuera</span> del primer <code>While</code>.</p>
+            <p>Si pones <code>c = 0</code> arriba del todo, la primera fila se recorrerá bien, <code>c</code> terminará valiendo <code>3</code> y en las siguientes filas el <code>While c &lt; 3</code> no volverá a entrar. <span class="keyword">El contador interno debe reiniciarse adentro del bucle externo, justo antes del bucle interno.</span></p>
+        </section>
+
+        <!-- ================= EJEMPLOS (PRÁCTICA) ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Ejemplo 1: Convertir un For con Step a While...Wend</h4>
+            <p>Observa cómo extraemos las tres piezas de un bucle que suma los múltiplos de 3 del 3 al 30:</p>
+
+<pre><code>' --- ORIGINAL (Con For) ---
+Public Sub SumaFor()
+
+    Dim i As Integer
+    Dim suma As Integer = 0
+
+    For i = 3 To 30 Step 3
+        suma = suma + i
+    Next
+
+    Print "Suma total: "; suma
+
+End
+
+' --- CONVERTIDO A While...Wend ---
+Public Sub SumaWhile()
+
+    Dim i As Integer
+    Dim suma As Integer = 0
+
+    i = 3                    ' 1. Inicialización
+    While i &lt;= 30            ' 2. Condición (paso positivo -&gt; &lt;=)
+        suma = suma + i
+        i = i + 3            ' 3. Actualización (Step 3)
+    Wend
+
+    Print "Suma total: "; suma
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 2: Convertir un For de arreglo a Repeat...Until</h4>
+            <p>Aquí contamos cuántos números pares hay dentro de un arreglo de enteros. Nota cómo negamos la condición (de <code>i &lt;= datos.Max</code> a <code>Until i &gt; datos.Max</code>) y protegemos el bloque por si el arreglo viniera vacío:</p>
+
+<pre><code>' --- ORIGINAL (Con For) ---
+Public Sub ContarParesFor(datos As Integer[])
+
+    Dim i As Integer
+    Dim pares As Integer = 0
+
+    For i = 0 To datos.Max
+        If datos[i] Mod 2 = 0 Then
+            pares = pares + 1
+        Endif
+    Next
+
+    Print "Cantidad de pares: "; pares
+
+End
+
+' --- CONVERTIDO A Repeat...Until ---
+Public Sub ContarParesRepeat(datos As Integer[])
+
+    Dim i As Integer
+    Dim pares As Integer = 0
+
+    If datos.Count &gt; 0 Then
+        i = 0
+        Repeat
+            If datos[i] Mod 2 = 0 Then
+                pares = pares + 1
+            Endif
+            i = i + 1
+        Until i &gt; datos.Max   ' Condición invertida respecto a i &lt;= datos.Max
+    Endif
+
+    Print "Cantidad de pares: "; pares
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 3: Convertir un While con centinela (-99) a Repeat...Until</h4>
+            <p>Un patrón típico de examen es pedir números indefinidamente hasta que el usuario ingrese un valor centinela como <code>-99</code>. Fíjate cómo en <code>While</code> necesitamos una <span class="keyword">lectura previa</span> (antes del ciclo) para entrar, mientras que en <code>Repeat...Until</code> podemos leer adentro y filtrar el centinela antes de sumar:</p>
+
+<pre><code>' --- ORIGINAL (Con While y lectura previa) ---
+Public Sub CentinelaWhile()
+
+    Dim num As Integer
+    Dim acum As Integer = 0
+
+    Print "Ingresa un número (-99 para terminar):"
+    Input num
+
+    While num &lt;&gt; -99
+        acum = acum + num
+        Print "Ingresa otro número (-99 para terminar):"
+        Input num
+    Wend
+
+    Print "Acumulado: "; acum
+
+End
+
+' --- CONVERTIDO A Repeat...Until ---
+Public Sub CentinelaRepeat()
+
+    Dim num As Integer
+    Dim acum As Integer = 0
+
+    Repeat
+        Print "Ingresa un número (-99 para terminar):"
+        Input num
+
+        ' Evitamos sumar el -99 al total antes de salir
+        If num &lt;&gt; -99 Then
+            acum = acum + num
+        Endif
+    Until num = -99          ' Negación exacta de (num &lt;&gt; -99)
+
+    Print "Acumulado: "; acum
+
+End</code></pre>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>Ejemplo 4: Convertir For anidados (Matriz 3×3) a While...Wend anidados</h4>
+            <p>Mira con lupa dónde vive la línea <code>c = 0</code> en la versión convertida: adentro del primer <code>While</code>, justo antes de arrancar el segundo:</p>
+
+<pre><code>' --- ORIGINAL (Con For anidados) ---
+Public Sub LlenarMatrizFor()
+
+    Dim m As New Integer[3, 3]
+    Dim f As Integer
+    Dim c As Integer
+    Dim contador As Integer = 1
+
+    For f = 0 To 2
+        For c = 0 To 2
+            m[f, c] = contador
+            contador = contador + 1
+            Print m[f, c]; " ";
+        Next
+        Print ""
+    Next
+
+End
+
+' --- CONVERTIDO A While...Wend anidados ---
+Public Sub LlenarMatrizWhile()
+
+    Dim m As New Integer[3, 3]
+    Dim f As Integer
+    Dim c As Integer
+    Dim contador As Integer = 1
+
+    f = 0
+    While f &lt;= 2
+        c = 0                     ' Reiniciar columnas al inicio de cada fila
+        While c &lt;= 2
+            m[f, c] = contador
+            contador = contador + 1
+            Print m[f, c]; " ";
+            c = c + 1             ' Incremento del bucle interno
+        Wend
+        Print ""
+        f = f + 1                 ' Incremento del bucle externo
+    Wend
+
+End</code></pre>
+        </section>
+
+        <!-- ================= EJERCICIOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt="Marcador Ejercicios"></center>
+        <br><br><br>
+
+        <section>
+            <h4><span style="color: orangered;">[1]</span> Ejercicios propuestos: Scripts para convertir</h4>
+            <p>Copia cada uno de los siguientes scripts en Gambas 3, ejecútalo para ver qué imprime, y luego <span class="keyword">reescríbelo usando el bucle indicado</span> verificando que produzca exactamente la misma salida en pantalla sin usar <code>Break</code>.</p>
+            <br>
+
+            <p><span class="keyword">Ejercicio 1: Cuenta regresiva (Convertir de For a While...Wend y Repeat...Until)</span></p>
+            <p>Cuidado con el signo de la condición: aquí el paso es negativo (<code>Step -2</code>).</p>
+<pre><code>Public Sub Reto01_Original()
+
+    Dim n As Integer
+
+    For n = 20 To 0 Step -2
+        Print "Cuenta: "; n
+    Next
+    Print "¡Despegue!"
+
+End</code></pre>
+            <br>
+
+            <p><span class="keyword">Ejercicio 2: Buscador del valor máximo (Convertir de While a For...Next)</span></p>
+            <p>Fíjate que el contador empieza en <code>1</code> y no en <code>0</code> porque la casilla <code>0</code> se usó como máximo inicial.</p>
+<pre><code>Public Sub Reto02_Original()
+
+    Dim precios As Float[] = [45.5, 12.0, 89.9, 34.2, 89.5, 7.8]
+    Dim i As Integer
+    Dim mayor As Float
+
+    mayor = precios[0]
+    i = 1
+
+    While i &lt;= precios.Max
+        If precios[i] &gt; mayor Then
+            mayor = precios[i]
+        Endif
+        i = i + 1
+    Wend
+
+    Print "El precio mayor es: "; mayor
+
+End</code></pre>
+            <br>
+
+            <p><span class="keyword">Ejercicio 3: Validación de rango con condición compuesta (Convertir de Repeat...Until a While...Wend)</span></p>
+            <p>Aplica las Leyes de De Morgan: recuerda cómo cambia el operador <code>And</code> al invertir la condición de salida a condición de permanencia.</p>
+<pre><code>Public Sub Reto03_Original()
+
+    Dim calif As Integer
+
+    Repeat
+        Print "Ingresa una calificación válida (0 a 10):"
+        Input calif
+        If calif &lt; 0 Or calif &gt; 10 Then
+            Print "Fuera de rango, intenta de nuevo."
+        Endif
+    Until calif &gt;= 0 And calif &lt;= 10
+
+    Print "Calificación registrada: "; calif
+
+End</code></pre>
+            <br>
+
+            <p><span class="keyword">Ejercicio 4: Tablas de multiplicar 1 al 5 (Convertir For anidados a While...Wend anidados)</span></p>
+            <p>Recuerda reiniciar el multiplicador interno <code>j</code> antes de cada nueva tabla.</p>
+<pre><code>Public Sub Reto04_Original()
+
+    Dim i As Integer
+    Dim j As Integer
+
+    For i = 1 To 5
+        Print "--- Tabla del "; i; " ---"
+        For j = 1 To 10
+            Print i; " x "; j; " = "; i * j
+        Next
+    Next
+
+End</code></pre>
+            <br>
+
+            <p><span class="keyword">Ejercicio 5 (Nivel Examen): Eliminar Break usando bandera booleana (Convertir de For a While...Wend)</span></p>
+            <p>El siguiente script busca un número en un arreglo y corta el ciclo con <code>Break</code>. Reescríbelo usando <span class="keyword">While...Wend</span> y una variable <code>encontrado As Boolean</code> en la condición del bucle para detenerte al hallarlo sin usar la palabra <code>Break</code>.</p>
+<pre><code>Public Sub Reto05_Original()
+
+    Dim codigos As Integer[] = [104, 219, 305, 412, 508, 617]
+    Dim buscado As Integer = 412
+    Dim i As Integer
+    Dim posicion As Integer = -1
+
+    For i = 0 To codigos.Max
+        If codigos[i] = buscado Then
+            posicion = i
+            Break
+        Endif
+    Next
+
+    If posicion &lt;&gt; -1 Then
+        Print "Encontrado en índice: "; posicion
+    Else
+        Print "Código inexistente."
+    Endif
+
+End</code></pre>
+            <br>
+
+            <p><span class="keyword">Ejercicio 6 (Jefe Final): Matriz 4×4 y diagonal principal (Convertir de For anidados a Repeat...Until anidados)</span></p>
+            <p>Convierte este script que suma los elementos de la diagonal principal de una matriz 4×4 usando únicamente <code>Repeat...Until</code> anidados.</p>
+<pre><code>Public Sub Reto06_Original()
+
+    Dim mat As New Integer[4, 4]
+    Dim f As Integer
+    Dim c As Integer
+    Dim sumaDiag As Integer = 0
+
+    For f = 0 To 3
+        For c = 0 To 3
+            mat[f, c] = (f + 1) * (c + 1)
+            If f = c Then
+                sumaDiag = sumaDiag + mat[f, c]
+            Endif
+        Next
+    Next
+
+    Print "Suma de la diagonal principal: "; sumaDiag
+
+End</code></pre>
+        </section>
+
+        <!-- ================= CONCLUSIÓN ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>
+                Traducir un código entre <code>For</code>, <code>While...Wend</code> y <code>Repeat...Until</code> demuestra que ya no estás memorizando sintaxis por inercia, sino controlando la mecánica interna del flujo de ejecución.
+            </p>
+            <p>
+                Mientras no pierdas de vista los cuatro principios —<span class="keyword">inicializar antes</span>, <span class="keyword">actualizar el contador antes del cierre</span>, <span class="keyword">invertir correctamente la condición al cruzar hacia Repeat...Until</span> y <span class="keyword">reiniciar el contador interno dentro de ciclos anidados</span>— podrás resolver cualquier algoritmo bajo cualquier restricción de examen o lenguaje de programación.
+            </p>
+        </section>
+
+        <br><br>
+
+        <div class="next-chapter">
+            <a href="./GrimorioProgramacionParaGentePractica.html">← Volver al Menú del Curso</a>
+        </div>
+
+    </main>
+</body>
+</html>

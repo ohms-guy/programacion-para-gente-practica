@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Conceptos fundamentales: Algoritmos, Lenguajes ...</title>
+
+    <link rel="stylesheet" href="./EstilosCapitulos.css">
+    <link rel="stylesheet" href="./MarcadoresGlobales.css">
+    <link rel="stylesheet" href="./ParaEnseñarCodigo.css">
+</head>
+
+<style>
+.Marcador{
+    width: 990px;  
+    height: auto; 
+}
+
+.titulo{
+    width: 490px;  
+    height: auto; 
+}
+
+.Paradigmas{
+    width: 880px;  
+    height: auto; 
+}
+
+.receta{
+    width: 300px;  
+    height: auto; 
+    float: right;
+}
+
+.Lenguaje{
+    width: 250px;  
+    height: auto; 
+    float: left;
+    padding: 5px;
+}
+
+.Lenguajes{
+    width: 700px;  
+    height: auto; 
+}
+
+.sandwich{
+    width: 250px;  
+    height: auto; 
+    float: right;
+    padding: 5px;
+}
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="./index.html">← Menú Curso</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./Capitulo002/ConceptosBasicos.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap002 / Agosto-18-26</h5>
+        </center>
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+            <p>Este capítulo establece las definiciones fundamentales sobre las que se asienta cualquier lenguaje de programación: algoritmos, representación lógica y la clasificación de los lenguajes y paradigmas.</p>
+            <p>
+                <span style="color: yellow;">1.- </span> Introducción
+                <br><span style="color: yellow;">2.- </span> Algoritmos
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Definiciones (Matemática, RAE, Programador)
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Representación: Pseudo-código
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Representación: Diagrama de flujo
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Representación: Código
+                <br><span style="color: yellow;">3.- </span> Algoritmos para humanos (Ejemplo del sándwich)
+                <br><span style="color: yellow;">4.- </span> Lenguajes de programación
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Intérpretes vs Compiladores
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Clasificación por nivel (Alto, Bajo, Máquina)
+                <br><span style="color: yellow;">5.- </span> Programas y Paradigmas
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Paradigmas (Imperativo vs Declarativo)
+                <br><span style="color: #5a5065;">.......</span><span style="color: yellow;">-</span> Sintaxis
+                <br><span style="color: yellow;">6.- </span> Conclusión
+            </p>
+        </section>
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>Estoy conciente que probablemente usted querido lector, sea un gran programador y que es posible que estos conceptos te puedan resultar basicas.
+            Lo se por que la poca publicidad que le hago a la pagina es ocacionalmente recomendarla en foros de programacion. Pero de todas maneras aunque sean cosas "faciles" no son poco importantes. 
+            Ademas de que puede ser divertido leer estos cursos para repasar, y aunque tu puedas ser un geniecillo de la programacion, chance no haz trabajado con GAMBAS y eso puede ser divertido. </p>
+            <p>Para que los capitulos no sean gigantes, no todo estara escrito en prosa. Si no mas en formato de acordion.</p>
+        </section>
+        
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section> 
+            <h4 style="color: yellow;">Algoritmos</h4> 
+            <p>Unas de las muchas definciones de este termino, 
+             <br> pueden ser las siguientes:
+            <br>
+            <center><img src="./Capitulo002/MapaAlgoritmos.png" alt=""></center>
+            <br>
+            <p>
+            <em><span style="color: yellow;">Definicion Matematica:</span> Procedimiento matemático y/o lógico para resolver un problema.</em>
+            <br>
+            <br><em><span style="color: yellow;">Definicion de la RAE:</span> Conjunto ordenado y finito de operaciones que permite hallar la solución de un problema. </em>
+            <br>
+            <br><em><span style="color: yellow;">Definicion de un Programador:</span> Procedimiento para realizar un problema en el que se indican las acciones
+            <br> o instrucciones a ejecutar y el orden para efectuarlas. 
+- Luis Joyanes, Programación en Java -</em>
+            <br>
+            <br>
+            </p>
+            <img class="receta" src="./Capitulo002/Rectea.png" alt="">
+            <p>Aunque para mi el mejor ejemplo para explicar esto, es y siempre va ser.. Una receta, deja te explico esas aburridas definicion con eso como ejemplo.</p>
+            <p>Un <span style="color: yellow;">algoritmo</span> es un conjunto claro de pasos para resolver cualquier problema de una clase particular. Un buen algoritmo no solo puede ser traducido a código, sino que también podría ser ejecutado por una persona sin conocimientos específicos sobre el problema. Los algoritmos que usan los ordenadores trabajan con números. Aunque parezca que los ordenadores solo pueden calcular sobre números, podemos representar una variedad de cosas útiles (letras, imágenes, etc.) como números para que los ordenadores puedan procesarlos. </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">¿Como se representar un Algoritmo?</h4>
+            <p>La palabra algoritmo por que suena muy elegante, pensamos que solo se usan para matematicas, o para esas "Maquinas magicas" raras llamadas computadoras, pero no es asi en todos momentos del dia nos estamos rigiendo por pasos para llegar a un fin especifico. 
+            Algoritmo para sacar la basura, algoritmo para pasear el perro, algoritmo para llegar al trabajo/escuela. Y existen muchas formas para representar de forma visual un algoritmo, palabras, diagramas, numeros y por supuesto codigo.</p>
+            
+            <br>
+            <p>
+            <span style="color: yellow;">Algoritmo en palabras:</span>
+            <p>Tecnicamente cuando decimos palabras nos refeririamos a una receta cualquiera, pero por que este es un curso de programacion y no de cocina. Aqui podemos introducir el concepto de <span style="color: yellow;">pseudo-codigo</span>, 
+            que es escribir el codigo con palabras.</p>
+            
+            <pre><code>
+                    función es_primo(número):
+                        si número es divisible por 2:
+                            return false
+                        si número es divisible por 3:
+                            return false
+                        si número es divisible por 5:
+                            return false
+                        ...y así sucesivamente...
+                        return true
+            </code></pre>
+
+            <p>Si te das cuenta el "codigo" de arriba esta escrito de tal forma que parece un script de programacion, pero no esta escrito en ningun lenguaje, a esto lo llamamos <span style="color: yellow;">pseudo-codigo</span>, sirve para poder planificar y despues codificar. </p>
+            </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Algoritmo en Diagrama:</h4> 
+            <p>Este es el Algoritmo en forma de Diagrama de flujo, Mas adelante veremos estos diagrams y que significan cada uno, pero por el momento quedate en que son un como un mapa.. 
+            Este siguiente diagrama es lo mismo que el codigo de arriba, es decir: un script para determinar si un numero entero es primo o no.
+            </p> 
+            <center><img src="./Capitulo002/DiagramaAlgoritmo.jpg" alt=""></center>
+            <p>Normalmente los <span style="color: yellow;">diagramas de flujo</span> los dibujas con programas, asi que si los vas hacer a mano. Trata de tener bonita letra ya que pueden ser confusos. El inicio y fin son obalos. </p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Algoritmo en Codigo:</h4> 
+            <p>El siguiente codigo esta escito en JavaScript, en este curso veremos GAMBAS pero solo es para ilustrar como se veria el algoritmo de los numeros primos representado en codigo. Espero que no confunda que sea en lenguaje.</p>
+
+            <pre><code>
+                function checkPrimo(n) {
+                    if (n % 2 == 0) return false;
+                        // Error: Falta bucle...
+                    return true;
+                }
+            </code></pre>
+        </section>
+
+        <section>
+            <h4 style="color: yellow;">Programas:</h4>
+            <p>Un programa es un conjunto de algoritmos, creo que todo mundo sabe que es un programa asi que no creo que valga la pena profundicar mucho.</p>
+            <br>
+            <p><span style="color: yellow;">Paradigmas:</span> Existen paradigmas en programación, que básicamente se definen por seguir reglas y restricciones del lenguaje, en otras palabras, definen el "estilo" de programación.</p>
+            <center><img class="Paradigmas" src="./Capitulo002/MapaParadigmas.png" alt=""></center>
+            <br>
+            <p>
+                <span style="color: yellow;">Imperativa o Procedimental: </span> Ejecución secuencial de acciones.
+                <br><span style="color: #5a5065;">....</span>  <span style="color: yellow;">-</span> Programación Estructurada (C, BASIC, GAMBAS)
+                <br><span style="color: #5a5065;">....</span>  <span style="color: yellow;">-</span>  Programación Orientada a Objetos (Java, Python, C++, Ruby, PHP)
+            </p>
+            <p> 
+                <span style="color: yellow;">Declarativa:</span>  Búsqueda de un resultado
+                <br><span style="color: #5a5065;">....</span> <span style="color: yellow;">-</span> Funcional (Haskell, Erlang, Scala)
+                <br><span style="color: #5a5065;">....</span> <span style="color: yellow;">-</span>  Lógica (ProLog)
+            </p>
+        </section>
+
+        <br>
+        <h4 style="color: yellow;">Sintaxis</h4>
+        <p>La sintaxis de un lenguaje de programación define como debemos escribir en dicho lenguaje, incluye las reglas, palabras reservadas, signos de puntuación, delimitadores, operadores y comentarios.</p>
+
+        <br><br>
+
+        <section>
+            <h4 style="color: yellow;">Algoritmos para humanos:</h4>
+            <p>Para terminar esta parte de algoritmos veamos un ejemplo simple y divertido.
+             Podemos imaginar algoritmos que podrían ser ejecutados por humanos, trabajando con objetos físicos como comida o ladrillos LEGO. Aunque serían difíciles de implementar en un ordenador, son instructivos porque los principios del diseño algorítmico son los mismos. 
+            </p>
+            <img class="sandwich" src="./Capitulo002/sándwich.png" alt="">
+            <p>Un ejercicio común es pedir a los alumnos que escriban instrucciones para preparar un sándwich de mantequilla de cacahuete y mermelada. El instructor ejecuta las instrucciones literalmente, a menudo de forma cómica, para resaltar un punto importante: debe <span style="color: yellow;">especificar exactamente</span> lo que quiere que el ordenador haga. El ordenador no "sabe lo que quiere decir" cuando usted escribe algo vago, ni puede deducir un "etc.". </p>
+            <br>
+            <p> Este ejercicio, sin embargo, se queda corto. Los problemas de programación reales (normalmente) implican algoritmos que toman parámetros. Un problema más apropiado sería <span style="color: yellow;">"escriba un algoritmo que tome una lista de cosas que desea en un sándwich y describa cómo hacerlo"</span>. </p>
+            <br>
+            <p>Al final del ejercicio cuando tengan una lista especifica de comandos, que den como resultado que el profesor haga un sándwich. Tendran escrito un algoritmo en forma de pseudo-codigo.</p>
+        </section>
+        
+        <br><br><br>
+        <br>
+
+        <section>
+            <img class="Lenguaje" src="./Capitulo002/Lenguaje.png" alt="">
+            <h4 style="color: yellow;">Lenguajes de programación</h4>
+            <p>Los lenguajes de programación se utilizan para escribir programas computacionales, <br> Es necesario un "traductor" para convertirlo a lenguaje máquina.
+            <br>Siguiendo esta analogia los traductores pueden ser <span style="color: yellow;">compiladores</span> o <span style="color: yellow;">interpretes</span>.
+            <br>
+            <br><span style="color: yellow;">Compilador:</span> Traduce el código fuente a código máquina antes de ejecutarlo.
+            <br><span style="color: yellow;">Interprete:</span> Procesa el código fuente línea por línea.
+            </p>
+            <br><br>
+            <center><img class="Lenguajes" src="./Capitulo002/LengaujesMapa.png" alt=""></center>
+            <p>Tecnicamente siendo muy rigorosos esta mal dicho decir: "tipos de lenguajes" ya que son muchas caracteristicas, pero si tuvieramos que generalizar serian de la siguiente forma...</p>
+
+            <h4 style="color: yellow;">Tipos de lenguajes:</h4>
+            <p>
+                <span style="color: yellow;">Alto nivel:</span> Python, Java, C
+                <br><span style="color: yellow;">Bajo nivel:</span> Ensamblador, ADA, Hex
+                <br><span style="color: yellow;">Máquina:</span> Binario (Prendido o Apagado)
+                <br>
+                <br>
+                Podemos clasificarlos aun mas, usando los <em style="color: yellow;">paradigmas de la programacion</em> como regla de medir.
+            </p>
+        </section>
+
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="./ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">[CONCLUSION]</h4>
+            <p>
+                Programar no consiste en memorizar palabras reservadas, sino en dominar el arte de descomponer un problema en pasos lógicos, finitos y deterministas. Como vimos en el ejemplo del sándwich, las computadoras no deducen intenciones: ejecutan órdenes estrictas al pie de la letra.
+            </p>
+            <p>
+                Por ello, el pseudocódigo y los diagramas de flujo son el verdadero punto de partida para estructurar el pensamiento antes de tocar el teclado. Sea a través de un compilador o un intérprete, en Gambas, C o JavaScript, el lenguaje y su sintaxis son únicamente el puente técnico para que la máquina ejecute el mapa que tú diseñaste. Quien aprende a estructurar algoritmos, domina cualquier lenguaje con solo aprender su sintaxis.
+            </p>
+        </section>
+
+        <div class="next-chapter">
+            <a href="./Capitulo003ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>
