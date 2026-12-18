@@ -1,0 +1,25 @@
+pre {
+    background-color: #1e1529;
+    border: 2px solid #5a5065;
+    padding: 8px 12px;
+    overflow-x: auto;
+    margin: 12px 0;
+    max-width: 90%;
+    max-height: 250px;
+}
+
+code {
+    font-family: "DOS", monospace !important;
+    color: yellow;
+    font-size: 0.95em;
+    line-height: 1.3em;
+}
+
+
+/* Nueva clase solo para las ventanas altas */
+pre.pre-grande {
+    min-height: 450px;     
+    max-height: 200vh;     
+    max-width: 95%;      
+    overflow-y: auto;      
+}
