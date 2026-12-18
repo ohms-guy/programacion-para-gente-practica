@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Solucionario: +30 Ejercicios REPEAT-UNTIL.</title>
+
+
+
+<link rel="stylesheet" href="../../CSS/EstilosCapitulos.css">
+<link rel="stylesheet" href="../../CSS/ParaEnseñarCodigo.css">
+<link rel="stylesheet" href="../../CSS/MarcadoresGlobales.css">
+
+
+
+
+
+
+</head>
+
+<style>
+
+.titulo{
+
+    width: 450px;
+
+
+}
+
+
+    .ConsolaEjerc1{
+
+
+        width: 300px;  
+        height: auto; 
+        float: right;
+
+    }
+
+.Portada{
+
+        width: 200px;  
+        height: auto; 
+        float: right;
+
+}
+
+
+
+</style>
+
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="../100Ejercicios/Menu100EjerciciosPrograPractica.html">← Menú Ejercicios</a>
+    </div>
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="./RepeatUntil/titulo.png" alt="">
+            <h5 style="color: black;">CCT / QuimicaGentePractica-Problemario / Octubre-23-26</h5>
+        </center>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Introduccion:</h4>
+            <p>El ciclo <span style="color: yellow;">REPEAT-UNTIL</span> (Repetir - Hasta que) es una estructura de repetición con <span style="color: yellow;">evaluación al final</span>. A diferencia de <code>While-Wend</code>, este ciclo <span style="color: yellow;">garantiza que el bloque de código se ejecute al menos una vez</span> y se detiene justo cuando la condición de <code>Until</code> se vuelve <span style="color: yellow;">verdadera</span>. Es la herramienta más limpia para menús interactivos, validaciones de entrada donde siempre hay que pedir el dato primero, lecturas de sensores y métodos iterativos de convergencia.
+            <br><br> Antes de pasar a esta parte practica es recomendable entender la estructura REPEAT-UNTIL <a href="../../GrimorioPrograParaGentePractica/DiccionarioGambas/ExplicacionRepeatUntil.html"><em style="color: yellow;">[Haz click - Explicacion REPEAT-UNTIL]</em></a>
+            </p>
+
+
+            <br><br><br>
+            <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt=""></center>
+            <br><br>
+            
+            
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio01.png" alt="">
+        <br>
+        <h4 style="color: yellow;"><strong>EJEMPLO 1:</strong> <em>Validación de Escala de pH (Filtro de Entrada con Repeat-Until)</em></h4>
+        <p>Solicita un valor de pH al usuario al menos una vez. Repite la solicitud <span style="color: yellow;">hasta que</span> el valor ingresado se encuentre dentro del rango químico válido (0.0 a 14.0).</p>
+        
+        <br>
+
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim ph As Float
+
+    Repeat
+        Print "Ingrese el pH de la muestra (0.0 a 14.0): ";
+        Input ph
+
+        If ph &lt; 0.0 Or ph &gt; 14.0 Then
+            Print "Error: Valor fuera de escala quimica. Intente de nuevo."
+        Endif
+    Until ph &gt;= 0.0 And ph &lt;= 14.0
+
+    Print "pH valido registrado correctamente: " &amp; ph
+
+End
+        </code></pre>   
+
+    <br>
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio02.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 2:</strong> <em>Titulación Ácido-Base hasta Alcanzar Neutralidad</em></h4>
+    <p>Una solución ácida inicia con pH = 2.5. En cada paso el usuario agrega gotas de base que suben el pH en 0.3 unidades por gota. El ciclo <span style="color: yellow;">Repeat-Until</span> repite la adición hasta que el pH sea mayor o igual a 7.0.</p>
+    <br><br>
+
+        <pre><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim ph As Float = 2.5
+    Dim gotas As Integer
+    Dim totalGotas As Integer = 0
+
+    Print "Iniciando titulacion (pH inicial = 2.5)"
+
+    Repeat
+        Print "pH actual: " &amp; Format$(ph, "0.00") &amp; " -&gt; Cuantas gotas de NaOH agrega?: ";
+        Input gotas
+        totalGotas = totalGotas + gotas
+        ph = ph + (gotas * 0.30)
+    Until ph &gt;= 7.0
+
+    Print "&gt;&gt; Neutralidad alcanzada (pH = " &amp; Format$(ph, "0.00") &amp; ") con " &amp; totalGotas &amp; " gotas."
+
+End
+        </code></pre>
+
+
+    <br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio03.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 3:</strong> <em>Pesaje de Muestras con Valor Centinela (Detener al Ingresar 0)</em></h4>
+    <p>Registra pesos en gramos de una serie de muestras. El ciclo <span style="color: yellow;">Repeat-Until</span> lee y acumula cada masa <span style="color: yellow;">hasta que</span> el usuario ingrese <span style="color: yellow;">0</span> para cerrar el lote.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim masa As Float
+    Dim sumaTotal As Float = 0.0
+    Dim contador As Integer = 0
+
+    Repeat
+        Print "Ingrese masa de la muestra en gramos (0 para terminar): ";
+        Input masa
+
+        If masa &lt;&gt; 0.0 Then
+            sumaTotal = sumaTotal + masa
+            contador = contador + 1
+        Endif
+    Until masa = 0.0
+
+    Print "Muestras pesadas: " &amp; contador &amp; " | Masa total: " &amp; Format$(sumaTotal, "0.000") &amp; " g"
+
+End
+    </code></pre>
+
+
+    
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio04.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 4:</strong> <em>Llenado de Reactor hasta Nivel Mínimo Operativo</em></h4>
+    <p>Un reactor de 600 litros inicia vacío. El operador bombea cargas sucesivas de solvente <span style="color: yellow;">hasta que</span> el volumen acumulado alcance o supere los 480 litros.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim nivel As Float = 0.0
+    Dim carga As Float
+
+    Repeat
+        Print "Nivel actual: " &amp; nivel &amp; " L / 600 L. Ingrese litros a bombear: ";
+        Input carga
+        nivel = nivel + carga
+    Until nivel &gt;= 480.0
+
+    Print "&gt;&gt; Nivel operativo alcanzado (" &amp; nivel &amp; " L). Deteniendo bomba."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio05.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 5:</strong> <em>Enfriamiento Newtoniano hasta Temperatura Segura</em></h4>
+    <p>Una pieza metálica sale del horno a 280°C hacia un ambiente de 22°C. Cada minuto pierde el 15% de la diferencia térmica. Usa <span style="color: yellow;">Repeat-Until</span> para contar cuántos minutos pasan hasta que baje a 40°C o menos.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim temp As Float = 280.0
+    Dim tAmb As Float = 22.0
+    Dim minutos As Integer = 0
+
+    Repeat
+        temp = temp - 0.15 * (temp - tAmb)
+        minutos = minutos + 1
+        Print "Minuto " &amp; minutos &amp; " -&gt; Temperatura: " &amp; Format$(temp, "0.00") &amp; " °C"
+    Until temp &lt;= 40.0
+
+    Print "Pieza segura de manipular tras " &amp; minutos &amp; " minutos."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio06.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 6:</strong> <em>Decaimiento Radiactivo hasta Nivel Seguro</em></h4>
+    <p>Una fuente radiactiva inicia con 1600 Bq. En cada vida media su actividad se divide entre 2. Determina con <span style="color: yellow;">Repeat-Until</span> cuántas vidas medias transcurren hasta que la actividad sea menor a 20 Bq.</p>
+    <br><br>
+    <pre class="pre-grande"><code> 
+' Gambas module file
+
+Public Sub Main()
+
+    Dim actividad As Float = 1600.0
+    Dim vidasMedias As Integer = 0
+
+    Repeat
+        actividad = actividad / 2.0
+        vidasMedias = vidasMedias + 1
+        Print "Vida media #" &amp; vidasMedias &amp; " -&gt; Actividad: " &amp; Format$(actividad, "0.00") &amp; " Bq"
+    Until actividad &lt; 20.0
+
+    Print "Nivel seguro (&lt; 20 Bq) alcanzado en " &amp; vidasMedias &amp; " vidas medias."
+
+End
+    </code></pre>
+
+<br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio07.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 7:</strong> <em>Control de Acceso con PIN y Máximo 3 Intentos</em></h4>
+    <p>Solicita la clave del almacén (<span style="color: yellow;">PIN = 4321</span>). El ciclo <span style="color: yellow;">Repeat-Until</span> se repite <span style="color: yellow;">hasta que</span> el usuario acierte el PIN <span style="color: yellow;">O</span> agote los 3 intentos.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim pinIngresado As Integer
+    Dim intentos As Integer = 0
+
+    Repeat
+        intentos = intentos + 1
+        Print "Intento " &amp; intentos &amp; "/3 - Ingrese PIN del almacen: ";
+        Input pinIngresado
+
+        If pinIngresado &lt;&gt; 4321 Then
+            Print "PIN incorrecto."
+        Endif
+    Until pinIngresado = 4321 Or intentos = 3
+
+    If pinIngresado = 4321 Then
+        Print "&gt;&gt; ACCESO CONCEDIDO."
+    Else
+        Print "&gt;&gt; SISTEMA BLOQUEADO: Se agotaron los 3 intentos."
+    Endif
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio08.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 8:</strong> <em>Menú Interactivo de Laboratorio (Caso Clásico de Repeat-Until)</em></h4>
+    <p>Muestra un menú de constantes físicas que siempre se despliega al menos una vez y se repite <span style="color: yellow;">hasta que</span> el usuario elija la opción <span style="color: yellow;">4 (Salir)</span>.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim opcion As Integer
+
+    Repeat
+        Print "=== MENU DE CONSTANTES ==="
+        Print "1. Gravedad estandar (g)"
+        Print "2. Velocidad de la luz (c)"
+        Print "3. Constante de Planck (h)"
+        Print "4. Salir"
+        Print "Seleccione una opcion: ";
+        Input opcion
+
+        If opcion = 1 Then
+            Print "&gt;&gt; g = 9.81 m/s^2"
+        Else If opcion = 2 Then
+            Print "&gt;&gt; c = 2.998 x 10^8 m/s"
+        Else If opcion = 3 Then
+            Print "&gt;&gt; h = 6.626 x 10^-34 J*s"
+        Else If opcion &lt;&gt; 4 Then
+            Print "&gt;&gt; Opcion invalida."
+        Endif
+        Print ""
+    Until opcion = 4
+
+    Print "Programa finalizado."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio09.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 9:</strong> <em>Confirmación de Continuar Operación (S / N)</em></h4>
+    <p>Calcula la densidad (<code>masa / volumen</code>) de distintas muestras y al final pregunta al usuario si desea analizar otra muestra, repitiendo <span style="color: yellow;">hasta que</span> responda <code>"N"</code> o <code>"n"</code>.</p>
+
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim masa, vol As Float
+    Dim resp As String
+
+    Repeat
+        Print "Masa de la muestra (g): ";
+        Input masa
+        Print "Volumen de la muestra (mL): ";
+        Input vol
+
+        If vol &gt; 0 Then
+            Print "Densidad = " &amp; Format$(masa / vol, "0.000") &amp; " g/mL"
+        Else
+            Print "Error: El volumen debe ser positivo."
+        Endif
+
+        Print "Desea calcular otra muestra? (S/N): ";
+        Input resp
+    Until Upper$(resp) = "N"
+
+    Print "Registro de densidades cerrado."
+
+End
+</code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio10.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 10:</strong> <em>Concentración por Evaporación hasta Superar 6%</em></h4>
+    <p>Una solución salina tiene 1000 mL al 2% (20 g de sal). Cada hora se evaporan 75 mL de agua. Usa <span style="color: yellow;">Repeat-Until</span> para determinar cuántas horas pasan hasta que la concentración sea mayor o igual a 6%.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim volumen As Float = 1000.0
+    Dim soluto As Float = 20.0
+    Dim concentracion As Float
+    Dim horas As Integer = 0
+
+    Repeat
+        volumen = volumen - 75.0
+        concentracion = (soluto / volumen) * 100.0
+        horas = horas + 1
+        Print "Hora " &amp; horas &amp; " -&gt; Vol: " &amp; volumen &amp; " mL | Conc: " &amp; Format$(concentracion, "0.00") &amp; "%"
+    Until concentracion &gt;= 6.0
+
+    Print "Concentracion objetivo alcanzada en " &amp; horas &amp; " horas."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio11.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 11:</strong> <em>Algoritmo de Euclides para Máximo Común Divisor</em></h4>
+    <p>Calcula el Máximo Común Divisor (MCD) de dos enteros positivos repitiendo el cálculo del residuo <span style="color: yellow;">hasta que</span> <code>b = 0</code>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim a, b, residuo As Integer
+
+    Print "Ingrese primer entero positivo: ";
+    Input a
+    Print "Ingrese segundo entero positivo: ";
+    Input b
+
+    Repeat
+        residuo = a Mod b
+        a = b
+        b = residuo
+    Until b = 0
+
+    Print "El Maximo Comun Divisor es: " &amp; a
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio12.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 12:</strong> <em>Conteo de Dígitos de un Entero (Incluyendo el 0)</em></h4>
+    <p>Una gran ventaja de <span style="color: yellow;">Repeat-Until</span> al contar dígitos es que funciona incluso si el usuario ingresa <span style="color: yellow;">0</span> (que tiene 1 dígito), porque siempre ejecuta al menos una división.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim num As Integer
+    Dim digitos As Integer = 0
+
+    Print "Ingrese un numero entero no negativo: ";
+    Input num
+
+    Repeat
+        num = num \ 10
+        digitos = digitos + 1
+    Until num = 0
+
+    Print "Total de digitos: " &amp; digitos
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio13.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 13:</strong> <em>Conversión de Decimal a Binario (Incluso para 0)</em></h4>
+    <p>Convierte cualquier entero no negativo a binario usando <span style="color: yellow;">Repeat-Until</span>. Si el número es <code>0</code>, el ciclo corre una vez y produce correctamente <code>"0"</code>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim num, bit As Integer
+    Dim binario As String = ""
+
+    Print "Ingrese un entero no negativo: ";
+    Input num
+
+    Repeat
+        bit = num Mod 2
+        binario = Str$(bit) &amp; binario
+        num = num \ 2
+    Until num = 0
+
+    Print "Binario: " &amp; binario
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio14.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 14:</strong> <em>Método de Newton-Raphson para Raíz Cuadrada</em></h4>
+    <p>Calcula la raíz cuadrada de <span style="color: yellow;">S</span> iterando <code>x = 0.5 * (x + S / x)</code> <span style="color: yellow;">hasta que</span> el error absoluto <code>Abs(x * x - S)</code> sea menor o igual a <span style="color: yellow;">0.0001</span>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim s, x As Float
+    Dim iter As Integer = 0
+
+    Print "Ingrese numero positivo S: ";
+    Input s
+
+    x = s / 2.0
+
+    Repeat
+        x = 0.5 * (x + (s / x))
+        iter = iter + 1
+        Print "Iteracion " &amp; iter &amp; " -&gt; x = " &amp; Format$(x, "0.00000")
+    Until Abs((x * x) - s) &lt;= 0.0001
+
+    Print "Raiz convergida: " &amp; Format$(x, "0.00000")
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio15.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 15:</strong> <em>Crecimiento de Cristales hasta Masa de Cosecha</em></h4>
+    <p>Un cristal semilla pesa 0.08 g y crece 20% por hora. Usa <span style="color: yellow;">Repeat-Until</span> para calcular cuántas horas tarda hasta alcanzar o superar los 2.5 g.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim masa As Float = 0.08
+    Dim horas As Integer = 0
+
+    Repeat
+        masa = masa * 1.20
+        horas = horas + 1
+        Print "Hora " &amp; horas &amp; " -&gt; Masa: " &amp; Format$(masa, "0.000") &amp; " g"
+    Until masa &gt;= 2.5
+
+    Print "Cristal listo para cosecha en " &amp; horas &amp; " horas."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio16.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 16:</strong> <em>Purga de Gas en Cámara de Vacío</em></h4>
+    <p>Una cámara inicia con 4000 ppm de gas residual. Cada ciclo de barrido elimina el 40% del remanente. Repite <span style="color: yellow;">hasta que</span> la concentración sea menor a 10 ppm.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim ppm As Float = 4000.0
+    Dim ciclos As Integer = 0
+
+    Repeat
+        ppm = ppm * 0.60
+        ciclos = ciclos + 1
+        Print "Barrido #" &amp; ciclos &amp; " -&gt; Residual: " &amp; Format$(ppm, "0.00") &amp; " ppm"
+    Until ppm &lt; 10.0
+
+    Print "Camara purgada en " &amp; ciclos &amp; " ciclos."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio17.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 17:</strong> <em>Despacho de Reactivo hasta Agotar Inventario</em></h4>
+    <p>El almacén tiene 40 kg de sulfato de cobre. Despacha pedidos ingresados por el usuario <span style="color: yellow;">hasta que</span> el inventario llegue a 0 kg.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim stock As Float = 40.0
+    Dim pedido As Float
+
+    Repeat
+        Print "Stock actual: " &amp; Format$(stock, "0.00") &amp; " kg. Pedido del lote: ";
+        Input pedido
+
+        If pedido &lt;= stock Then
+            stock = stock - pedido
+        Else
+            Print "Stock insuficiente. Despachando remanente final de " &amp; Format$(stock, "0.00") &amp; " kg."
+            stock = 0.0
+        Endif
+    Until stock &lt;= 0.0
+
+    Print "&gt;&gt; Almacen agotado."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio18.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 18:</strong> <em>Estabilización de Balanza Analítica</em></h4>
+    <p>Pide lecturas consecutivas de una balanza <span style="color: yellow;">hasta que</span> la diferencia absoluta entre dos lecturas seguidas sea menor o igual a <span style="color: yellow;">0.001 g</span>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim ant, act As Float
+
+    Print "Primera lectura de balanza (g): ";
+    Input act
+
+    Repeat
+        ant = act
+        Print "Siguiente lectura (g): ";
+        Input act
+        Print "Variacion: " &amp; Format$(Abs(act - ant), "0.0000") &amp; " g"
+    Until Abs(act - ant) &lt;= 0.001
+
+    Print "&gt;&gt; BALANZA ESTABLE. Peso final: " &amp; Format$(act, "0.0000") &amp; " g"
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio19.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 19:</strong> <em>Compresión Isotérmica hasta Presión Límite</em></h4>
+    <p>Un gas inicia en <code>V = 12.0 L</code> con <code>P * V = 30.0 atm*L</code>. Reduce el volumen en pasos de 1.0 L <span style="color: yellow;">hasta que</span> la presión sea mayor o igual a 10.0 atm.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim v As Float = 12.0
+    Dim p As Float
+
+    Repeat
+        v = v - 1.0
+        p = 30.0 / v
+        Print "Volumen: " &amp; Format$(v, "0.0") &amp; " L | Presion: " &amp; Format$(p, "0.00") &amp; " atm"
+    Until p &gt;= 10.0
+
+    Print "Limite de presion alcanzado (" &amp; Format$(p, "0.00") &amp; " atm)."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio20.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 20:</strong> <em>Factorización en Números Primos</em></h4>
+    <p>Descompone un entero mayor a 1 en sus factores primos repitiendo la búsqueda de divisores <span style="color: yellow;">hasta que</span> <code>n = 1</code>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Integer
+    Dim div As Integer = 2
+
+    Print "Ingrese un entero mayor a 1: ";
+    Input n
+
+    Print "Factores primos: ";
+
+    Repeat
+        If (n Mod div) = 0 Then
+            Print div &amp; " ";
+            n = n \ div
+        Else
+            div = div + 1
+        Endif
+    Until n = 1
+
+    Print ""
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio21.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 21:</strong> <em>Conjetura de Collatz (Secuencia 3n + 1)</em></h4>
+    <p>A partir de un entero mayor a 1, aplica <code>n / 2</code> si es par o <code>3n + 1</code> si es impar <span style="color: yellow;">hasta que</span> la secuencia llegue a <code>1</code>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim n As Long
+    Dim pasos As Integer = 0
+
+    Print "Ingrese numero inicial (&gt; 1): ";
+    Input n
+
+    Repeat
+        Print n &amp; " -&gt; ";
+        If (n Mod 2) = 0 Then
+            n = n \ 2
+        Else
+            n = (3 * n) + 1
+        Endif
+        pasos = pasos + 1
+    Until n = 1
+
+    Print "1 (Convergio en " &amp; pasos &amp; " pasos)."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio22.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 22:</strong> <em>Cálculo de pH de Ácido Débil por Punto Fijo</em></h4>
+    <p>Itera <code>h = Sqr(Ka * (C - h))</code> para <code>C = 0.10 M</code> y <code>Ka = 1.8e-5</code> <span style="color: yellow;">hasta que</span> la diferencia entre iteraciones sea menor o igual a <code>1e-7</code>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim c As Float = 0.10
+    Dim ka As Float = 0.000018
+    Dim hAnt, hAct As Float
+
+    hAct = Sqr(ka * c)
+
+    Repeat
+        hAnt = hAct
+        hAct = Sqr(ka * (c - hAnt))
+    Until Abs(hAct - hAnt) &lt;= 0.0000001
+
+    Print "[H+] equilibrio: " &amp; Format$(hAct, "0.000000") &amp; " M"
+    Print "pH calculado: " &amp; Format$(-Log10(hAct), "0.00")
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio23.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 23:</strong> <em>Extracción Líquido-Líquido por Etapas</em></h4>
+    <p>Una solución acuosa contiene 12.0 g de soluto. Cada etapa retira el 55% del remanente. Repite <span style="color: yellow;">hasta que</span> quede menos de 0.15 g en el agua.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim soluto As Float = 12.0
+    Dim etapa As Integer = 0
+
+    Repeat
+        etapa = etapa + 1
+        soluto = soluto * 0.45
+        Print "Etapa #" &amp; etapa &amp; " -&gt; Remanente: " &amp; Format$(soluto, "0.000") &amp; " g"
+    Until soluto &lt; 0.15
+
+    Print "Extraccion completada en " &amp; etapa &amp; " etapas."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio24.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 24:</strong> <em>Monitoreo de Presión de Caldera hasta Disparo</em></h4>
+    <p>Lee la presión del manómetro en cada ciclo <span style="color: yellow;">hasta que</span> iguale o supere los 180 psi, momento en que se abre la válvula de alivio.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim presion As Float
+
+    Repeat
+        Print "Ingrese lectura del manometro (psi): ";
+        Input presion
+
+        If presion &lt; 180.0 Then
+            Print "Operacion normal (" &amp; presion &amp; " psi)."
+        Endif
+    Until presion &gt;= 180.0
+
+    Print "&gt;&gt; ALERTA (" &amp; presion &amp; " psi): Abriendo valvula de seguridad."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio25.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 25:</strong> <em>Destilación Fraccionada: Platos Teóricos</em></h4>
+    <p>Inicia con <code>x = 0.10</code> y volatilidad relativa <code>alfa = 2.5</code>. Calcula plato a plato <code>x = (alfa * x) / (1 + (alfa - 1) * x)</code> <span style="color: yellow;">hasta que</span> <code>x &gt;= 0.85</code>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim x As Float = 0.10
+    Dim alfa As Float = 2.5
+    Dim platos As Integer = 0
+
+    Repeat
+        platos = platos + 1
+        x = (alfa * x) / (1.0 + (alfa - 1.0) * x)
+        Print "Plato #" &amp; platos &amp; " -&gt; Fraccion molar: " &amp; Format$(x, "0.000")
+    Until x &gt;= 0.85
+
+    Print "Platos minimos requeridos: " &amp; platos
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio26.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 26:</strong> <em>Control de Calidad: Paro de Línea al Acumular 3 Defectos</em></h4>
+    <p>Inspecciona envases uno por uno (peso mínimo = 495 g). Repite el muestreo <span style="color: yellow;">hasta que</span> se detecten 3 envases defectuosos.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim peso As Float
+    Dim defectuosos As Integer = 0
+    Dim revisados As Integer = 0
+
+    Repeat
+        revisados = revisados + 1
+        Print "Envase #" &amp; revisados &amp; " - Peso neto (g): ";
+        Input peso
+
+        If peso &lt; 495.0 Then
+            defectuosos = defectuosos + 1
+            Print "  [!] Defecto detectado (" &amp; defectuosos &amp; "/3)."
+        Endif
+    Until defectuosos = 3
+
+    Print "&gt;&gt; PARO DE LINEA tras revisar " &amp; revisados &amp; " envases."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio27.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 27:</strong> <em>Serie de Taylor para e^x hasta Convergencia</em></h4>
+    <p>Suma términos <code>termino = termino * x / n</code> <span style="color: yellow;">hasta que</span> <code>Abs(termino) &lt;= 0.00001</code>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim x As Float
+    Dim suma As Float = 1.0
+    Dim termino As Float = 1.0
+    Dim n As Integer = 0
+
+    Print "Ingrese exponente x para calcular e^x: ";
+    Input x
+
+    Repeat
+        n = n + 1
+        termino = (termino * x) / n
+        suma = suma + termino
+    Until Abs(termino) &lt;= 0.00001
+
+    Print "e^" &amp; x &amp; " = " &amp; Format$(suma, "0.00000") &amp; " (en " &amp; n &amp; " terminos)."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio28.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 28:</strong> <em>Simulación de Dado Electrónico hasta Obtener 6</em></h4>
+    <p>Lanza un dado virtual usando <code>Rand(1, 6)</code> en un ciclo <span style="color: yellow;">Repeat-Until</span> <span style="color: yellow;">hasta que</span> salga el número 6, contando cuántos lanzamientos fueron necesarios.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim dado As Integer
+    Dim tiros As Integer = 0
+
+    Repeat
+        tiros = tiros + 1
+        dado = Rand(1, 6)
+        Print "Tiro #" &amp; tiros &amp; " -&gt; Salio: " &amp; dado
+    Until dado = 6
+
+    Print "Se obtuvo un 6 en " &amp; tiros &amp; " lanzamientos."
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio29.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 29:</strong> <em>Método de Bisección para f(x) = x^2 - 5</em></h4>
+    <p>Divide a la mitad el intervalo <code>[1, 3]</code> en un ciclo <span style="color: yellow;">Repeat-Until</span> <span style="color: yellow;">hasta que</span> el ancho del intervalo <code>(b - a)</code> sea menor o igual a <code>0.001</code>.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim a As Float = 1.0
+    Dim b As Float = 3.0
+    Dim m As Float
+
+    Repeat
+        m = (a + b) / 2.0
+        If ((a * a - 5.0) * (m * m - 5.0)) &lt; 0 Then
+            b = m
+        Else
+            a = m
+        Endif
+    Until (b - a) &lt;= 0.001
+
+    Print "Raiz aproximada: x = " &amp; Format$((a + b) / 2.0, "0.0000")
+
+End
+    </code></pre>
+
+    <br><br><br>
+        <img class="ConsolaEjerc1 marco-morado" src="./RepeatUntil/RepeatUntilEjercicio30.png" alt="">
+
+    <br>
+    <h4 style="color: yellow;"><strong>EJEMPLO 30:</strong> <em>Descarga de Batería de Respaldo hasta Reserva Crítica</em></h4>
+    <p>Un banco de baterías inicia al 100%. Cada hora el operador ingresa el porcentaje consumido <span style="color: yellow;">hasta que</span> la carga restante sea menor o igual al 20%.</p>
+    <br><br>
+    <pre class="pre-grande"><code>
+' Gambas module file
+
+Public Sub Main()
+
+    Dim carga As Float = 100.0
+    Dim consumo As Float
+    Dim horas As Integer = 0
+
+    Repeat
+        horas = horas + 1
+        Print "Hora " &amp; horas &amp; " (Carga: " &amp; Format$(carga, "0.0") &amp; "%) - Consumo (%): ";
+        Input consumo
+        carga = carga - consumo
+    Until carga &lt;= 20.0
+
+    Print "&gt;&gt; RESERVA CRITICA (" &amp; Format$(carga, "0.0") &amp; "%). Activando generador."
+
+End
+    </code></pre>
+
+    <br><br><br>
+    <center><img class="MarcadorIntroduccion" src="../../../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejercicios.jpg" alt=""></center>
+    <br><br>
+
+<section>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicio 1: Conteo del 1 al 50 con Repeat-Until</h4>
+            <p>
+                Inicializar una variable contadora en 1 e imprimir los números enteros hasta el 50 utilizando exclusivamente una estructura Repeat-Until.
+            </p>
+
+            <br><br>
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[2]</span> Ejercicio 2: Cuenta regresiva desde N hasta 0</h4>
+            <p>
+                Solicitar un número entero positivo N y realizar un conteo regresivo hasta llegar a 0 restando 1 en cada vuelta del ciclo Repeat-Until.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[3]</span> Ejercicio 3: Validación de número estrictamente positivo</h4>
+            <p>
+                Pedir al usuario el volumen de un matraz. Repetir la solicitud con Repeat-Until hasta que el número ingresado sea estrictamente mayor a cero.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[4]</span> Ejercicio 4: Sumatoria de números hasta ingresar cero</h4>
+            <p>
+                Leer números reales y acumular su suma en un ciclo Repeat-Until hasta que el usuario ingrese 0. Mostrar la suma total al salir.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[5]</span> Ejercicio 5: Promedio de calificaciones hasta ingresar negativo</h4>
+            <p>
+                Capturar calificaciones dentro de un ciclo Repeat-Until hasta que el usuario introduzca un valor negativo. Calcular e imprimir el promedio sin incluir el valor negativo.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[6]</span> Ejercicio 6: Validación de rango de temperatura (-50°C a 150°C)</h4>
+            <p>
+                Solicitar una temperatura de operación y repetir la lectura con Repeat-Until hasta que esté dentro del rango válido [-50, 150].
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[7]</span> Ejercicio 7: Invertir las cifras de un número entero</h4>
+            <p>
+                Pedir un número entero positivo (por ejemplo 1234) y construir el número invertido (4321) extrayendo el último dígito con Mod 10 dentro de un Repeat-Until hasta que el número llegue a 0.
+            </p>
+
+            <br><br>
+
+            
+            <h4 style="color: yellow;"><span style="color: orangered;">[8]</span> Ejercicio 8: Validación de contraseña alfanumérica</h4>
+            <p>
+                Solicitar la clave de acceso al laboratorio ("QUIMICA26"). Repetir la solicitud con Repeat-Until hasta que la cadena ingresada coincida exactamente.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[9]</span> Ejercicio 9: Adivinar el número atómico oculto</h4>
+            <p>
+                Fijar un número atómico secreto (por ejemplo 79 para el Oro). Pedir al usuario que lo adivine en un ciclo Repeat-Until, indicándole si es mayor o menor hasta que acierte.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[10]</span> Ejercicio 10: División entera mediante restas sucesivas</h4>
+            <p>
+                Solicitar un dividendo y un divisor positivos (con dividendo mayor o igual al divisor). Restar el divisor al dividendo en un Repeat-Until hasta que el residuo sea menor que el divisor.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[11]</span> Ejercicio 11: Primera potencia de 2 que supera un límite N</h4>
+            <p>
+                Pedir un límite N (por ejemplo 5000) y multiplicar por 2 sucesivamente en un Repeat-Until hasta que el valor supere a N.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[12]</span> Ejercicio 12: Crecimiento de cultivo hasta triplicar masa</h4>
+            <p>
+                Una biomasa inicia con X gramos y crece un 12% diario. Calcular con Repeat-Until cuántos días tarda hasta alcanzar o superar el triple de su masa inicial.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[13]</span> Ejercicio 13: Serie armónica hasta superar umbral S</h4>
+            <p>
+                Sumar términos 1/1 + 1/2 + 1/3 + ... + 1/k dentro de un ciclo Repeat-Until hasta que la suma acumulada sea mayor que un valor S dado por el usuario.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[14]</span> Ejercicio 14: Acumulación de reactivo hasta superar 1 litro</h4>
+            <p>
+                Pedir cantidades en mililitros y acumularlas en un Repeat-Until hasta que el total sea mayor a 1000 mL. Mostrar cuántos aportes se realizaron.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[15]</span> Ejercicio 15: Máximo y mínimo de una serie terminada en cero</h4>
+            <p>
+                Leer valores de presión en un Repeat-Until hasta ingresar 0. Mostrar el valor máximo y el mínimo registrados sin tomar en cuenta el cero.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[16]</span> Ejercicio 16: Menú de calculadora básica persistente</h4>
+            <p>
+                Crear un menú con 5 opciones (Sumar, Restar, Multiplicar, Dividir y Salir) dentro de un Repeat-Until que se repita hasta que el usuario elija la opción 5.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[17]</span> Ejercicio 17: Lanzamiento de moneda hasta obtener 3 caras seguidas</h4>
+            <p>
+                Simular lanzamientos con <code>Rand(0, 1)</code> (1 = cara, 0 = cruz) en un Repeat-Until hasta acumular 3 caras consecutivas, contando el total de tiros.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[18]</span> Ejercicio 18: Calentamiento de reactor hasta ebullición</h4>
+            <p>
+                Un líquido inicia a 20°C y hierve a 118°C. En cada minuto el usuario ingresa el aumento de temperatura; repetir con Repeat-Until hasta alcanzar o superar los 118°C.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[19]</span> Ejercicio 19: Dilución paso a paso hasta molaridad objetivo</h4>
+            <p>
+                Se tienen 200 mL de ácido 2.0 M. En cada paso se agregan 50 mL de agua. Usar Repeat-Until para mostrar la molaridad hasta que sea menor o igual a 0.4 M.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[20]</span> Ejercicio 20: Vaciado de tolva por descargas variables</h4>
+            <p>
+                Una tolva contiene 2,000 kg de sal industrial. Descontar cada descarga ingresada por teclado en un Repeat-Until hasta que el contenido llegue a 0 kg.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[21]</span> Ejercicio 21: Conversión de Decimal a Base Octal (Base 8)</h4>
+            <p>
+                Pedir un entero no negativo y convertirlo a base 8 dividiendo entre 8 y concatenando residuos en un Repeat-Until hasta que el cociente sea 0.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[22]</span> Ejercicio 22: Mínimo Común Múltiplo (MCM)</h4>
+            <p>
+                Dados dos enteros positivos A y B, iniciar un candidato en el mayor de ambos e incrementarlo de 1 en 1 dentro de un Repeat-Until hasta que sea divisible entre A y B.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[23]</span> Ejercicio 23: Caja registradora de insumos químicos</h4>
+            <p>
+                Capturar precio y cantidad de cada reactivo en un Repeat-Until hasta que el usuario ingrese un precio de 0. Mostrar subtotal, IVA (16%) y total final.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[24]</span> Ejercicio 24: Conteo de muestras ácidas, neutras y básicas</h4>
+            <p>
+                Leer valores de pH en un Repeat-Until hasta ingresar -1. Contar cuántas muestras fueron ácidas (&lt; 7), neutras (= 7) y básicas (&gt; 7).
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[25]</span> Ejercicio 25: Aproximación de Pi con la serie de Leibniz</h4>
+            <p>
+                Sumar términos de <code>4 * (1 - 1/3 + 1/5 - 1/7 + ...)</code> usando Repeat-Until hasta que el valor absoluto del término sumado sea menor a 0.0005.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[26]</span> Ejercicio 26: Rebote amortiguado de una esfera</h4>
+            <p>
+                Una esfera cae desde 100 cm y en cada rebote alcanza el 70% de la altura anterior. Calcular con Repeat-Until cuántos rebotes da hasta que la altura sea menor a 1 cm.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[27]</span> Ejercicio 27: Caída de flujo en filtro por ensuciamiento</h4>
+            <p>
+                Un filtro inicia en 80 L/h y pierde 6% de caudal cada hora. Determinar con Repeat-Until cuántas horas pasan hasta que el flujo baje de 30 L/h.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[28]</span> Ejercicio 28: Secado de sólido húmedo hasta 3% de humedad</h4>
+            <p>
+                Un mineral entra al secador con 28% de humedad y cada 10 minutos pierde el 10% de su humedad actual. Calcular con Repeat-Until cuántos intervalos requiere hasta llegar a 3% o menos.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[29]</span> Ejercicio 29: Detección de 5 lecturas consecutivas en norma</h4>
+            <p>
+                Leer valores de conductividad en un Repeat-Until hasta registrar 5 lecturas seguidas entre 45 y 55 uS/cm. Si una lectura sale del rango, reiniciar el contador a 0.
+            </p>
+
+            <br><br>
+
+
+            <h4 style="color: yellow;"><span style="color: orangered;">[30]</span> Ejercicio 30: Factor de compresibilidad Z por punto fijo</h4>
+            <p>
+                Resolver iterativamente <code>Z = 1 + (0.15 / Z)</code> partiendo de <code>Z = 1.0</code> en un ciclo Repeat-Until hasta que la diferencia entre dos iteraciones seguidas sea menor o igual a 0.00001.
+            </p>
+
+            <br><br>
+
+
+        </section>
+
+
+
+    <br><br><br>
+
+
+    </main>
+</body>
+</html>
