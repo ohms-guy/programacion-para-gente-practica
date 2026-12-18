@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Ciclo Repeat... Until en Gambas.</title>
+<link rel="stylesheet" href="../CSS/EstilosCapitulos.css">
+<link rel="stylesheet" href="../CSS/ParaEnseñarCodigo.css">
+<link rel="stylesheet" href="../CSS/MarcadoresGlobales.css">
+
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b; 
+        }
+
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+
+        .titulo{
+            width: 600px;  
+            height: auto; 
+
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="./GrimorioProgramacionParaGentePractica.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <img class="titulo" src="../GrimorioPrograParaGentePractica/Capitulo029/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap014 / Septiembre-26-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>Ya dominamos la preverificación con <code>While</code>, pero ¿qué sucede cuando necesitamos que una acción se ejecute obligatoriamente al menos una vez antes de preguntar si debe detenerse? Para esos escenarios de "dispara primero, pregunta después", utilizamos la estructura de post-verificación <span class="keyword">Repeat... Until</span>.</p>
+            <p>
+                <span class="keyword">1.- </span> ¿Qué es el Ciclo Repeat... Until? (Post-verificación)
+                <br><span class="keyword">2.- </span> Sintaxis y la regla del "Al menos una vez"
+                <br><span class="keyword">3.- </span> Ejemplo I: Contador de Dígitos por División
+                <br><span class="keyword">4.- </span> Ejemplo II: Validación de Rangos de Entrada
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. ¿Qué es el Ciclo Repeat... Until? (Post-verificación)</h4>
+            <p>Esta orden se utiliza para especificar un ciclo condicional que se ejecuta de manera garantizada <strong>al menos una vez</strong>. A diferencia del ciclo <code>While</code> (donde si la condición inicial es falsa, el código interno es completamente ignorado), el motor de Gambas ejecutará todas las instrucciones del bloque <code>Repeat</code> antes de llegar a la evaluación matemática en <code>Until</code>.</p>
+            
+            <p>Este ciclo se presenta en circunstancias lógicas donde tienes que tener la seguridad de que una acción inicial ocurra sí o sí, como mostrarle un menú a un usuario antes de leer su opción, o pedirle una contraseña al menos una vez antes de verificar si es correcta o denegarle el acceso.</p>
+        </section>
+        <br><br>
+
+        <section>
+            <h4>2. Sintaxis y la Regla de Inversión Lógica</h4>
+            <p>La posición de la condición del ciclo se encuentra en la parte inferior, cerrando la estructura. Además, ten mucho cuidado con la lógica de ruptura: mientras que <code>While</code> se repite "mientras sea cierto", <span class="keyword">Repeat</span> se repite "<strong>hasta que</strong> sea cierto". Es decir, el bucle da vueltas mientras la condición sea <em>Falsa</em> y se detiene en el instante en que la condición se vuelve <em>Verdadera</em>.</p>
+            
+            <p><strong>Sintaxis básica:</strong></p>
+<pre><code><span class="keyword">Repeat</span>
+  ... ' instrucciones que se ejecutan al menos 1 vez
+<span class="keyword">Until</span> Expresion-condicion</code></pre>
+
+        </section>
+        <br><br>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>3. Ejemplo I: Contador de Dígitos por División</h4>
+            <p>Este algoritmo matemático clásico toma un número entero y lo divide repetidamente entre 10, recorriendo el punto decimal hacia la izquierda. Cada vez que hace una división, suma 1 al contador de dígitos. El proceso se repite <em>hasta que</em> el número original se reduce a cero.</p>
+            
+<pre><code><span class="keyword">Public Sub</span> Main()
+  <span class="keyword">Dim</span> x <span class="keyword">As Integer</span>
+  <span class="keyword">Dim</span> cant <span class="keyword">As Integer</span> = 0
+  
+  <span class="keyword">Print</span> "Contador de digitos de un numero"
+  <span class="keyword">Print</span> "Teclea un numero, y contare los digitos que tenga:"
+  <span class="keyword">Input</span> x
+  
+  <span class="keyword">Repeat</span>
+    ' En programación entera, dividir entre 10 elimina el último dígito
+    x = x / 10
+    cant += 1
+  <span class="keyword">Until</span> (x = 0)
+  
+  <span class="keyword">Print</span> "El numero ingresado tiene: "; cant; " digitos."
+<span class="keyword">End</span></code></pre>
+
+            <p>Incluso si el usuario ingresa el número "0", el ciclo entra sin preguntar, divide (0 / 10 = 0), suma 1 al contador, y al llegar al <code>Until</code> detecta que <code>x = 0</code> es verdadero y rompe el ciclo, reportando correctamente que el cero tiene "1 dígito". Si hubiéramos usado un <code>While (x > 0)</code>, un "0" inicial no habría entrado al ciclo y el programa habría devuelto un erróneo "0 dígitos".</p>
+        </section>
+
+        <br><br>
+
+        <section>
+            <h4>4. Ejemplo II: Validación de Rangos de Entrada</h4>
+            <p>Uno de los usos más robustos del <code>Repeat... Until</code> es forzar al usuario a acatar una regla de sintaxis o rango. En este caso, el programa te atrapará en la consola pidiéndote un número infinitamente, y solo te dejará avanzar <em>hasta que</em> el valor que teclees esté confinado entre el 10 y el 20.</p>
+
+<pre><code><span class="keyword">Public Sub</span> Main()
+  <span class="keyword">Dim</span> num <span class="keyword">As Integer</span>
+  
+  <span class="keyword">Print</span> "--- Filtro de Seguridad de Terminal ---"
+  
+  <span class="keyword">Repeat</span>
+    <span class="keyword">Print</span> "Dame un numero (debe ser obligatoriamente entre 10 y 20):"
+    <span class="keyword">Input</span> num
+  <span class="keyword">Until</span> ((num >= 10) <span class="keyword">And</span> (num <= 20))
+  
+  <span class="keyword">Print</span> "¡Aceptado! El numero " & num & " esta dentro del rango (10 a 20)."
+<span class="keyword">End</span></code></pre>
+
+            <p>Nota el uso del operador lógico <span class="keyword">And</span> para anidar dos condiciones. La sentencia <code>Until</code> no liberará el flujo del programa hasta que ambas premisas se cumplan al mismo tiempo.</p>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>La estructura <span class="keyword">Repeat... Until</span> es tu red de seguridad en interacciones directas. Te asegura que el bloque de código se renderice, calcule o imprima primero, ahorrándote inicializaciones redundantes de variables antes del bucle. Es la pieza final que, combinada con <code>For... Next</code> y <code>While... Wend</code>, completa tu arsenal de herramientas de control de iteración.</p>
+            
+            <p><em>Para más información, consulta la documentación oficial de Gambas sobre las directivas <strong>Repeat</strong> y <strong>Until</strong>.</em></p>
+        </section>
+
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo015ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+
+    </main>
+</body>
+</html>

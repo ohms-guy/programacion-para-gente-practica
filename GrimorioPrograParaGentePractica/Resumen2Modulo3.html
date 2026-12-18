@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Guia para dominar REPEAT-UNTIL y WHILE-WEND.</title>
+
+<link rel="stylesheet" href="../CSS/EstilosCapitulos.css">
+<link rel="stylesheet" href="../CSS/ParaEnseñarCodigo.css">
+<link rel="stylesheet" href="../CSS/MarcadoresGlobales.css">
+</head>
+
+<style>
+    .decora {
+        width: 250px;  
+        height: auto; 
+        float: right;
+        padding: 15px;
+    }
+
+    .titulo {
+        width: 450px;  
+        height: auto; 
+    }
+
+    .Pizarron{
+        width: 1150px;  
+        height: auto; 
+    }
+
+    .Ejemplo1{
+        width: 750px;  
+        height: auto; 
+
+    }
+    .factorial{
+
+        width: 150px;  
+        height: auto; 
+
+    }
+
+    .vectores{
+        width: 950px;  
+        height: auto; 
+
+    }
+
+</style>
+
+<body>
+
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../index.html">← Menú principal</a>
+    </div>
+
+    <div class="top-menu-button">
+        <a href="./GrimorioProgramacionParaGentePractica.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+    
+        <center>
+            <h5 style="color: black;">CCT / ProgramacionPractica-Gambas01 / Septiembre-09-26</h5>
+        </center>
+
+        <br><br><br>
+
+        <section>
+
+            <h4 style="color: yellow;">Introduccion</h4>
+            <P>Si analizamos el contenido de los otros examenes lo que vimos fue recompilacion 
+            de ejercicios de logica, pero enfocados a los conceptos aprendidos, en el examen pasado fueron los bucles <em style="color: yellow;">FOR-NEXT y SELECT-CASE</em>, 
+            es decir no podiamos resovler los ejercicios usando <em style="color: yellow;">IF-ELSE</em>.</P>
+
+            <p>
+                Este capitulo es una guia para el siguiente examen de este curso, es decir aunque ya existan capitulos dedicados explicitamente para arrelos tambien llamados <span style="color: yellow;">ARREYS</span>,
+                 y para los bucles: <span style="color: yellow;"> REPEAT-UNTIL y  WHILE-WEND</span>. El objetivo principal de esta guia es saber acomodar valores y ordenar estos en un arreglos usando algoritmos de ordenamiento y bucles.
+                <br>La extructura de un examen podria sar tal que la siguiente. <br>
+                <br><span style="color: yellow;">1.-</span> Ejercicio de vectores 3puntos
+                <br><span style="color: yellow;">2.-</span> Ejercicio de vectores con ciclos anidados 3puntos
+                <br><span style="color: yellow;">3.-</span> Ejercicio de matricez 4puntos
+
+                <br><br>
+                En este documento dejaremos de un lado la teoria y solo nos dedicaremos a resolver ejercicios y entender ejemplos.
+
+
+            </p>
+                
+
+
+        </section>
+
+        <br><br><br>
+
+
+
+        <section>
+            <h4 style="color: yellow;">Vectores.</h4>
+            <br>
+            <h4 style="color: yellow;">Ejemplo:</h4>
+            <p>Desarrolle un programa de consolaque utilice un arreglo unidimensional <span style="color: yellow;">(vector)</span> para almacenar los montos totales de consumo de un restaurante durnte <span style="color: yellow;">7 días</span>, 
+            solicitando dichos valores al usuario por teclado para posteriormente imprimirlos a manera de lista. 
+            El programa deberá evaluar cada día y, en caso de que el monto total registrado sea menor a $1,345.60,
+             deberá mostrar el aviso "no se cumplio la cuota", desplegando además el mensaje "alerta critica" si la cuota no 
+             se cumple en más de 3 días durante la semana. Finalmente, se deberá imprimir el vector completo en 
+             formato horizontal separando cada elemento con un guion (-) a lo largo de tres filas etiquetadas 
+             como Valor original:, (16%) IVA: y (4%) IMPUESTO:, mostrando en cada una el monto base y los respectivos cálculos fiscales de cada día.</p>
+            <center><img class="marco-morado vectores" src="./ResumenGuiaArreglos/vectores.jpg" alt=""></center>
+            <br>
+            <p> <span style="color: yellow;">Pseudo-codigo de referencia: </span> Como una clase de ejemplo esta este script que sirve como pseudocodigo del ejercicio, en esta parte 
+            creamos el arreglo y llenarlo con valores aleatorias, para despues usar un algotitmo de ordenamiento tipo burbuja.</p>
+            <center><img class="vectores" src="./ResumenGuiaArreglos/Respuesta1.png" alt=""></center>
+            
+        </section>
+
+        <br><br>
+
+        <section>
+        <h4 style="color: yellow;"><span style="color: orangered;">[1]</span> Ejercicio, Vector estatico.</h4>
+        <p>Un sensor registra las temperaturas en grados Celsius de un motor a lo largo de 6 intervalos de tiempo. 
+        <br><span style="color: yellow;">--</span> Declara un vector estático de tipo Float de tamaño 6 (Dim temp[6] As Float).
+        <br><span style="color: yellow;">--</span> Pide al usuario que ingrese los 6 valores por teclado.
+        <br><span style="color: yellow;">--</span> Recorre el vector para calcular e imprimir: el promedio de temperatura, la temperatura máxima.</p>
+
+        </section>
+
+        <br><br><br>
+
+        <section>
+            <h4 style="color: yellow;">Matrices.</h4>
+            <p>Tambien cuando estudiamos arreglos debemos de analizar las matricez no unicamente los vectores.
+            <br>Un ejercicio muy comun para esto es dibujar figuras, algo asi como emular una pantalla con cuadriculas. </p>
+
+        <center><img class="marco-morado vectores"  src="./ResumenGuiaArreglos/Respuesta2.png" alt=""></center>
+
+        </section>
+
+        <br><br><br>
+
+
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Arreglos en Gambas.</title>
+<link rel="stylesheet" href="../CSS/EstilosCapitulos.css">
+<link rel="stylesheet" href="../CSS/ParaEnseñarCodigo.css">
+<link rel="stylesheet" href="../CSS/MarcadoresGlobales.css">
+    <style>
+        .decora {
+            width: 250px;  
+            height: auto; 
+            float: right;
+            padding: 15px;
+        }
+        
+        /* Regla para que los h4 sean amarillos */
+        h4 {
+            color: #ffeb3b; 
+        }
+        /* Regla para resaltar las palabras clave en amarillo */
+        span.keyword { 
+            color: #ffeb3b; 
+            font-weight: bold; 
+        }
+        .titulo{
+            width: 750px;  
+        }
+    </style>
+</head>
+<body>
+    <!-- ==== BOTÓN DE MENÚ ==== -->
+    <div class="top-menu-button">
+        <a href="../../index.html">← Menú principal</a>
+    </div>
+    <div class="top-menu-button">
+        <a href="./GrimorioProgramacionParaGentePractica.html">← Menú Curso</a>
+    </div>
+    
+    <!-- ==== CONTENIDO ==== -->
+    <main>
+        
+        <center>
+            <img class="titulo" src="./Capitulo033/titulo.png" alt="">
+            <h5 style="color: black;">CCT / ProgramacionPractica-Cap013 / Septiembre-26-26</h5>
+        </center>
+
+        <!-- ================= MARCADOR TEMARIO ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+        <br><br><br>
+        
+        <section>
+            <h4>Contenido del Capítulo:</h4>
+            <p>En este capítulo aprenderemos sobre los arreglos (o matrices) en Gambas, estructuras fundamentales para almacenar listas o colecciones de datos del mismo tipo bajo un solo nombre. En Gambas, los arreglos son dinámicos por defecto.</p>
+            <p>
+                <span class="keyword">1.- </span> Declaración e Inicialización
+                <br><span class="keyword">2.- </span> Acceso y Operaciones Dinámicas
+                <br><span class="keyword">3.- </span> Recorrer un Arreglo (For y For Each)
+                <br><span class="keyword">4.- </span> Arreglos Multidimensionales
+            </p>
+        </section>
+
+        <!-- ================= MARCADOR TEORÍA ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+        <br><br><br>
+
+        <section>
+            <h4>1. Declaración e Inicialización</h4>
+            <p>Para usar un arreglo, primero debes declararlo indicando qué tipo de datos contendrá, seguido de corchetes <code>[]</code>. Al ser objetos, se crean en memoria con la palabra clave <span class="keyword">New</span>.</p>
+            
+<pre><code>' Arreglo vacío de enteros
+<span class="keyword">Dim</span> numeros <span class="keyword">As New Integer</span>[]
+
+' Arreglo con valores iniciales
+<span class="keyword">Dim</span> frutas <span class="keyword">As String</span>[] = ["Manzana", "Pera", "Plátano"]
+
+' Arreglo con tamaño predefinido (5 elementos)
+<span class="keyword">Dim</span> calificaciones <span class="keyword">As New Float</span>[5]</code></pre>
+        </section>
+        
+        <br><br>
+
+        <section>
+            <h4>2. Acceso y Operaciones Dinámicas</h4>
+            <p>Los arreglos en Gambas comienzan a contar desde el índice <strong>0</strong>. Un arreglo de 5 elementos utiliza las posiciones del 0 al 4. Acceder a un índice fuera de este rango genera un error <em>"Out of bounds"</em>.</p>
+            
+<pre><code><span class="keyword">Dim</span> colores <span class="keyword">As String</span>[] = ["Rojo", "Verde", "Azul"]
+colores[1] = "Amarillo" ' Cambia "Verde" por "Amarillo"</code></pre>
+
+            <br>
+            <p><span style="color: yellow;">Métodos dinámicos más útiles:</span></p>
+            <ul>
+                <li><strong>.Add(valor)</strong>: Añade un elemento al final.</li>
+                <li><strong>.Insert([valor], índice)</strong>: Inserta en una posición específica.</li>
+                <li><strong>.Count</strong>: Devuelve la cantidad total de elementos.</li>
+                <li><strong>.Max</strong>: Devuelve el índice más alto (.Count - 1).</li>
+                <li><strong>.Remove(índice, cantidad)</strong>: Elimina elementos.</li>
+                <li><strong>.Clear()</strong>: Vacía el arreglo por completo.</li>
+            </ul>
+        </section>
+        
+        <br><br>
+
+        <!-- ================= MARCADOR EJEMPLOS ================= -->
+        <br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+        <br><br><br>
+
+        <section>
+            <h4>3. Recorrer un Arreglo (For y For Each)</h4>
+            <p>Para leer o procesar todos los datos de un arreglo, lo más común es utilizar bucles. Aquí tienes las dos formas principales de hacerlo:</p>
+            
+            <p><strong>Con Bucle For Each (Recomendado):</strong></p>
+<pre><code><span class="keyword">Public Sub</span> Main()
+  <span class="keyword">Dim</span> frutas <span class="keyword">As String</span>[] = ["Manzana", "Pera", "Uva"]
+  <span class="keyword">Dim</span> frutaActual <span class="keyword">As String</span>
+  
+  <span class="keyword">For Each</span> frutaActual <span class="keyword">In</span> frutas
+    <span class="keyword">Print</span> frutaActual
+  <span class="keyword">Next</span>
+<span class="keyword">End</span></code></pre>
+
+            <br>
+            <p><strong>Con Bucle For tradicional (Usando .Max):</strong></p>
+<pre><code><span class="keyword">Public Sub</span> Main()
+  <span class="keyword">Dim</span> frutas <span class="keyword">As String</span>[] = ["Manzana", "Pera", "Uva"]
+  <span class="keyword">Dim</span> i <span class="keyword">As Integer</span>
+  
+  <span class="keyword">For</span> i = 0 <span class="keyword">To</span> frutas.Max
+    <span class="keyword">Print</span> "Posición " & i & ": " & frutas[i]
+  <span class="keyword">Next</span>
+<span class="keyword">End</span></code></pre>
+        </section>
+        
+        <br><br>
+
+        <section>
+            <h4>4. Arreglos Multidimensionales</h4>
+            <p>Si necesitas crear matrices más complejas, como una tabla de filas y columnas, puedes usar arreglos multidimensionales separando las dimensiones por comas.</p>
+            
+<pre><code><span class="keyword">Public Sub</span> Main()
+  ' Crea una matriz de 3 filas y 4 columnas
+  <span class="keyword">Dim</span> tabla <span class="keyword">As New Integer</span>[3, 4]
+  
+  ' Asignar un valor a la fila 0, columna 2
+  tabla[0, 2] = 15
+  
+  <span class="keyword">Print</span> "El valor es: "; tabla[0, 2]
+<span class="keyword">End</span></code></pre>
+        </section>
+
+        <!-- ================= MARCADOR CONCLUSIÓN ================= -->
+        <br><br><br><br><br>
+        <center><img class="MarcadorIntroduccion" src="../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/MarcadorConclusion.jpg" alt="Marcador Conclusión"></center>
+        <br><br>
+
+        <section>
+            <h4>[CONCLUSION]</h4>
+            <p>Los <span class="keyword">Arreglos</span> son indispensables cuando necesitas manejar grandes cantidades de información relacionada sin tener que declarar cientos de variables individuales. Al ser dinámicos en Gambas, te otorgan una enorme flexibilidad para adaptar tu programa al volumen de datos en tiempo real, facilitando operaciones como búsquedas, ordenamientos y filtrados.</p>
+            
+            <p><em>Para más información, consulta la documentación oficial de Gambas sobre Arrays y colecciones de datos.</em></p>
+        </section>
+        
+        <br><br>
+        
+        <!-- ==== SIGUIENTE CAPÍTULO ==== -->
+        <div class="next-chapter">
+            <a href="./Capitulo014ProgramacionParaGentePractica.html">Siguiente capítulo →</a>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!-- ==== BOTÓN DE MENÚ ==== -->
+<div class="top-menu-button">
+    <a href="../../index.html">← Menú principal</a>
+</div>
+
+<link rel="stylesheet" href="../CSS/EstilosCapitulos.css">
+<link rel="stylesheet" href="../CSS/ParaEnseñarCodigo.css">
+<link rel="stylesheet" href="../CSS/MarcadoresGlobales.css">
+<div class="top-menu-button">
+    
+    <a href="./GrimorioProgramacionParaGentePractica.html">← Menú Curso</a>
+</div>
+
+<!-- ==== CONTENIDO ==== -->
+<main>
+
+    <center>
+        <h5 style="color: black;">CCT / ProgramacionPractica-Cap009 / Septiembre-25-26</h5>
+    </center>
+
+    <br><br><br>
+    <center><img class="MarcadorIntroduccion" src="../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioMarcador.jpg" alt="Marcador Temario"></center>
+    <br><br><br>
+
+    <section>
+        <h4 style="color: yellow;">Contenido del Capítulo:</h4>
+        <p>En esta sesión abordaremos dos temas fundamentales para la práctica de laboratorio: cómo establecer una conexión remota segura a los servidores de la universidad mediante la terminal, y un repaso crucial sobre la jerarquía de operadores matemáticos al programar.</p>
+        <p>
+            <span style="color: yellow;">1.- </span> Conexión al servidor vía SSH
+            <br><span style="color: yellow;">2.- </span> Acceso gráfico con VNC Viewer
+            <br><span style="color: yellow;">3.- </span> Operadores aritméticos y su prioridad
+            <br><span style="color: yellow;">4.- </span> Ejercicios de evaluación matemática
+            <br><span style="color: yellow;">5.- </span> Conclusión
+        </p>
+    </section>
+
+    <br><br><br>
+    <center><img class="MarcadorIntroduccion" src="../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TemarioIntroduccioin.jpg" alt="Marcador Introducción"></center>
+    <br><br><br>
+
+    <section>
+        <h4 style="color: yellow;">1. Conexión al servidor (SSH)</h4>
+        <p>Para trabajar remotamente, utilizaremos la consola de comandos. Ya sea que estés usando <strong>PowerShell</strong> o <strong>CMD</strong> en Windows, o la <strong>Terminal</strong> si utilizas distribuciones de Linux como Xubuntu, el comando para establecer el túnel es exactamente el mismo.</p>
+        
+        <p>El comando a ejecutar es el siguiente:</p>
+        <pre><code>ssh -p23456 -L5901:usuario:5901 usuario@lab.anahuac.mx</code></pre>
+        
+        <p><span style="color: yellow;">Desglose del comando:</span></p>
+        <ul>
+            <li><strong>-p23456:</strong> Indica el puerto específico por el que nos comunicaremos con el servidor.</li>
+            <li><strong>-L5901:usuario:5901:</strong> Crea un túnel que redirige nuestro puerto local (5901) al puerto del servidor, lo que nos permitirá usar interfaces gráficas después.</li>
+            <li><strong>usuario@lab.anahuac.mx:</strong> La dirección del servidor. Debes cambiar la palabra "usuario" por tu ID de estudiante (Ej: <em>a00123456</em>).</li>
+        </ul>
+
+        <p><strong>Formato de Contraseña:</strong><br>
+        El sistema solicitará tu contraseña. La estructura definida es <code>[p][no_expediente]As04uHyb-</code>.<br>
+        Ejemplo: <em>p00123456As04uHyb-</em></p>
+    </section>
+
+    <br><br><br>
+    <center><img class="MarcadorIntroduccion" src="../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/TeoriaMarcador.jpg" alt="Marcador Teoría"></center>
+    <br><br><br>
+        
+    <section>
+        <h4 style="color: yellow;">2. Acceso Gráfico: VNC Viewer</h4>
+        <p>Una vez que el túnel SSH está abierto en tu terminal, puedes acceder al entorno de escritorio remoto. Para esto necesitamos el cliente <strong>VNC Viewer</strong>.</p>
+        
+        <Carousel>
+            <Image alt="Interfaz de línea de comandos en una terminal ejecutando comandos de registro y conexión." caption="Conexión en Terminal (SSH)" src="image_agent_tag_2234041116165418855"/>
+            <Image alt="Interfaz de un software visor conectándose a un entorno de escritorio retro." caption="Interfaz gráfica de conexión" src="image_agent_tag_2234041116165418749"/>
+        </Carousel>
+
+        <p>Descarga la versión recomendada (1.16.2) desde el enlace oficial:</p>
+        <p><a href="[https://sourceforge.net/projects/tigervnc/files/stable/1.16.2/vncviewer-1.16.2.exe/download](https://sourceforge.net/projects/tigervnc/files/stable/1.16.2/vncviewer-1.16.2.exe/download)" style="color: yellow;" target="_blank">Descargar TigerVNC Viewer 1.16.2</a></p>
+    </section>
+
+    <br><br><br>
+
+    <section>
+        <h4 style="color: yellow;">3. Operadores aritméticos y Prioridad de operaciones</h4>
+        <p>Al programar, la computadora no "adivina" qué quieres sumar o dividir primero; sigue reglas estrictas. Si no usamos paréntesis, el compilador procesará nuestra fórmula de acuerdo con esta jerarquía matemática:</p>
+        
+        <Image alt="Texto que dice 'Commutative Operation' sobre un fondo con código informático y números." caption="Prioridad en operaciones lógicas" src="image_agent_tag_2234041116165416754"/>
+
+        <ol>
+            <li><strong>Paréntesis <code>()</code>:</strong> Todas las expresiones se simplifican de adentro hacia afuera.</li>
+            <li><strong>Exponentes <code>^</code>:</strong> Se calculan de izquierda a derecha.</li>
+            <li><strong>Multiplicación y División <code>* / \ MOD</code>:</strong> Productos, cocientes, división entera y módulos. De izquierda a derecha.</li>
+            <li><strong>Suma y Resta <code>+ -</code>:</strong> Al final, se procesan de izquierda a derecha.</li>
+        </ol>
+    </section>
+
+    <br><br><br>
+    <center><img class="MarcadorIntroduccion" src="../ArchivosDecorativosDeLaPaginaPrincipal/MarcadoresGlobales/Ejemplos.jpg" alt="Marcador Ejemplos"></center>
+    <br><br><br>
